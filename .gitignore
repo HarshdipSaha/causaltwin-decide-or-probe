@@ -30,6 +30,7 @@ data/real/*.csv
 
 # logs and renders
 results/*.log
+results/cache_prep/
 deck/render/
 deck/_render.ps1
 nohup.out

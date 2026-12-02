@@ -15,7 +15,8 @@ RANGE = 12.0                      # lever operating range in effort units
 PCTS = np.arange(1, 31)           # fix step grid: 1..30 % of range
 L_FAIL = 30.0                     # cost units per unit failure probability
 LOGC = -0.5 * np.log(2 * np.pi)
-CFG = {"max_w": 0.02, "max_worst": 0.05, "M": 64, "net": True, "temper": 0.05}   # frozen after dev grid on seeds 1000-1031 (docs/spec.md §5)
+CFG = {"max_w": 0.02, "max_worst": 0.05, "M": 64, "net": True, "temper": 0.05,
+       "ar_lik": False, "probe_temper": 1.0, "min_evsi": 0.3, "margin": 0.0}   # frozen after dev grid on seeds 1000-1031 (docs/spec.md §5)
 
 
 # ---------------------------------------------------------------------------------------- structure
@@ -133,6 +134,7 @@ class World:
     resid: np.ndarray | None = None
     phi: np.ndarray | None = None          # residual persistence per node (captures slow hidden drivers)
     bic: float = 0.0
+    isig: np.ndarray | None = None
 
     def edges0(self):
         return {(p, n) for n, ps in self.parents.items() for (p, l) in ps if l == 0}
@@ -239,6 +241,7 @@ def fit_world(w: World, A, dep, pre_rows, post_rows):
         phi[IDX[nd]] = float(np.clip(np.corrcoef(r[1:], r[:-1])[0, 1], 0.0, 0.97))
     w.phi = phi
     w.resid = res_post[1:] - phi[None, :] * res_post[:-1]          # innovations
+    w.isig = np.maximum(w.resid.std(0), 1e-3)
     w.bic = float(bic)
     return w
 
@@ -326,9 +329,12 @@ def path_loglik(w: World, hist_rows, path, forced_nodes):
 
 
 def path_loglik_batch(w: World, hist_rows, paths, forced_nodes):
-    """paths (P,d,9) -> (P,) log-lik, vectorised."""
+    """paths (P,d,9) -> (P,) log-lik, vectorised. With ar_lik the residual persistence is modelled (innovations), which
+    stops short probes from producing overconfident posteriors; probe_temper further tempers the result."""
     P, d, _ = paths.shape
-    full = np.concatenate([np.repeat(hist_rows[None], P, 0), paths], axis=1)       # (P,3+d,9)
+    k0 = hist_rows.shape[0]
+    full = np.concatenate([np.repeat(hist_rows[None], P, 0), paths], axis=1)       # (P,k0+d,9)
+    e_prev = last_residual(w, hist_rows)
     ll = np.zeros(P)
     for n in NODES:
         if n in forced_nodes:
@@ -336,10 +342,17 @@ def path_loglik_batch(w: World, hist_rows, paths, forced_nodes):
         b0, coef, sig = w.post[n]
         pred = np.full((P, d), b0)
         for c, (nm, l) in zip(coef, w.parents[n]):
-            pred += c * full[:, hist_rows.shape[0] - l: hist_rows.shape[0] - l + d, IDX[nm]]
-        r = full[:, hist_rows.shape[0]:, IDX[n]] - pred
-        ll += (LOGC - np.log(sig) - 0.5 * (r / sig) ** 2).sum(1)
-    return ll
+            pred += c * full[:, k0 - l: k0 - l + d, IDX[nm]]
+        r = full[:, k0:, IDX[n]] - pred
+        if CFG["ar_lik"] and n != "load":
+            ph = w.phi[IDX[n]]
+            rp = np.concatenate([np.full((P, 1), e_prev[IDX[n]]), r[:, :-1]], axis=1)
+            r = r - ph * rp
+            sg = w.isig[IDX[n]]
+        else:
+            sg = sig
+        ll += (LOGC - np.log(sg) - 0.5 * (r / sg) ** 2).sum(1)
+    return CFG["probe_temper"] * ll
 
 
 # ------------------------------------------------------------------------------------------ rollouts
@@ -444,6 +457,11 @@ def decide(worlds, weights, P, cands, max_weighted=None, max_worst=None, min_w=0
     if feas:
         feas.sort()
         _, j, pw, worst = feas[0]
+        if CFG["margin"] > 0:                       # safety margin: step up to the next grid size >= (1+margin) x chosen
+            lv, d0, _ = cands[j]
+            bigger = [i for i, c in enumerate(cands) if c[0] == lv and np.sign(c[1]) == np.sign(d0) and abs(c[1]) >= abs(d0) * (1 + CFG["margin"]) - 1e-9]
+            if bigger:
+                j = min(bigger, key=lambda i: abs(cands[i][1]))
         return Decision("DECIDE", cands[j], pw, worst, n_ok(j), len(worlds), cands[j][2], curve)
     u0 = -L_FAIL * float((W * P[:, 0]).sum())
     if best is not None and best_u > u0:
@@ -502,5 +520,5 @@ def evsi_scores(worlds, weights, last_rows, cands, P, H, S=4, M=24, seed=0, safe
 
 
 def apply_posterior(worlds, weights, last_rows, path, forced_node):
-    ll = np.array([path_loglik(w, last_rows[-TAU:], path, {forced_node}) for w in worlds])
+    ll = np.array([path_loglik_batch(w, last_rows[-TAU:], path[None], {forced_node})[0] for w in worlds])
     return normalise(np.log(np.asarray(weights) + 1e-300) + ll)

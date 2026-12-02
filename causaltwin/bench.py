@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .pipeline import (correlational_policy, oracle_policy, prepare, robust_policy, single_policy)
+from .pipeline import (correlational_policy, oracle_policy, prepare_cached, robust_policy, single_policy)
 from .plant import make_scenario
 
 POLICIES = ["oracle", "correlational", "single_random", "single_map_probes", "dop", "random_probes_robust",
@@ -23,10 +23,10 @@ def run_seed(seed, policies=POLICIES, use_oracle=False, cfg=None):
     if cfg:
         from . import engine
         engine.CFG.update(cfg)
-    sc = make_scenario(seed)
-    if not sc.ok:
-        return {"seed": seed, "skipped": True, "reason": f"incident p={sc.p_fail_nothing:.2f}"}
-    prep = prepare(sc, seed, use_oracle=use_oracle)
+    prep = prepare_cached(seed, use_oracle=use_oracle)
+    if prep is None:
+        return {"seed": seed, "skipped": True, "reason": "no dangerous incident"}
+    sc = prep.sc
     out = {"seed": seed, "amb": sc.params.ambiguity, "extra_conf": sc.params.extra_conf,
            "maint": sc.params.maint["target"], "n_worlds": len(prep.worlds),
            "n_undirected": len(prep.graph["undirected"]), "rows": []}
@@ -121,7 +121,7 @@ def main():
     seeds = parse_seeds(a.seeds)
     cfg = {}
     for kv in filter(None, a.cfg.split(",")):
-        k, v = kv.split("="); cfg[k] = float(v) if k != "net" else bool(int(v))
+        k, v = kv.split("="); cfg[k] = bool(int(v)) if k in ("net", "ar_lik") else float(v)
     if "M" in cfg: cfg["M"] = int(cfg["M"])
     pol = a.policies.split(",")
     from joblib import Parallel, delayed

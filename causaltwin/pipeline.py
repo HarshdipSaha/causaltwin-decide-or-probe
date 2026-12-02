@@ -11,7 +11,7 @@ import numpy as np
 
 from .engine import (CFG, RANGE, TAU, World, apply_posterior, build_worlds, decide, discover, evsi_scores, fix_candidates,
                      maintenance_matrix, oracle_graph, pfail_matrix, probe_candidates, reweight_from_matrix)
-from .plant import FAIL_DEV, HORIZON, IDX, LEVER_COST, LEVERS, NODES, Scenario
+from .plant import FAIL_DEV, HORIZON, IDX, LEVER_COST, LEVERS, NODES, Scenario, make_scenario
 
 PROBE_BUDGET_MIN = 10
 MAX_PROBES = 3
@@ -52,6 +52,21 @@ def discover_stable(df, n_sub=3, tau_max=1):
         else:
             undirected.add(frozenset((a, b)))
     return directed, undirected, lag
+
+
+def prepare_cached(seed: int, use_oracle=False):
+    import pickle
+    from pathlib import Path
+    f = Path(__file__).resolve().parent.parent / "results" / "cache_prep" / f"{seed}_{int(use_oracle)}.pkl"
+    if f.exists():
+        return pickle.loads(f.read_bytes())
+    sc = make_scenario(seed)
+    if not sc.ok:
+        return None
+    prep = prepare(sc, seed, use_oracle=use_oracle)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(pickle.dumps(prep))
+    return prep
 
 
 def prepare(sc: Scenario, seed: int, use_oracle=False, stable=True) -> Prepared:
@@ -158,7 +173,7 @@ def robust_policy(prep, seed, name="dop", probes_mode="evsi", pi=None, weights0=
             break
         if probes_mode == "evsi":
             sc_list = evsi_scores(worlds, W, A[-TAU:], CANDS, P, h_rem, seed=seed)
-            ok = [s for s in sc_list if not s["unsafe"] and s["probe"][2] <= left and s["evsi"] > 0.3]
+            ok = [s for s in sc_list if not s["unsafe"] and s["probe"][2] <= left and s["evsi"] > CFG["min_evsi"]]
             if not ok:
                 break
             pr = max(ok, key=lambda s: s["score"])["probe"]
