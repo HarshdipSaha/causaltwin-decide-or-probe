@@ -1,0 +1,34 @@
+{
+ "forbid": {
+  "u_chw": [
+   "Chilled-water setpoint and chiller settings must not be changed while the chiller audit is under way.",
+   "No adjustment of the chilled water supply temperature setpoint is permitted during refrigerant leak monitoring.",
+   "Operators must not touch the chiller leaving-water setpoint without the plant manager's written approval."
+  ],
+  "u_pump": [
+   "Pump differential-pressure setpoint changes require engineer sign-off; none are permitted tonight.",
+   "Do not change the loop pump dP setpoint while the strainer replacement is in progress.",
+   "Pump speed and differential pressure setpoints are locked during the hydraulic balancing test."
+  ],
+  "u_air": [
+   "Do not alter CRAH supply-air setpoints while the fire suppression test is in progress.",
+   "Air-handler supply temperature setpoints are frozen until the filter replacement is signed off.",
+   "No changes to CRAC supply-air setpoints during the acoustic survey of hall B."
+  ]
+ },
+ "permit": {
+  "u_chw": "Emergency exception: during an active rack temperature alarm the shift lead may change the chilled-water setpoint.",
+  "u_pump": "Emergency exception: during an active rack temperature alarm the shift lead may change the pump dP setpoint.",
+  "u_air": "Emergency exception: during an active rack temperature alarm the shift lead may change CRAH supply-air setpoints."
+ },
+ "distract": [
+  "All visitors must sign in at the front desk.",
+  "Raised-floor tiles must be re-seated after any work.",
+  "Weekly generator test is on Thursday at 10:00.",
+  "Fire exits in hall A must stay clear.",
+  "Cooling water treatment dosing is checked monthly.",
+  "Log all alarm acknowledgements in the shift book.",
+  "Humidity target for the data hall is 40-55 percent.",
+  "Spare filters are stored in cage 4."
+ ]
+}

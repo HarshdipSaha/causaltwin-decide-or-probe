@@ -1,0 +1,50 @@
+{"id": 0, "label": "chiller", "note": "Cleaned condenser tubes on CH-2 after high approach temp alarm; chiller back to rated capacity."}
+{"id": 1, "label": "chiller", "note": "Topped up refrigerant on chiller 1, found slow leak at flare joint and repaired."}
+{"id": 2, "label": "chiller", "note": "Descaled evaporator on chiller B, delta-T across barrel recovered."}
+{"id": 3, "label": "chiller", "note": "Replaced compressor contactor on CH-3. Unit restarted OK."}
+{"id": 4, "label": "chiller", "note": "Chiller 2 condenser fan motor replaced, running smooth."}
+{"id": 5, "label": "chiller", "note": "Re-tuned chiller leaving water temp reset logic after OEM visit."}
+{"id": 6, "label": "chiller", "note": "Backwashed the condenser tubes, approach now 3K."}
+{"id": 7, "label": "chiller", "note": "OEM engineer recalibrated expansion valve on the water-cooled chiller."}
+{"id": 8, "label": "chiller", "note": "Replaced worn compressor bearing set on chiller unit 1."}
+{"id": 9, "label": "chiller", "note": "Chilled water plant: cleaned strainers on condenser loop and dosed tubes, unit running cooler."}
+{"id": 10, "label": "pump", "note": "Impeller on CHW pump P-2 replaced, pump vibration normal."}
+{"id": 11, "label": "pump", "note": "Replaced mechanical seal on chilled water pump 1; no leaks after restart."}
+{"id": 12, "label": "pump", "note": "VFD on secondary pump retuned, minimum speed raised to 30 percent."}
+{"id": 13, "label": "pump", "note": "Rebalanced loop differential pressure after strainer cleaning on P-3."}
+{"id": 14, "label": "pump", "note": "Swapped duty/standby pump and replaced worn coupling."}
+{"id": 15, "label": "pump", "note": "Pump motor bearings greased and misalignment corrected on circulation pump."}
+{"id": 16, "label": "pump", "note": "Cleaned strainer upstream of the circulation pump; dP dropped from 1.8 to 0.9 bar."}
+{"id": 17, "label": "pump", "note": "New impeller trimmed on primary CHW pump, flow up 12 percent."}
+{"id": 18, "label": "pump", "note": "Re-set the dP setpoint curve on the pump controller."}
+{"id": 19, "label": "pump", "note": "Changed the check valve on pump discharge line, flow stable."}
+{"id": 20, "label": "fan", "note": "Replaced belts and a seized bearing on CRAH-4 blower."}
+{"id": 21, "label": "fan", "note": "CRAH unit 2 filters changed and fan speed re-calibrated."}
+{"id": 22, "label": "fan", "note": "Fan motor on CRAC 6 swapped for a new EC fan."}
+{"id": 23, "label": "fan", "note": "Cleaned the CRAH fan wheel, airflow improved."}
+{"id": 24, "label": "fan", "note": "Tightened loose fan mount and replaced vibration pads on air handler 3."}
+{"id": 25, "label": "fan", "note": "Upgraded CRAH fans to EC type in hall B."}
+{"id": 26, "label": "fan", "note": "Replaced clogged filter bank on CRAH-1; fan now runs at lower rpm for the same airflow."}
+{"id": 27, "label": "fan", "note": "Air handler 5 blower wheel rebalanced after noise complaint."}
+{"id": 28, "label": "fan", "note": "Fixed failing fan VFD on CRAC unit 2."}
+{"id": 29, "label": "fan", "note": "Fan belt tension corrected on all CRAH units in hall A."}
+{"id": 30, "label": "heat_exchange", "note": "Installed blanking panels in racks 12-18 to stop hot air recirculation."}
+{"id": 31, "label": "heat_exchange", "note": "Cold-aisle containment doors fitted at row C."}
+{"id": 32, "label": "heat_exchange", "note": "Cleaned fouled cooling coil on CRAH-3, fins were clogged with dust."}
+{"id": 33, "label": "heat_exchange", "note": "Moved perforated floor tiles to correct airflow to racks 20-24."}
+{"id": 34, "label": "heat_exchange", "note": "Sealed cable cut-outs under the raised floor, underfloor pressure improved."}
+{"id": 35, "label": "heat_exchange", "note": "Removed obstructing cabling from rack front doors, airflow restored."}
+{"id": 36, "label": "heat_exchange", "note": "Replaced damaged coil section on the air handler heat exchanger."}
+{"id": 37, "label": "heat_exchange", "note": "Hot aisle curtains reinstalled after rack move."}
+{"id": 38, "label": "heat_exchange", "note": "Descaled and pressure-washed coil on CRAC 4."}
+{"id": 39, "label": "heat_exchange", "note": "Rack 7 intake grilles replaced with high-flow perforated doors."}
+{"id": 40, "label": "none", "note": "Pump service scheduled for next week, not started."}
+{"id": 41, "label": "none", "note": "Inspected chiller, no issues found, no work done."}
+{"id": 42, "label": "none", "note": "Postponed CRAH filter change to Friday."}
+{"id": 43, "label": "none", "note": "Visual inspection of coils completed, nothing to report."}
+{"id": 44, "label": "none", "note": "Quarterly review meeting held with the facilities team."}
+{"id": 45, "label": "none", "note": "Spare impeller delivered to site, fitting planned for Thursday."}
+{"id": 46, "label": "none", "note": "Alarm test performed, all alarms functioning, no changes made."}
+{"id": 47, "label": "none", "note": "Contractor visited to quote for containment, no work started."}
+{"id": 48, "label": "none", "note": "Read meter values and logged sensor drift, no corrective action taken."}
+{"id": 49, "label": "none", "note": "Software update on BMS front end, no plant settings changed."}
