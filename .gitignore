@@ -20,3 +20,18 @@ venv/
 *.log
 .DS_Store
 Thumbs.db
+
+# large real datasets (re-download: see README)
+data/real/*.zip
+data/real/*.tar.xz
+data/real/hydraulic/
+data/real/zenodo/
+data/real/*.csv
+
+# logs and renders
+results/*.log
+deck/render/
+deck/_render.ps1
+nohup.out
+scripts_smoke*.py
+scripts_feas.py
