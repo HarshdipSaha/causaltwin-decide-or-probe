@@ -1,0 +1,9 @@
+-r requirements.txt
+scipy
+scikit-learn
+tigramite
+joblib
+python-dotenv
+groq
+typesafe-sdk
+pytest

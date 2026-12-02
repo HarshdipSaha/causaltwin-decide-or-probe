@@ -1,0 +1,8 @@
+[theme]
+primaryColor = "#E07B20"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6FA"
+textColor = "#1F2937"
+
+[browser]
+gatherUsageStats = false

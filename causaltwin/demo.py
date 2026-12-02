@@ -5,15 +5,15 @@ import numpy as np
 
 from . import notes as N
 from .engine import CFG, TAU, decide, pfail_matrix
-from .pipeline import CANDS, prepare, robust_policy
+from .pipeline import CANDS, prepare_cached, robust_policy
 from .plant import HORIZON, IDX, LEVERS, NODES, SENSOR, make_scenario
 
 
 def run_case(seed: int, with_notes: bool = True, reader: str = "jev"):
-    sc = make_scenario(seed)
-    if not sc.ok:
-        return {"ok": False, "reason": f"incident not dangerous enough (p={sc.p_fail_nothing:.2f})"}
-    prep = prepare(sc, seed)
+    prep = prepare_cached(seed)
+    if prep is None:
+        return {"ok": False, "reason": "incident not dangerous enough on this seed"}
+    sc = prep.sc
     A = prep.A
     tgt = sc.params.maint["target"]
     note_text, style = N.write_note(seed, tgt)
