@@ -35,3 +35,7 @@ If probing doesn't beat random probes: "CausalTwin-Bench + Decide-or-Abstain: th
 
 ## First action
 Write `plant.py` with the state-responsive supervisor and setpoint interventions. Hand-code the oracle worlds and run gate 1 on 30 seeds before any discovery or UI code.
+
+## Change after the council (1 Dec, not re-reviewed)
+At the user's request, Jev entered the scored path to read maintenance notes. This changes the ruling that kept language models out of scoring. The council's objection (a model reading a manual we wrote recovers our graph) is handled by: the reader never sees the graph; notes state events, not causal structure; writer and reader are different models; a hand-written set; a wrong-note sweep; and Gate J. See spec §6.
+
