@@ -1,0 +1,1 @@
+{"answers": {"done": {"type": "noul", "noul": 0.93}, "target": {"type": "choice", "choice": "chiller", "confidence": 1.0, "probabilities": {"chiller": 1.0, "pump": 0.0, "fan": 0.0, "heat_exchange": 0.0, "none_or_unclear": 0.0}}}, "usage": [527, 74]}

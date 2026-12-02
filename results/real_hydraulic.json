@@ -1,0 +1,107 @@
+{
+ "n_healthy": 21,
+ "n_fault_cycles": 566,
+ "counts": {
+  "cooler": 242,
+  "valve": 30,
+  "pump": 22,
+  "accumulator": 272
+ },
+ "top_broken_equations": {
+  "cooler": [
+   [
+    "PS6",
+    326.0
+   ],
+   [
+    "PS5",
+    302.1
+   ],
+   [
+    "FS2",
+    133.6
+   ],
+   [
+    "CE",
+    122.9
+   ]
+  ],
+  "valve": [
+   [
+    "PS2",
+    29.3
+   ],
+   [
+    "PS1",
+    15.3
+   ],
+   [
+    "TS4",
+    8.2
+   ],
+   [
+    "TS2",
+    7.9
+   ]
+  ],
+  "pump": [
+   [
+    "FS1",
+    33.1
+   ],
+   [
+    "PS2",
+    26.3
+   ],
+   [
+    "PS6",
+    23.7
+   ],
+   [
+    "PS1",
+    21.7
+   ]
+  ],
+  "accumulator": [
+   [
+    "PS4",
+    70.9
+   ],
+   [
+    "PS6",
+    45.7
+   ],
+   [
+    "VS1",
+    44.4
+   ],
+   [
+    "CP",
+    39.8
+   ]
+  ]
+ },
+ "leave_one_severity_out_balanced_accuracy": {
+  "mechanism_fingerprint": 0.737,
+  "raw_sensor_shifts": 0.735,
+  "chance": 0.25
+ },
+ "per_component_recall": {
+  "cooler": {
+   "fingerprint_recall": 0.975,
+   "raw_recall": 0.971
+  },
+  "valve": {
+   "fingerprint_recall": 0.667,
+   "raw_recall": 0.667
+  },
+  "pump": {
+   "fingerprint_recall": 1.0,
+   "raw_recall": 1.0
+  },
+  "accumulator": {
+   "fingerprint_recall": 0.305,
+   "raw_recall": 0.301
+  }
+ }
+}

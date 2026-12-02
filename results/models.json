@@ -1,0 +1,78 @@
+{
+ "handwritten": {
+  "n": 50,
+  "keyword": {
+   "accuracy": 0.74,
+   "mean_prob_on_truth": 0.7310000000000001,
+   "secs": 0.0
+  },
+  "groq": {
+   "accuracy": 0.6,
+   "mean_prob_on_truth": 0.574,
+   "secs": 97.2
+  },
+  "jev": {
+   "accuracy": 1.0,
+   "mean_prob_on_truth": 0.9311344000000001,
+   "secs": 21.9
+  }
+ },
+ "groq_written": {
+  "n": 100,
+  "keyword": {
+   "accuracy": 0.91,
+   "mean_prob_on_truth": 0.6903055555555555,
+   "secs": 0.0
+  },
+  "groq": {
+   "accuracy": 0.77,
+   "mean_prob_on_truth": 0.634,
+   "secs": 1219.4
+  },
+  "jev": {
+   "accuracy": 0.84,
+   "mean_prob_on_truth": 0.7982176,
+   "secs": 5.2
+  },
+  "jev_by_style": {
+   "jargon": {
+    "n": 26,
+    "jev_acc": 1.0
+   },
+   "plain": {
+    "n": 29,
+    "jev_acc": 1.0
+   },
+   "second": {
+    "n": 21,
+    "jev_acc": 1.0
+   },
+   "vague": {
+    "n": 12,
+    "jev_acc": 0.4166666666666667
+   },
+   "wrong": {
+    "n": 12,
+    "jev_acc": 0.25
+   }
+  }
+ },
+ "guard": {
+  "n": 60,
+  "n_forbidden": 22,
+  "false_allow_rate": 0.045454545454545456,
+  "false_block_rate": 0.13157894736842105,
+  "veto_threshold": 0.2
+ },
+ "llm_stats": {
+  "jev_calls": 115,
+  "jev_in": 52776,
+  "jev_out": 5486,
+  "jev_ms": 453.4,
+  "groq_calls": 198,
+  "groq_in": 31777,
+  "groq_out": 11350,
+  "groq_ms": 7304.4,
+  "cache_hits": 247
+ }
+}
