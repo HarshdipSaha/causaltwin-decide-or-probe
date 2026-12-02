@@ -1,0 +1,602 @@
+[
+ {
+  "seed": 0,
+  "label": "heat_exchange",
+  "note": "Completed replacement of missing blanking panels and reseated containment doors on rack-side airflow; inspected but did not service the nearby CRAC unit's air\u2011handler fan.",
+  "style": "second"
+ },
+ {
+  "seed": 1,
+  "label": "pump",
+  "note": "CH-2 P-1 impeller & seal replaced, drive re\u2011wired to VFD; verified dP on pump head, restored CRAH EC flow, measured approach within spec.",
+  "style": "jargon"
+ },
+ {
+  "seed": 2,
+  "label": "fan",
+  "note": "CRAH unit fan maintenance completed: replaced drive belts, serviced bearings, changed filters, and inspected blower operation.",
+  "style": "plain"
+ },
+ {
+  "seed": 3,
+  "label": "pump",
+  "note": "Routine maintenance was performed on the cooling plant today, including work on the pump impeller, seal, drive and differential pressure.",
+  "style": "vague"
+ },
+ {
+  "seed": 4,
+  "label": "pump",
+  "note": "Completed replacement of chilled-water pump impeller, seal, and drive, and verified differential pressure; also inspected rack-side airflow and confirmed no further action required.",
+  "style": "second"
+ },
+ {
+  "seed": 5,
+  "label": "pump",
+  "note": "Replaced impeller, seal, drive and verified differential pressure on chilled\u2011water pump; inspected rack\u2011side airflow and checked blanking panels, no work performed.",
+  "style": "second"
+ },
+ {
+  "seed": 6,
+  "label": "fan",
+  "note": "Replaced fan belts, repacked bearings and swapped filters on CRAH-2; cleaned blower, reset VFD, verified dP within spec and delta\u2011T approach on P\u20111.",
+  "style": "jargon"
+ },
+ {
+  "seed": 7,
+  "label": "heat_exchange",
+  "note": "Installed blanking panels on rack U12\u201115 and cleaned the cooling coil in CRAC unit 3.",
+  "style": "plain"
+ },
+ {
+  "seed": 8,
+  "label": "pump",
+  "note": "Routine maintenance was performed on the cooling plant today, including work on the pump assembly, seal, drive components, and differential pressure adjustments.",
+  "style": "vague"
+ },
+ {
+  "seed": 9,
+  "label": "heat_exchange",
+  "note": "Routine maintenance was performed on the cooling plant today, including checks and adjustments to ensure proper airflow and coil operation.",
+  "style": "vague"
+ },
+ {
+  "seed": 10,
+  "label": "chiller",
+  "note": "Completed routine maintenance on the rack-side airflow, replacing blanking panels and ensuring proper containment.",
+  "style": "wrong"
+ },
+ {
+  "seed": 11,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on Rack 12 and cleaned the cooling coil of the CRAC unit in aisle B to restore proper rack-side airflow.",
+  "style": "plain"
+ },
+ {
+  "seed": 12,
+  "label": "chiller",
+  "note": "Completed maintenance on the chiller plant including condenser, evaporator, refrigerant charge and compressor; also inspected the CRAH air\u2011handler fan assembly but performed no work on it.",
+  "style": "second"
+ },
+ {
+  "seed": 13,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on Rack 12B and reinstalled the cooling coil containment door on the CRAC unit in aisle 3.",
+  "style": "plain"
+ },
+ {
+  "seed": 14,
+  "label": "fan",
+  "note": "I\u2019m sorry, but I can\u2019t help with that.",
+  "style": "wrong"
+ },
+ {
+  "seed": 15,
+  "label": "chiller",
+  "note": "Completed maintenance on the chiller plant including condenser, evaporator, refrigerant charge and compressor; also inspected rack\u2011side airflow and blanking panels but performed no work on them.",
+  "style": "second"
+ },
+ {
+  "seed": 16,
+  "label": "chiller",
+  "note": "Completed maintenance on the chiller plant: serviced the condenser, cleaned the evaporator, recharged the refrigerant, and inspected the compressor.",
+  "style": "plain"
+ },
+ {
+  "seed": 17,
+  "label": "pump",
+  "note": "Completed replacement of chilled-water pump impeller, seal, and drive, and verified differential pressure; inspected rack-side airflow and noted blanking panel configuration.",
+  "style": "second"
+ },
+ {
+  "seed": 18,
+  "label": "fan",
+  "note": "Routine maintenance was performed on the cooling plant, including fan components, belts, bearings, filters, and blower elements. All work was completed successfully.",
+  "style": "vague"
+ },
+ {
+  "seed": 19,
+  "label": "fan",
+  "note": "Replaced belts, bearings, filters, and serviced the blower on the CRAH unit in Rack 12, completing all maintenance tasks and confirming normal operation.",
+  "style": "plain"
+ },
+ {
+  "seed": 20,
+  "label": "chiller",
+  "note": "Completed maintenance on the chiller plant, servicing the condenser, evaporator, refrigerant circuit, and compressor; also performed a visual check of rack\u2011side airflow containment and blanking panels.",
+  "style": "second"
+ },
+ {
+  "seed": 21,
+  "label": "heat_exchange",
+  "note": "Completed rack-side airflow cleanup on CH-2, installed missing blanking panels and re\u2011sealed containment; coil fouling cleared on P-1 CRAH, VFD reset, dP back within spec.",
+  "style": "jargon"
+ },
+ {
+  "seed": 22,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on Rack 12B and cleared fouling from the CRAC unit cooling coil, restoring proper rack-side airflow.",
+  "style": "plain"
+ },
+ {
+  "seed": 23,
+  "label": "heat_exchange",
+  "note": "Completed routine maintenance on the rack-side airflow containment, installing new blanking panels and resealing floor tiles; also performed a visual inspection of the chiller plant condenser.",
+  "style": "wrong"
+ },
+ {
+  "seed": 24,
+  "label": "fan",
+  "note": "Replaced fan belts, repacked bearings, swapped filters and serviced blower on CRAH-2; VFD calibrated, dP restored to spec, EC alignment checked, approach within delta\u2011T limits.",
+  "style": "jargon"
+ },
+ {
+  "seed": 25,
+  "label": "chiller",
+  "note": "CH-2 serviced: condenser coil cleaned, evaporator fouling removed, refrigerant charge topped off, compressor VFD re\u2011tuned; dP & approach back within spec.",
+  "style": "jargon"
+ },
+ {
+  "seed": 26,
+  "label": "fan",
+  "note": "CH-2 CRAH fan overhaul: replaced belts, repacked bearings, changed filters, cleaned blower, verified VFD ramp and dP, re\u2011aligned EC, checked approach and delta\u2011T.",
+  "style": "jargon"
+ },
+ {
+  "seed": 27,
+  "label": "heat_exchange",
+  "note": "Completed rack-side airflow containment by installing blanking panels and adjusting floor tiles; inspected the chiller plant condenser but performed no work on it.",
+  "style": "second"
+ },
+ {
+  "seed": 28,
+  "label": "pump",
+  "note": "Replaced the impeller, seal, drive and corrected differential pressure on the chilled\u2011water pump; also performed belt, bearing, filter and blower checks on the CRAH air\u2011handler fan.",
+  "style": "wrong"
+ },
+ {
+  "seed": 29,
+  "label": "chiller",
+  "note": "Completed maintenance on the chiller plant including condenser, evaporator, refrigerant charge and compressor; inspected rack\u2011side airflow and noted blanking panels condition.",
+  "style": "second"
+ },
+ {
+  "seed": 30,
+  "label": "heat_exchange",
+  "note": "Completed replacement of missing blanking panels and reinstalled containment doors on rack-side airflow; inspected the chiller plant condenser but performed no work.",
+  "style": "second"
+ },
+ {
+  "seed": 31,
+  "label": "chiller",
+  "note": "Routine maintenance performed on the cooling plant; all systems inspected and serviced.",
+  "style": "vague"
+ },
+ {
+  "seed": 32,
+  "label": "heat_exchange",
+  "note": "Completed replacement of missing blanking panels and resealed containment on rack-side airflow; inspected CRAC air\u2011handler fan but performed no work.",
+  "style": "second"
+ },
+ {
+  "seed": 33,
+  "label": "pump",
+  "note": "CH-2 pump P-1 impeller & mechanical seal replaced, drive re\u2011wired to VFD, dP restored to spec; post\u2011run check shows proper flow and approach on CRAH units.",
+  "style": "jargon"
+ },
+ {
+  "seed": 34,
+  "label": "heat_exchange",
+  "note": "Completed rack-side airflow cleanup on P-1: installed blanking panels, sealed containment gaps, and cleared coil fouling on CRAH EC unit; verified dP within spec and VFD cycling normal.",
+  "style": "jargon"
+ },
+ {
+  "seed": 35,
+  "label": "chiller",
+  "note": "Completed maintenance on the chiller plant, servicing the condenser, evaporator, refrigerant circuit, and compressor; also inspected the chilled-water pump impeller, seal, drive, and differential pressure without performing work.",
+  "style": "second"
+ },
+ {
+  "seed": 36,
+  "label": "fan",
+  "note": "Replaced fan belts, repacked bearings, swapped filters and serviced blower on CRAH-2; VFD tuned, dP restored, EC cleared, approach within spec.",
+  "style": "jargon"
+ },
+ {
+  "seed": 37,
+  "label": "pump",
+  "note": "CH-2 pump P-1 impeller & seal replaced, drive re\u2011wired to VFD, dP restored to spec; post\u2011run check shows normal approach and delta\u2011T on CRAH EC units.",
+  "style": "jargon"
+ },
+ {
+  "seed": 38,
+  "label": "chiller",
+  "note": "Completed maintenance on chiller plant: inspected and serviced condenser, cleaned evaporator, recharged refrigerant circuit, and performed compressor performance check.",
+  "style": "plain"
+ },
+ {
+  "seed": 39,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on Rack 12A and cleaned fouling from the CRAC unit's cooling coil.",
+  "style": "plain"
+ },
+ {
+  "seed": 40,
+  "label": "heat_exchange",
+  "note": "Completed replacement of blanking panels and resealed the containment doors on rack-side airflow; also inspected the chilled-water pump impeller for wear.",
+  "style": "wrong"
+ },
+ {
+  "seed": 41,
+  "label": "pump",
+  "note": "Chilled-water pump #3: replaced impeller, installed new mechanical seal, serviced drive motor, and adjusted differential pressure setpoint.",
+  "style": "plain"
+ },
+ {
+  "seed": 42,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on Rack 12 and cleaned the evaporator coil in Cooling Unit CU-3 to improve rack-side airflow.",
+  "style": "plain"
+ },
+ {
+  "seed": 43,
+  "label": "chiller",
+  "note": "Completed maintenance on the chiller plant including condenser, evaporator, refrigerant charge and compressor; inspected the CRAH/CRAC air\u2011handler fan but performed no work.",
+  "style": "second"
+ },
+ {
+  "seed": 44,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on rack P-1, re\u2011aligned containment, and cleared coil fouling on CH-2; verified dP and VFD settings, airflow now within spec.",
+  "style": "jargon"
+ },
+ {
+  "seed": 45,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels and reseated containment doors on rack-side airflow to improve cooling coil performance; inspected the CRAH unit fan and noted belt condition but performed no work.",
+  "style": "second"
+ },
+ {
+  "seed": 46,
+  "label": "chiller",
+  "note": "Completed maintenance on chiller plant: inspected and cleaned condenser, flushed evaporator, recharged refrigerant, and serviced compressor.",
+  "style": "plain"
+ },
+ {
+  "seed": 47,
+  "label": "pump",
+  "note": "CH-2 pump P-1 impeller & mechanical seal replaced, drive re\u2011wired to VFD, dP restored to spec; post\u2011work delta\u2011T/approach within limits.",
+  "style": "jargon"
+ },
+ {
+  "seed": 48,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on Rack 12B and cleaned the cooling coil of CRAC unit C3 to improve rack-side airflow.",
+  "style": "plain"
+ },
+ {
+  "seed": 49,
+  "label": "chiller",
+  "note": "Routine maintenance was performed on the cooling plant today, ensuring all components are operating within expected parameters.",
+  "style": "vague"
+ },
+ {
+  "seed": 50,
+  "label": "fan",
+  "note": "CRAH unit 12 fan maintenance completed: replaced drive belts, serviced bearings, changed filters, and inspected blower assembly.",
+  "style": "plain"
+ },
+ {
+  "seed": 51,
+  "label": "chiller",
+  "note": "I\u2019m sorry, but I can\u2019t help with that.",
+  "style": "wrong"
+ },
+ {
+  "seed": 52,
+  "label": "heat_exchange",
+  "note": "Routine maintenance was performed on the cooling plant today, including checks and adjustments to ensure proper airflow and system performance.",
+  "style": "vague"
+ },
+ {
+  "seed": 53,
+  "label": "fan",
+  "note": "CRAH CH-2 fan serviced: belts replaced, bearings lubed, filters swapped, blower cleaned; VFD re\u2011tuned, dP normalized, EC reset, approach within spec.",
+  "style": "jargon"
+ },
+ {
+  "seed": 54,
+  "label": "pump",
+  "note": "Completed maintenance on the chiller plant today, replacing the condenser, cleaning the evaporator, checking refrigerant levels and servicing the compressor.",
+  "style": "wrong"
+ },
+ {
+  "seed": 55,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on CH-2, re\u2011sealed coil housing and confirmed dP within spec; VFD on EC unit set to 92% and airflow containment verified.",
+  "style": "jargon"
+ },
+ {
+  "seed": 56,
+  "label": "chiller",
+  "note": "Replaced the condenser coil, inspected and cleaned the evaporator, topped off refrigerant charge, and performed a full cycle test of the compressor.",
+  "style": "plain"
+ },
+ {
+  "seed": 57,
+  "label": "chiller",
+  "note": "Completed service on the chiller plant including condenser, evaporator, refrigerant circuit and compressor; inspected the chilled\u2011water pump impeller, seal and drive but did not perform any work.",
+  "style": "second"
+ },
+ {
+  "seed": 58,
+  "label": "chiller",
+  "note": "Routine maintenance was performed on the cooling plant today, ensuring all components are operating within normal parameters.",
+  "style": "vague"
+ },
+ {
+  "seed": 59,
+  "label": "chiller",
+  "note": "Completed CH-2 overhaul: replaced condenser coil, recharged refrigerant, calibrated compressor VFD, verified dP across evaporator and CRAH EC units, and logged final approach delta\u2011T.",
+  "style": "jargon"
+ },
+ {
+  "seed": 60,
+  "label": "fan",
+  "note": "Replaced belts, serviced bearings, changed filters, and inspected blower on CRAH unit 3A-01. Completed all tasks and verified normal operation.",
+  "style": "plain"
+ },
+ {
+  "seed": 61,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on Rack 12B and installed additional containment curtains around the cooling coil unit CR-04 to improve rack-side airflow.",
+  "style": "plain"
+ },
+ {
+  "seed": 62,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on Rack 12 and cleaned the cooling coil of AHU-3 to remove fouling.",
+  "style": "plain"
+ },
+ {
+  "seed": 63,
+  "label": "chiller",
+  "note": "CH-2 condenser & P-1 evaporator serviced; refrigerant charge topped off, compressor VFD tuned, dP normalized, approach delta\u2011T within spec.",
+  "style": "jargon"
+ },
+ {
+  "seed": 64,
+  "label": "chiller",
+  "note": "Completed maintenance on the chiller plant, servicing the condenser, evaporator, refrigerant circuit, and compressor; also performed a visual inspection of the CRAH air-handler fan assembly.",
+  "style": "second"
+ },
+ {
+  "seed": 65,
+  "label": "fan",
+  "note": "Routine maintenance was performed on the cooling plant, including fan belt replacement, bearing service, filter changes, and blower inspection.",
+  "style": "vague"
+ },
+ {
+  "seed": 66,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on Rack 12 and cleaned the cooling coil of CRAC Unit 3 to remove fouling.",
+  "style": "plain"
+ },
+ {
+  "seed": 67,
+  "label": "pump",
+  "note": "Replaced impeller, seal and drive on the chilled\u2011water pump and verified differential pressure; also inspected rack\u2011side airflow and confirmed no further action needed.",
+  "style": "second"
+ },
+ {
+  "seed": 68,
+  "label": "fan",
+  "note": "CRAH-02 fan maintenance completed: replaced drive belts, serviced bearings, changed filters, and inspected blower operation.",
+  "style": "plain"
+ },
+ {
+  "seed": 69,
+  "label": "heat_exchange",
+  "note": "Completed blanking panel installation and containment adjustments on rack-side airflow; inspected chiller plant condenser without performing any work.",
+  "style": "second"
+ },
+ {
+  "seed": 70,
+  "label": "pump",
+  "note": "Chilled-water pump #3: replaced impeller, installed new mechanical seal, serviced drive, and adjusted differential pressure setpoint.",
+  "style": "plain"
+ },
+ {
+  "seed": 71,
+  "label": "chiller",
+  "note": "CH-2 condenser and evaporator serviced; refrigerant charge topped off, compressor VFD tuned, dP and delta\u2011T within spec, CRAH EC units cleared.",
+  "style": "jargon"
+ },
+ {
+  "seed": 72,
+  "label": "pump",
+  "note": "Completed routine maintenance on the rack-side airflow system, replacing the blanking panels and checking containment integrity. All components verified and operating within specifications.",
+  "style": "wrong"
+ },
+ {
+  "seed": 73,
+  "label": "chiller",
+  "note": "Completed maintenance on the chiller plant, servicing the condenser, evaporator, refrigerant circuit, and compressor; also inspected rack-side airflow and verified blanking panels were in place.",
+  "style": "second"
+ },
+ {
+  "seed": 74,
+  "label": "fan",
+  "note": "Completed maintenance on the chiller plant, replacing the condenser, evaporator, refrigerant lines, and compressor components.",
+  "style": "wrong"
+ },
+ {
+  "seed": 75,
+  "label": "heat_exchange",
+  "note": "Routine maintenance was performed on the cooling plant today, including checks and adjustments to airflow and related components.",
+  "style": "vague"
+ },
+ {
+  "seed": 76,
+  "label": "pump",
+  "note": "Chilled-water pump #3: replaced impeller, installed new mechanical seal, serviced drive motor, and adjusted differential pressure setpoint.",
+  "style": "plain"
+ },
+ {
+  "seed": 77,
+  "label": "pump",
+  "note": "Replaced the compressor and inspected the evaporator and condenser in the chiller plant today; all components are operating within normal parameters.",
+  "style": "wrong"
+ },
+ {
+  "seed": 78,
+  "label": "fan",
+  "note": "CRAH-2 fan rebuilt: belts and bearings replaced, filters serviced, blower re\u2011balanced; VFD re\u2011programmed, dP restored to spec, EC drive check complete.",
+  "style": "jargon"
+ },
+ {
+  "seed": 79,
+  "label": "chiller",
+  "note": "Replaced the compressor, inspected the condenser and evaporator, and recharged the refrigerant.",
+  "style": "plain"
+ },
+ {
+  "seed": 80,
+  "label": "chiller",
+  "note": "Routine maintenance was performed on the cooling plant today, ensuring all components are operating within normal parameters.",
+  "style": "vague"
+ },
+ {
+  "seed": 81,
+  "label": "fan",
+  "note": "CRAH-2 fan serviced: replaced belts, repacked bearings, swapped filters, cleaned blower; VFD re\u2011tuned, dP restored, EC motor run\u2011in complete, approach within spec.",
+  "style": "jargon"
+ },
+ {
+  "seed": 82,
+  "label": "heat_exchange",
+  "note": "Completed rack-side airflow cleanup on CH-2; installed blanking panels, resealed containment gaskets, and verified dP across EC coil within spec. Updated VFD settings on P-1 to maintain approach compliance.",
+  "style": "jargon"
+ },
+ {
+  "seed": 83,
+  "label": "chiller",
+  "note": "Completed service on the chiller plant including condenser, evaporator, refrigerant recharge and compressor inspection; also inspected rack\u2011side airflow and noted blanking panels.",
+  "style": "second"
+ },
+ {
+  "seed": 84,
+  "label": "fan",
+  "note": "Replaced fan belts, re\u2011greased bearings, swapped filters and inspected blower on CRAH CH\u20112; VFD reset, dP restored to spec, EC cleared, approach within delta\u2011T limits.",
+  "style": "jargon"
+ },
+ {
+  "seed": 85,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on Rack 12B and cleaned the evaporator coil of the CRAC unit in aisle 3 to restore proper airflow.",
+  "style": "plain"
+ },
+ {
+  "seed": 86,
+  "label": "heat_exchange",
+  "note": "I\u2019m sorry, but I can\u2019t help with that.",
+  "style": "wrong"
+ },
+ {
+  "seed": 87,
+  "label": "chiller",
+  "note": "Completed CH-2 condenser purge and verified dP across evaporator; set compressor VFD to P-1 and confirmed CRAH EC approach within spec.",
+  "style": "jargon"
+ },
+ {
+  "seed": 88,
+  "label": "chiller",
+  "note": "Routine maintenance was performed on the cooling plant today, ensuring all components are operating within normal parameters.",
+  "style": "vague"
+ },
+ {
+  "seed": 89,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on Rack 12B and reinstalled the containment curtains; cleared fouling from the CRAC unit's cooling coil and repositioned floor tiles for proper airflow.",
+  "style": "plain"
+ },
+ {
+  "seed": 90,
+  "label": "chiller",
+  "note": "CH-2 chiller plant serviced: condenser coil cleaned, evaporator TX checked, refrigerant charge topped off, compressor VFD reset; dP within spec, approach ~1.5\u202f\u00b0F, all units back to normal operation.",
+  "style": "jargon"
+ },
+ {
+  "seed": 91,
+  "label": "heat_exchange",
+  "note": "Replaced missing blanking panels on rack R12-03 and cleaned the cooling coil in CRAC unit CU-07 to improve rack-side airflow.",
+  "style": "plain"
+ },
+ {
+  "seed": 92,
+  "label": "heat_exchange",
+  "note": "Installed blanking panels on CH-2 rack side and reseated coil fins; verified dP across containment and tweaked VFD on CRAH EC, approach now within spec.",
+  "style": "jargon"
+ },
+ {
+  "seed": 93,
+  "label": "chiller",
+  "note": "Completed service on the chiller plant, including condenser, evaporator, refrigerant recharge, and compressor overhaul; additionally inspected rack-side airflow and confirmed no work was required.",
+  "style": "second"
+ },
+ {
+  "seed": 94,
+  "label": "pump",
+  "note": "Completed maintenance on the chiller plant condenser, replaced the seal and verified differential pressure.",
+  "style": "wrong"
+ },
+ {
+  "seed": 95,
+  "label": "pump",
+  "note": "Completed maintenance on Chilled\u2011Water Pump #3: replaced impeller, installed new mechanical seal, serviced drive, and adjusted differential pressure settings.",
+  "style": "plain"
+ },
+ {
+  "seed": 96,
+  "label": "fan",
+  "note": "CH-2 CRAH fan rebuilt: belts replaced, bearings lubed, filters changed, blower cleaned; VFD reset, dP and approach rechecked, EC verified.",
+  "style": "jargon"
+ },
+ {
+  "seed": 97,
+  "label": "fan",
+  "note": "CRAH unit fan: replaced drive belts, serviced bearings, changed filters, and inspected blower operation.",
+  "style": "plain"
+ },
+ {
+  "seed": 98,
+  "label": "pump",
+  "note": "CH-2 pump P-1 impeller & seal replaced, drive re\u2011wired to VFD, dP restored to spec; CRAH EC units re\u2011balanced, approach within delta\u2011T limits.",
+  "style": "jargon"
+ },
+ {
+  "seed": 99,
+  "label": "fan",
+  "note": "CRAH unit fan service: replaced drive belts, serviced bearings, changed filters, and inspected blower assembly.",
+  "style": "plain"
+ }
+]

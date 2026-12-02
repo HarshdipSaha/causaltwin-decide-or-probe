@@ -1,5 +1,11 @@
 # CausalTwin: Decide-or-Probe — build spec
 
+> **Status note (2 Dec 2026).** This file is the design plan written before building. The built system and measured
+> results differ in places: probing and note evidence did not help on the held-out benchmark, the tigramite-only discovery
+> needed site-topology background knowledge, and the Kaggle/Tennessee Eastman pieces were not built. Measured results and
+> what is real or simulated are in `README.md`.
+
+
 SNH'26 AI track, challenge **SNH-AI-01 CausalTwin**. Solo, build 1–6 Dec 2026, laptop only (12 cores, no GPU, Windows, Python 3.12).
 Status: spec v2, 1 Dec 2026: LLM council design (`docs/council-verdict.md`) plus Jev integration (§6, added after the council and not re-reviewed by it). Nothing built.
 
