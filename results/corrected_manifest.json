@@ -1,0 +1,39 @@
+{
+  "commit": "16f376a903f486b70de77215c7f6a55e663121d7",
+  "started_utc": "2026-12-03T07:52:28.924252+00:00",
+  "cfg": {
+    "max_w": 0.02,
+    "max_worst": 0.05,
+    "M": 64,
+    "net": true,
+    "temper": 0.05,
+    "ar_lik": false,
+    "probe_temper": 1.0,
+    "min_evsi": 0.3,
+    "margin": 0.25
+  },
+  "min_world_weight": 0.05,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "command": [
+    "H:\\augsepthacks\\PAID SPEC HACK\\.venv\\Scripts\\python.exe",
+    "-m",
+    "causaltwin.bench",
+    "--seeds",
+    "300-399",
+    "--jobs",
+    "6",
+    "--policies",
+    "oracle,correlational,single_random,single_map,zero_probe_robust,dop",
+    "--out",
+    "H:\\augsepthacks\\PAID SPEC HACK\\results\\corrected_300-399.json"
+  ],
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "tigramite": "5.2.10.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "psutil": "7.2.2"
+  }
+}

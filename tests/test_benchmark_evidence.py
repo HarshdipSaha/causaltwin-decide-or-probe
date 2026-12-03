@@ -31,3 +31,19 @@ def test_summary_separates_verification_best_guess_and_abstention():
     assert s["verified_coverage"] == 1 / 3
     assert s["action_coverage"] == 2 / 3
     assert s["fix_cost"] == 2 / 3
+
+
+def test_policy_errors_reduce_recommendation_coverage():
+    row = dict(policy="p", seed=1, kind="DECIDE", fix=["u_chw", 1], fix_cost=1,
+               success=True, harm=False, p_fail=0, total_cost=1, probe_min=0, failed_probe=False)
+    s = summarise([dict(oracle_feasible=True, rows=[row]),
+                   dict(oracle_feasible=True, rows=[dict(policy="p", error="failed")])], ["p"])["p"]
+    assert s["verified_coverage"] == 0.5
+    assert s["errors"] == 1
+
+
+def test_temperature_baseline_decide_is_not_causal_verification():
+    row = dict(policy="correlational", seed=1, kind="DECIDE", fix=["u_chw", 1], fix_cost=1,
+               success=True, harm=False, p_fail=0, total_cost=1, probe_min=0, failed_probe=False)
+    s = summarise([dict(oracle_feasible=True, rows=[row])], ["correlational"])["correlational"]
+    assert s["verified_coverage"] is None

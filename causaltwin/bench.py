@@ -86,6 +86,7 @@ def parse_seeds(s):
 
 
 def summarise(results, policies=POLICIES + NOTE_POLICIES):
+    eligible = [x for x in results if not x.get("skipped") and x.get("oracle_feasible")]
     rows = [r for res in results if not res.get("skipped") and res.get("oracle_feasible") for r in res["rows"] if "error" not in r]
     summ = {}
     for p in policies:
@@ -96,12 +97,16 @@ def summarise(results, policies=POLICIES + NOTE_POLICIES):
         summ[p] = {"n": len(pr), "success": g("success"), "harm": g("harm"), "p_fail": g("p_fail"),
                    "total_cost": g("total_cost"), "probe_min": g("probe_min"), "failed_probe": g("failed_probe"),
                    "unverified": float(np.mean([r["kind"] in ("UNVERIFIED", "ABSTAIN", "BEST_GUESS") for r in pr]))}
-        verified = [r for r in pr if r["kind"] == "DECIDE"]
+        attempted = [r for x in eligible for r in x["rows"] if r["policy"] == p]
+        denominator = len(attempted)
+        causal_verification = p not in ("oracle", "correlational")
+        verified = [r for r in pr if r["kind"] == "DECIDE"] if causal_verification else []
         summ[p].update({"verified_n": len(verified),
+                        "attempted_n": denominator, "errors": sum("error" in r for r in attempted),
                         "best_guess_n": sum(r["kind"] in ("UNVERIFIED", "BEST_GUESS") for r in pr),
                         "abstain_n": sum(r["kind"] == "ABSTAIN" for r in pr),
-                        "verified_coverage": len(verified) / len(pr),
-                        "action_coverage": sum(r.get("fix") is not None for r in pr) / len(pr),
+                        "verified_coverage": len(verified) / denominator if causal_verification else None,
+                        "action_coverage": sum(r.get("fix") is not None for r in pr) / denominator,
                         "verified_success": float(np.mean([r["success"] for r in verified])) if verified else None,
                         "fix_cost": g("fix_cost")})
     return summ
