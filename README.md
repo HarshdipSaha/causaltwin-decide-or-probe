@@ -1,25 +1,105 @@
 # CausalTwin: Robust Decisions
 
-SNH'26 AI track, **SNH-AI-01 CausalTwin**. Built by Harshdip Saha.
+SNH'26 · AI · SNH-AI-01 · Harshdip Saha
 
-Evaluate candidate fixes across rival causal explanations and show when the evidence is insufficient.
+**[Open the app](https://causaltwin-decide-or-probe.streamlit.app/)** · [Live-input guide](docs/live-input.md) ·
+[Frozen v2 protocol](docs/signed-evaluation-protocol.md) · [Operator review](docs/operator-review.md)
 
-**[Open the interactive demo](https://causaltwin-decide-or-probe.streamlit.app/)** ·
-[Evaluation protocol](docs/evaluation-protocol.md) · [Operator review guide](docs/operator-review.md)
+## What improved
 
-## New: analyse supplied cooling logs
+The app now runs causal discovery and intervention analysis on supplied cooling logs in the cloud.
+It requires the documented nine-sensor schema, topology and units, not arbitrary-domain data.
+The included 1,906-row CSV is **simulated**. No simulator, oracle or external model API is called
+for uploads; no real counterfactual outcome is invented. Inputs and results stay in session memory.
 
-The **Analyse logs** tab accepts a CSV and runs discovery, model fitting and intervention
-analysis in the cloud. It requires the documented nine-sensor cooling schema and units;
-it is not an arbitrary-domain uploader. The downloadable 1,906-row example is simulated.
-No hidden simulator or external model API is called, and no known field outcome is claimed.
-Uploads/results stay in session memory. [Input guide](docs/live-input.md).
+The engine uses the site's documented cooling-effort signs: thermal-incident actions increase
+cooling rather than propose reductions. This rule applies to MAP and robust methods equally.
+It is domain knowledge, not a newly discovered causal sign or an operational safety guarantee.
+Graph enumeration and tie breaks are deterministic, with versioned caches. Invalid forecasts
+fail closed. Healthy uploaded periods prefer no action if the no-change baseline passes checks.
 
-The current engine uses documented positive cooling-effort controls during thermal incidents,
-and deterministic graph enumeration/tie breaks. Fitted thermal coefficient bounds were rejected
-because they regressed on the second development batch. The frozen 400?499 comparison will
-report the operating-rule effect with paired legacy-grid controls. The 300?399 results below
-remain a preserved earlier version, not evidence for the new controls. [Protocol](docs/signed-evaluation-protocol.md).
+Thermal coefficient bounds were tested and **rejected** after a validation regression. Both
+development batches and all variants remain in `results/dev_signed_*.json`. We did not add
+datasets just to increase a count, or claim that another team's simulator is comparable.
+
+## Fresh frozen evaluation: cooling controls v2, seeds 400–499
+
+Frozen commit `08b44e3bc886`; model `cooling-positive-ordered-v2`. 100 seeds,
+12 without dangerous incidents, 5 without an oracle-feasible
+cooling-only fix; **83 scored incidents, 0 policy errors**. Run once without tuning on these seeds.
+Legacy controls use the prior bidirectional action grid with the same deterministic worlds,
+isolating the operating rule. All other information, rollouts, thresholds and margin are shared.
+
+| Method | Success | Harm | Mean true risk | Fix cost | Model-verified coverage | Best guesses |
+|---|---|---|---|---|---|---|
+| MAP, cooling-only | 67/83 | 0/83 | 0.107 | 0.92 | 75/83 | 8 |
+| Robust, cooling-only | 67/83 | 0/83 | 0.104 | 1.21 | 52/83 | 31 |
+| MAP, bidirectional grid | 67/83 | 0/83 | 0.107 | 0.92 | 75/83 | 8 |
+| Robust, bidirectional grid | 67/83 | 0/83 | 0.104 | 1.21 | 52/83 | 31 |
+| Random graph, cooling-only | 66/83 | 0/83 | 0.108 | 1.11 | 69/83 | 13 |
+| Decide-or-Probe, cooling-only | 71/83 | 0/83 | 0.078 | 0.87 | 69/83 | 12 |
+
+Outcomes include uncertain best guesses. Success = hidden-plant Monte Carlo risk ≤15%; harm =
+more than 5 percentage points worse than doing nothing. Verification is a model check, not real
+plant safety. The complete scoreboard also reports abstentions, action coverage and total costs.
+
+Robust minus MAP risk difference: **-0.003, paired 95% interval
+[-0.038, +0.028]**. The paired risk interval includes zero; outcome superiority over MAP is not established.
+Robust cooling-only minus robust bidirectional risk: **+0.000
+[+0.000, +0.000]**. Full paired success/harm/cost intervals are published.
+The action-rule benefit must not be presented as a unique advantage of the robust algorithm.
+In this cohort both cooling-only methods returned the same actions and outcomes as their
+bidirectional controls: no outcome gain from the rule was demonstrated.
+
+The secondary probing comparison showed mean risk 7.8% versus robust's
+10.4%; pointwise paired risk interval
+[-0.049, -0.009]. This is a secondary result on this simulator
+cohort, not proof of universal benefit; earlier rounds did not show a probing advantage.
+
+### Calibration and measured runtime
+
+Across 52 robust DECIDE outputs, mean predicted risk was **0.7%** versus **7.7%**
+estimated hidden-plant risk; mean absolute error **7.3%**. These model probabilities
+remain uncalibrated for field use. Calibration is split by verdict and shown in the app.
+
+Robust recommendation median **0.91 s**, p95 **1.47 s**;
+preparation median **8.23 s**; maximum worker lifetime peak RSS
+**201 MB**. Six workers; recommendation timing excludes preparation
+and hidden-plant scoring. RSS is not per-policy memory. This is not a sensor-scaling study.
+On the same cohort the bidirectional-grid robust control had median **2.07 s**
+and p95 **3.13 s**, with identical actions/outcomes. The cooling-only
+grid evaluates 90 rather than 180 actions. Concurrent scheduling affects wall-clock timing.
+
+## Run and reproduce the current version
+
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run app/streamlit_app.py
+# Full tests / evidence tools:
+python -m pip install -r requirements-full.txt
+python -m pytest -q
+python scripts/report_benchmark.py results/signed_400-499.json results/signed_summary.json
+python scripts/build_current_demo.py
+python scripts/update_submission.py
+python deck/build_deck.py
+```
+
+The one-shot runner refuses to overwrite its manifest or raw results. Exact versions and command
+are in `results/signed_manifest.json`. Reproduction is not a new unseen evaluation.
+Earlier artifacts remain unchanged. Rebuild earlier methods only from their recorded commits.
+
+## Remaining limits
+
+One simulated intervention domain; a finite candidate grid; imperfect model calibration; strong
+site assumptions; no field intervention trial; no real operator review yet. UCI Hydraulic is a
+real **diagnostic** check and ties a simple baseline (0.737 vs 0.735), not proof of intervention
+performance. Example uploads are synthetic. Project ID, video and submission sharing links
+still need final portal preparation. No official competition rank is asserted.
+
+## Earlier version evidence (preserved)
+
+The sections below describe the earlier corrected v1 engine and seeds 300–399. They are not
+performance claims for the v2 engine. Older rounds remain separately selectable in the app.
 
 ## What the engine checks
 
@@ -125,7 +205,7 @@ Full evaluation and tests:
 python -m pip install -r requirements-full.txt
 python -m pytest -q
 python scripts/report_benchmark.py results/corrected_300-399.json results/corrected_summary.json
-python scripts/build_corrected_demo.py
+python scripts/build_current_demo.py
 python scripts/update_submission.py
 python deck/build_deck.py
 ```

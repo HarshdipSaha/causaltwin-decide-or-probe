@@ -1,3 +1,10 @@
+> Current update: live cooling-log CSV discovery is deployed (strict schema, no hidden outcome).
+> Cooling controls v2 freezes graph ordering and evaluates 90 rather than 180 actions. The fresh
+> 400?499 run has 83 eligible incidents; robust and MAP each succeed on 67 with zero observed harm.
+> Both match their paired bidirectional controls here. Robust median timing is 0.91s versus 2.07s
+> for its paired larger-grid control. No superiority over MAP or official competition rank is
+> established. See README and signed_summary.json; the comparison below remains historical.
+
 > Update, 3 Dec 2026: the comparison below is a historical public-README snapshot, not a ranking.
 > Current demo: https://causaltwin-decide-or-probe.streamlit.app/ . Corrected evaluation now includes
 > a best-supported single-graph (MAP) baseline, verdict coverage, risk calibration and measured

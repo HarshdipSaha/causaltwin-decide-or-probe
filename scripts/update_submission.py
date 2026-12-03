@@ -13,7 +13,11 @@ def count(s, key):
     return round(s[key] * s["n"])
 
 
-def main():
+def main(historical=False):
+    if not historical and (ROOT/'results/signed_summary.json').exists():
+        from update_signed_submission import main as current_main
+        current_main()
+        return
     report = read("corrected_summary.json")
     manifest = read("corrected_manifest.json")
     summary = report["summary"]

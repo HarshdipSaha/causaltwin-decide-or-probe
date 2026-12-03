@@ -87,7 +87,8 @@ def save(f, name):
 # ----------------------------------------------------------------------------- data
 def load_results():
     res = ROOT / "results"
-    return [json.load(open(res / f)) for f in ("corrected_summary.json", "real_hydraulic.json", "models.json")]
+    current = "signed_summary.json" if (res / "signed_summary.json").exists() else "corrected_summary.json"
+    return [json.load(open(res / f)) for f in (current, "real_hydraulic.json", "models.json")]
 
 
 # ----------------------------------------------------------------------------- figures
@@ -206,7 +207,8 @@ def fig_bench(summ, w=7.3, h=4.7):
     keys = [k for k, _ in order if k in S][::-1]
     labs = [l for k, l in order if k in S][::-1]
     f = plt.figure(figsize=(w, h))
-    f.text(0.005, 0.965, "Corrected simulated plant, frozen seeds 300-399", fontsize=12.5, color=ORANGE, fontweight="bold", va="center")
+    title = "Cooling controls v2, frozen seeds 400-499" if summ.get('source','').startswith('signed') else "Corrected v1, frozen seeds 300-399"
+    f.text(0.005, 0.965, title, fontsize=12.5, color=ORANGE, fontweight="bold", va="center")
     f.text(0.005, 0.92, f"n = {S['oracle']['n']}; harm = risk >5 percentage points above no action", fontsize=11, color=GREY, va="center")
     metrics = [("success", "Fix success\n(higher better)", 1.0), ("harm", "Harm rate\n(lower better)", 0.3), ("p_fail", "Failure risk\n(lower better)", 0.95)]
     x0, pw, gap = 0.395, 0.165, 0.025
