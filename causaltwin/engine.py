@@ -16,7 +16,8 @@ PCTS = np.arange(1, 31)           # fix step grid: 1..30 % of range
 L_FAIL = 30.0                     # cost units per unit failure probability
 LOGC = -0.5 * np.log(2 * np.pi)
 CFG = {"max_w": 0.02, "max_worst": 0.05, "M": 64, "net": True, "temper": 0.05,
-       "ar_lik": False, "probe_temper": 1.0, "min_evsi": 0.3, "margin": 0.25}   # margin chosen on dev seeds 1032-1099   # frozen after dev grid on seeds 1000-1031 (docs/spec.md §5)
+       "ar_lik": False, "probe_temper": 1.0, "min_evsi": 0.3, "margin": 0.25}   # margin chosen on dev seeds 1032-1099
+MIN_WORLD_WEIGHT = 0.05
 
 
 # ---------------------------------------------------------------------------------------- structure
@@ -433,20 +434,29 @@ class Decision:
     robust_curve: list
 
 
-def decide(worlds, weights, P, cands, max_weighted=None, max_worst=None, min_w=0.05, no_harm=0.05):
+def decide(worlds, weights, P, cands, max_weighted=None, max_worst=None, min_w=MIN_WORLD_WEIGHT, no_harm=0.05):
+    """Validate weighted risk across all worlds and worst risk/no-harm for weights >= min_w.
+
+    If none meets the weight cutoff, check all worlds. A margin upgrade is optional:
+    keep the original validated action if the larger action fails any check.
+    UNVERIFIED is an expected-utility best guess, not a verified recommendation.
+    """
     max_weighted = CFG["max_w"] if max_weighted is None else max_weighted
     max_worst = CFG["max_worst"] if max_worst is None else max_worst
-    """Smallest-cost fix that is robust across weighted worlds; else best expected-utility fix (UNVERIFIED)."""
     W = np.asarray(weights)
     big = W >= min_w
+    if not big.any():
+        big = np.ones(len(W), dtype=bool)
+    def assess(j):
+        pw = float(W @ P[:, j + 1])
+        worst = float(P[big, j + 1].max())
+        harm = bool((P[big, j + 1] > P[big, 0] + no_harm).any())
+        return pw, worst, pw <= max_weighted and worst <= max_worst and not harm
     costs = np.array([c[2] for c in cands])
     best, best_u = None, -1e9
     feas = []
     for j in range(len(cands)):
-        pw = float((W * P[:, j + 1]).sum())
-        worst = float(P[big, j + 1].max()) if big.any() else float(P[:, j + 1].max())
-        harm = bool((P[big, j + 1] > P[big, 0] + no_harm).any())
-        ok = pw <= max_weighted and worst <= max_worst and not harm
+        pw, worst, ok = assess(j)
         u = -costs[j] - L_FAIL * pw
         if u > best_u:
             best_u, best = u, j
@@ -461,7 +471,10 @@ def decide(worlds, weights, P, cands, max_weighted=None, max_worst=None, min_w=0
             lv, d0, _ = cands[j]
             bigger = [i for i, c in enumerate(cands) if c[0] == lv and np.sign(c[1]) == np.sign(d0) and abs(c[1]) >= abs(d0) * (1 + CFG["margin"]) - 1e-9]
             if bigger:
-                j = min(bigger, key=lambda i: abs(cands[i][1]))
+                upgraded = min(bigger, key=lambda i: abs(cands[i][1]))
+                pw_up, worst_up, ok = assess(upgraded)
+                if ok:
+                    j, pw, worst = upgraded, pw_up, worst_up
         return Decision("DECIDE", cands[j], pw, worst, n_ok(j), len(worlds), cands[j][2], curve)
     u0 = -L_FAIL * float((W * P[:, 0]).sum())
     if best is not None and best_u > u0:
