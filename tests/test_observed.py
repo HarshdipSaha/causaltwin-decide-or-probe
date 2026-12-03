@@ -1,0 +1,60 @@
+import numpy as np
+import pandas as pd
+import pytest
+
+from causaltwin.observed import validate_logs
+from causaltwin.plant import NODES
+
+
+def logs(n=400):
+    frame = pd.DataFrame(np.random.default_rng(1).normal(size=(n,len(NODES))),columns=NODES)
+    frame['timestamp'] = pd.date_range('2026-01-01',periods=n,freq='min')
+    return frame
+
+
+def test_observed_schema_preserves_data_and_adds_no_synthetic_truth():
+    source=logs()
+    out=validate_logs(source)
+    pd.testing.assert_frame_equal(source[NODES],out[NODES])
+    assert set(out.columns) == set(source.columns)
+
+
+@pytest.mark.parametrize('bad', ['missing','nan','inf','text','constant','short','irregular','reverse'])
+def test_bad_observed_data_is_rejected_with_actionable_message(bad):
+    frame=logs()
+    if bad=='missing': frame=frame.drop(columns='rk')
+    if bad=='nan': frame.loc[2,'rk']=np.nan
+    if bad=='inf': frame.loc[2,'rk']=np.inf
+    if bad=='text': frame['rk']='hot'
+    if bad=='constant': frame['rk']=1.0
+    if bad=='short': frame=frame.iloc[:20]
+    if bad=='irregular': frame.loc[10,'timestamp']+=pd.Timedelta(seconds=30)
+    if bad=='reverse': frame=frame.iloc[::-1]
+    with pytest.raises(ValueError):
+        validate_logs(frame)
+
+
+def test_live_analysis_never_calls_hidden_plant(monkeypatch):
+    from causaltwin import pipeline, plant
+    from causaltwin.observed import analyse_logs
+    def forbidden(*args, **kwargs):
+        raise AssertionError('Uploaded logs must not invoke the simulator')
+    monkeypatch.setattr(plant, 'make_scenario', forbidden)
+    monkeypatch.setattr(pipeline, 'make_scenario', forbidden)
+    monkeypatch.setattr(pipeline, 'discover_stable', lambda df: (set(), set(), {((n,1),(n,0)) for n in NODES}))
+    out = analyse_logs(logs())
+    assert not out['ground_truth_available']
+    assert len(out['actions']) > 1
+    assert all('true_risk' not in a for a in out['actions'])
+    assert np.isfinite(out['model_risk'])
+    assert out['actions'][0]['risk'] == 0
+    assert out['fix'] is None
+    assert out['kind'] == 'ABSTAIN'
+
+
+def test_constant_maintenance_regime_is_rejected_before_fitting():
+    frame=logs()
+    frame['ev_maint'] = [0]*200+[1]*200
+    frame.loc[200:,NODES] = 8.0
+    with pytest.raises(ValueError,match='regime'):
+        validate_logs(frame)

@@ -134,7 +134,7 @@ Mean trajectories are not prediction intervals or risk guarantees. Detailed tabl
 
 ## Reproduce
 
-Public replay (four light dependencies):
+Public app (includes live discovery dependencies):
 ```powershell
 python -m pip install -r requirements.txt
 python -m streamlit run app/streamlit_app.py

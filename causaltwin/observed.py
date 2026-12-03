@@ -1,0 +1,94 @@
+"""Cooling-log analysis without a simulator, oracle, note model or hidden outcome."""
+from time import perf_counter
+
+import numpy as np
+import pandas as pd
+
+from .plant import NODES
+
+MIN_ROWS, MAX_ROWS = 300, 5000
+
+
+def validate_logs(frame):
+    if not MIN_ROWS <= len(frame) <= MAX_ROWS:
+        raise ValueError(f"Provide {MIN_ROWS}–{MAX_ROWS} rows, one row per minute.")
+    missing = sorted(set(NODES) - set(frame.columns))
+    if missing:
+        raise ValueError("Missing required sensor columns: " + ", ".join(missing))
+    out = frame.copy()
+    for col in NODES + [c for c in ('ev_deploy', 'ev_maint') if c in frame]:
+        try:
+            out[col] = pd.to_numeric(out[col], errors='raise').astype(float)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{col} must contain numeric values.") from exc
+        if not np.isfinite(out[col]).all():
+            raise ValueError(f"{col} contains missing or infinite values; clean it before analysis.")
+        if col in NODES and out[col].std() < 1e-8:
+            raise ValueError(f"{col} is constant; its effects cannot be learned from this upload.")
+    if 'timestamp' in out:
+        try:
+            ts = pd.to_datetime(out['timestamp'], utc=True, errors='raise')
+        except (TypeError, ValueError) as exc:
+            raise ValueError("timestamp must contain valid ordered dates.") from exc
+        if ts.isna().any() or not (ts.diff().iloc[1:] == pd.Timedelta(minutes=1)).all():
+            raise ValueError("timestamp must be strictly increasing at one-minute intervals; resample first.")
+    if 'ev_maint' in out:
+        v = out['ev_maint'].to_numpy()
+        if not np.isin(v, [0, 1]).all() or (np.diff(v) < 0).any():
+            raise ValueError("ev_maint must be 0 before one maintenance event and 1 afterward.")
+        if v.min() == 0 and v.max() == 1:
+            tm = int(np.flatnonzero(v == 1)[0])
+            for label, segment in [('before',out.iloc[:tm]),('after',out.iloc[tm+10:])]:
+                if len(segment) < 150 or (segment[NODES].std() < 1e-8).any():
+                    raise ValueError(f"The {label}-maintenance regime needs at least 150 varying rows for each sensor/control.")
+    return out.reset_index(drop=True)
+
+
+def analyse_logs(frame):
+    """Fit and evaluate actual observations. Returned risks are model estimates only."""
+    from .engine import (CFG, MIN_WORLD_WEIGHT, TAU, build_worlds, decide, fail_prob,
+                         fix_candidates, forced_for, rollout_world)
+    from .pipeline import discover_stable
+    from .plant import HORIZON, IDX, LEVERS
+    started = perf_counter()
+    frame = validate_logs(frame)
+    A = frame[NODES].to_numpy(float)
+    dep = frame['ev_deploy'].to_numpy(float) if 'ev_deploy' in frame else np.zeros(len(frame))
+    tm = None
+    if 'ev_maint' in frame and frame['ev_maint'].min() == 0 and frame['ev_maint'].max() == 1:
+        tm = int(np.flatnonzero(frame['ev_maint'].to_numpy() == 1)[0])
+        if tm < 200 or len(frame) - tm < 200:
+            raise ValueError("Need at least 200 rows before and after maintenance to fit both regimes.")
+    pre = np.arange(TAU, tm) if tm is not None else np.arange(TAU, len(A))
+    post = np.arange(tm + 10, len(A)) if tm is not None else pre
+    d, u, lag = discover_stable(frame)
+    worlds = build_worlds(d, u, lag, A, dep, pre, post, seed=0)
+    weights = np.array([w.weight for w in worlds])
+    cands = fix_candidates(None)
+    forced = forced_for(cands, {lv: A[-1, IDX[lv]] for lv in LEVERS})
+    risks, weighted_forecasts = [], np.zeros((len(cands)+1, HORIZON, 4))
+    variables = ['rk', 's_chw', 's_pump', 's_air']
+    for w in worlds:
+        tr = rollout_world(w, A[-TAU:], HORIZON, forced, CFG['M'], seed=0, n_cand=len(cands)+1)
+        risks.append(fail_prob(tr))
+        weighted_forecasts += w.weight * tr.mean(axis=1)[..., [IDX[v] for v in variables]]
+    P = np.array(risks)
+    dec = decide(worlds, weights, P, cands)
+    checked = weights >= MIN_WORLD_WEIGHT
+    if not checked.any(): checked[:] = True
+    reason = 'A candidate passed model checks.' if dec.kind == 'DECIDE' else 'No candidate passed all model checks.'
+    if float(weights @ P[:,0]) <= CFG['max_w'] and float(P[checked,0].max()) <= CFG['max_worst']:
+        from .engine import Decision
+        dec = Decision('ABSTAIN',None,float(weights @ P[:,0]),float(P[checked,0].max()),
+                       int((P[:,0] <= .15).sum()),len(worlds),0.0,[])
+        reason = 'The no-change baseline already passes the model thresholds; no intervention is justified.'
+    actions = [{'fix': list(c) if c else None, 'risk': float(weights @ P[:,j]),
+                'worst': float(P[checked,j].max()), 'world_risks': P[:,j].tolist(),
+                'forecast': {v: weighted_forecasts[j,:,i].tolist() for i,v in enumerate(variables)}}
+               for j,c in enumerate([None]+cands)]
+    return {'rows': len(frame), 'worlds': [{'name': w.name, 'weight': w.weight} for w in worlds],
+            'actions': actions, 'kind': dec.kind, 'fix': dec.fix,
+            'model_risk': dec.p_weighted, 'worst_checked_risk': dec.p_worst, 'reason': reason,
+            'maintenance_row': tm, 'elapsed_s': perf_counter()-started,
+            'data_source': 'uploaded observations', 'ground_truth_available': False,
+            'cfg': dict(CFG), 'min_world_weight': MIN_WORLD_WEIGHT}

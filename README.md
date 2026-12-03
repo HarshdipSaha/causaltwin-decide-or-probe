@@ -7,6 +7,20 @@ Evaluate candidate fixes across rival causal explanations and show when the evid
 **[Open the interactive demo](https://causaltwin-decide-or-probe.streamlit.app/)** ·
 [Evaluation protocol](docs/evaluation-protocol.md) · [Operator review guide](docs/operator-review.md)
 
+## New: analyse supplied cooling logs
+
+The **Analyse logs** tab accepts a CSV and runs discovery, model fitting and intervention
+analysis in the cloud. It requires the documented nine-sensor cooling schema and units;
+it is not an arbitrary-domain uploader. The downloadable 1,906-row example is simulated.
+No hidden simulator or external model API is called, and no known field outcome is claimed.
+Uploads/results stay in session memory. [Input guide](docs/live-input.md).
+
+The current engine uses documented positive cooling-effort controls during thermal incidents,
+and deterministic graph enumeration/tie breaks. Fitted thermal coefficient bounds were rejected
+because they regressed on the second development batch. The frozen 400?499 comparison will
+report the operating-rule effect with paired legacy-grid controls. The 300?399 results below
+remain a preserved earlier version, not evidence for the new controls. [Protocol](docs/signed-evaluation-protocol.md).
+
 ## What the engine checks
 
 PCMCI+ and site topology produce graph extensions and latent-confounder variants. Each world has
@@ -100,7 +114,7 @@ Mean trajectories are not prediction intervals or risk guarantees. Detailed tabl
 
 ## Reproduce
 
-Public replay (four light dependencies):
+Public app (includes live discovery dependencies):
 ```powershell
 python -m pip install -r requirements.txt
 python -m streamlit run app/streamlit_app.py
