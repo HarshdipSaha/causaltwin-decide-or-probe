@@ -11,10 +11,10 @@ def test_replay_controls_outcomes_and_historical_rounds():
     app = AppTest.from_file(str(ROOT / "app/streamlit_app.py")).run(timeout=30)
     assert not app.exception
     assert not any("**Your trial:**" in x.value for x in app.markdown)
-    initial_risk = app.metric[0].value
-    app.slider[0].set_value(1).run()
+    initial_cost = app.metric[2].value
+    app.slider[0].set_value(30 if app.slider[0].value == 1 else 1).run()
     assert not app.exception
-    assert app.metric[0].value != initial_risk
+    assert app.metric[2].value != initial_cost
     app.checkbox[0].check().run()
     assert any("**Your trial:**" in x.value for x in app.markdown)
     for label in ["Uncertain best guess", "Failed recommendation"]:

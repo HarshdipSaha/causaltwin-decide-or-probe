@@ -8,6 +8,7 @@ sys.path.insert(0, str(ROOT))
 from causaltwin.replay import build_replay, pick_examples
 
 if __name__ == "__main__":
+    raise SystemExit("The corrected v1 demo is frozen. Rebuild it at commit 16f376a; use build_current_demo.py for v2.")
     source = ROOT / "results/corrected_300-399.json"
     results = json.loads(source.read_text(encoding="utf-8"))
     manifest = json.loads((ROOT / "results/corrected_manifest.json").read_text(encoding="utf-8"))

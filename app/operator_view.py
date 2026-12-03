@@ -12,6 +12,8 @@ NAMES = {"oracle": "Oracle (hidden plant)", "correlational": "Predict then optim
          "single_map_probes": "Single graph + random probes", "random_probes_robust": "Robust + random probes",
          "dop_note_jev": "Decide-or-Probe + Jev notes", "dop_note_true": "Decide-or-Probe + true note target",
          "zero_note_none": "Robust · no notes"}
+NAMES.update({"legacy_robust": "Robust · legacy bidirectional grid",
+              "legacy_single_map": "MAP · legacy bidirectional grid"})
 VERDICTS = {"DECIDE": "Model-verified recommendation", "UNVERIFIED": "Uncertain best guess",
             "BEST_GUESS": "Uncertain best guess", "ABSTAIN": "Abstain · no action recommended"}
 LEVERS = {"u_chw": "Chilled-water cooling", "u_pump": "Pump cooling", "u_air": "Air cooling"}
@@ -23,14 +25,15 @@ def read(root, name):
 
 
 def incident(root):
-    index = read(root, "corrected_demo/index.json")
+    demo_dir = "signed_demo" if (root / "signed_demo/index.json").exists() else "corrected_demo"
+    index = read(root, f"{demo_dir}/index.json")
     if not index:
         st.info("Corrected interactive examples are being prepared. Historical runs remain on the Scoreboard.")
         return
     st.caption("Prepared simulation replay · no API keys · labels disclose the example category; numerical outcomes stay hidden until revealed")
     label = st.selectbox("Choose an example", [x["label"] for x in index])
     item = next(x for x in index if x["label"] == label)
-    case = read(root, f'corrected_demo/{item["seed"]}.json')
+    case = read(root, f'{demo_dir}/{item["seed"]}.json')
     seed, rec = case["seed"], case["recommendation"]
     st.caption(f"Seed {seed}. Examples were selected after evaluation to illustrate different outcomes; they are not a random sample.")
 
@@ -70,12 +73,14 @@ def incident(root):
         st.dataframe(pd.DataFrame(world_rows).round(3), hide_index=True, width="stretch")
 
     st.subheader("3 · Review the engine's recommendation")
-    report = read(root, "corrected_summary.json")
+    report = read(root, "signed_summary.json" if demo_dir == "signed_demo" else "corrected_summary.json")
     cal = (report or {}).get("calibration", {}).get("zero_probe_robust", {}).get("DECIDE")
     if cal:
-        st.warning("Risk estimates were overconfident on the corrected benchmark. "
+        pred = sum(b['predicted'] * b['n'] for b in cal['bins']) / cal['n']
+        actual = sum(b['true'] * b['n'] for b in cal['bins']) / cal['n']
+        st.warning("Risk calibration on this version's benchmark requires operator review. "
                    f'Across {cal["n"]} DECIDE outputs, average predicted risk was '
-                   f'{cal["bins"][0]["predicted"]:.1%} versus {cal["bins"][0]["true"]:.1%} hidden-plant risk. '
+                   f'{pred:.1%} versus {actual:.1%} hidden-plant risk. '
                    "Operator review remains necessary.")
     title = VERDICTS.get(rec["kind"], rec["kind"])
     if rec["kind"] == "DECIDE":
@@ -109,7 +114,8 @@ def incident(root):
 
 
 def scoreboard(root):
-    rounds = {"Corrected · seeds 300–399": "corrected_summary.json",
+    rounds = {"Cooling controls v2 · seeds 400–499": "signed_summary.json",
+              "Earlier corrected v1 · seeds 300–399": "corrected_summary.json",
               "Historical · seeds 200–299 (pre-fix)": "historical_200-299_summary.json",
               "Historical · seeds 0–99 (pre-fix)": "historical_0-99_summary.json"}
     available = {k: v for k, v in rounds.items() if (root / v).exists()}
