@@ -5,7 +5,98 @@ SNH'26 · AI · SNH-AI-01 · Harshdip Saha
 **[Open the app](https://causaltwin-decide-or-probe.streamlit.app/)** · [Live-input guide](docs/live-input.md) ·
 [Frozen v2 protocol](docs/signed-evaluation-protocol.md) · [Operator review](docs/operator-review.md)
 
-## Prospective confirmation · seeds 500–699
+## New: complete-trajectory decisions and operator explanations
+
+The versioned **trajectory-selector-v1** compares acting immediately, probing, stabilizing
+while probing, and escalation over the **whole incident horizon**. It includes failures
+during the experiment, evolved observations, remaining time and the final action. Delayed
+choices compete against immediate action, with absolute model-Monte-Carlo prefix limits.
+Escalation receives no assumed human rescue. This is a model-based decision experiment,
+not an operational safety controller.
+
+The planner now carries intervention-aware residual state when a command is released,
+retains enough history for lag-three residuals, independently validates selected final
+actions, and scores simulated continuations under their generating mechanism. A joint
+innovation likelihood and bounded evidence update reduce short-probe posterior collapse.
+Selected-action Monte Carlo bounds remain separate from model error and causal validity.
+The older policies and their published artifacts remain available unchanged.
+
+**Product boundaries:** the **Trajectory policy** tab replays saved simulated incidents;
+**Analyse logs** runs the existing immediate-action model with new operator explanations.
+Those explanations export assumptions, alternative rejection reasons, uncertainty,
+counterevidence, monitoring and escalation. Actual human operator feedback remains
+**pending**; no participant review or field intervention study is invented.
+
+[Diagnosis and limits](docs/trajectory-diagnosis.md) ·
+[Prospective protocol](docs/trajectory-evaluation-protocol.md) ·
+[Frozen settings](results/trajectory_freeze.json) ·
+[Known-case development replays](results/trajectory_regressions.json).
+
+### Frozen prospective trajectory evaluation · seeds 30000–30079
+
+80 requested incidents across low/high ambiguity, latent confounding, and a combined
+changed-mechanism/short-deadline stress case; 70 generated eligible incidents, 10
+generator exclusions, **0 preparation or policy errors**. Adaptive policies execute
+four independent observed branches per incident. The primary operational denominator
+includes all requested seeds, assigning excluded/unavailable outcomes risk 1 as a
+declared conservative convention, **not as observed failures**.
+
+| Policy | All-requested operational risk | Success | Numerical DECIDE coverage |
+|---|---|---|---|
+| Full trajectory selector | 0.360 | 0.466 | 0.178 |
+| MAP, immediate | 0.346 | 0.500 | 0.175 |
+| Robust, immediate | 0.338 | 0.512 | 0.062 |
+| Safety-filtered random probe | 0.358 | 0.469 | 0.178 |
+| MAP on identical full-policy observations | 0.368 | 0.444 | 0.294 |
+
+Full-minus-MAP risk difference: **+0.014 [−0.038, +0.069]**; full-minus-robust:
+**+0.022 [−0.006, +0.056]**. These are paired incident-cluster 97.5% percentile
+intervals for two prespecified primary comparisons. The point estimates favor the
+immediate controls; intervals span zero. **No superiority of the trajectory selector
+is established.** Model risk remains optimistic. Do not compare these stress-cohort
+percentages directly with the earlier 500–699 cohort or another team's simulator.
+
+[Raw incidents](results/trajectory_results.json) ·
+[Summary, strata, harm, missed recoverable cases and calibration](results/trajectory_summary.json) ·
+[Run provenance](results/trajectory_results.manifest.json) ·
+[Readable results](results/trajectory_results.md).
+
+Reproduce with a new output path:
+`python scripts/eval_reliability.py --mode fresh --out results/reproduction/trajectory.json`.
+The runner checks frozen source/configuration and refuses existing outputs; repeated
+seeds are reproduction, not additional fresh evidence. Use the optional external
+requirements for Pendulum tests. Run `python -m pytest -q` for the test suite.
+
+### Confidence remedies tested on development data
+
+Residual scale 1 was retained: on 22 eligible separate development incidents,
+scales 1 / 1.5 / 2 had mean absolute risk errors 0.058 / 0.075 / 0.144. An isotonic
+reporting adjustment also worsened the internal development check (0.079 → 0.113 MAE)
+and is **not applied**. This check was not independent of residual-scale selection.
+The four inspected failures remain development cases. Case 550's conditional outcome
+lay outside essentially the whole fitted-family risk envelope: posterior tempering
+cannot repair an absent mechanism or a shared noise-model error.
+[Development ablations](results/trajectory_development.json).
+
+### Independent intervention simulator: Gymnasium Pendulum
+
+A separate observation-only learned-model controller was frozen before 80 new paired
+episodes in the externally authored `Pendulum-v1` simulator. It issues real `env.step`
+torque commands, compared with fixed PD control and zero torque. **Both active
+controllers failed the same 1/80 episode; there is no demonstrated reliability gain.**
+The learned controller used less mean squared actuation effort (12.905 versus 14.538),
+but the mean difference was dominated by the shared failed episode and it required
+roughly 273× the PD controller's decision computation. Its frozen fallback continued
+despite predicting infeasibility; that adverse behavior is explicitly documented.
+
+This is a favorable, near-upright deterministic recovery task with a matched feature
+family. It does **not** validate cooling-engine transfer, causal discovery or the probe
+selector. Installation is optional: `python -m pip install -r requirements-external.txt`.
+[Protocol and source provenance](docs/external-control-protocol.md) ·
+[Fresh test manifest](results/external_control_test.json) ·
+[Failure analysis](results/external_control_report.md).
+
+## Earlier prospective confirmation · seeds 500–699
 
 Frozen commit `7d0d0faa1124`; unchanged cooling-control v2. **164 oracle-feasible incidents from
 200 fresh seeds, 0 policy errors**; 18 non-dangerous and 18 oracle-infeasible

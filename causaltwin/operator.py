@@ -9,6 +9,85 @@ EXPLANATION_VERSION = 'operator-review-v1'
 LEVERS = {'u_chw': 'chilled-water cooling', 'u_pump': 'pump cooling', 'u_air': 'air cooling'}
 
 
+def explain_trajectory(row, horizon):
+    """Explain a saved trajectory using model fields and the stated clock only.
+
+    Hidden outcomes, transcript failure flags, caller-supplied readiness and human
+    authorization fields are deliberately unread. This does not rerun a planner
+    or apply the separate uploaded-log forecast audit to a replay.
+    """
+    elapsed = int(row.get('elapsed', 0))
+    if int(horizon) != horizon or horizon < 1 or not 0 <= elapsed <= horizon:
+        raise ValueError('A positive integer horizon and valid elapsed time are required.')
+    horizon = int(horizon)
+    risks = {key: row.get(key) for key in ['model_sequence_risk', 'model_final_conditional_risk', 'model_final_mc_upper']}
+    if any(value is not None and (not isfinite(value) or not 0 <= value <= 1) for value in risks.values()):
+        raise ValueError('Trajectory model risks must be finite probabilities or unavailable.')
+    mode, kind = row['mode'], row['kind']
+    fix = list(row['fix']) if row.get('fix') is not None else None
+    if mode == 'escalate' or kind != 'DECIDE':
+        instruction = ('Follow the site incident procedure and ask the responsible operator to assess stabilization '
+                       'and the proposed investigation. An uncertain trajectory or absence of a model fix does not establish that waiting is safe.')
+    else:
+        instruction = ('Review the chosen trajectory, every prefix command and continuation candidate with the responsible '
+                       'operator. Confirm equipment limits, remaining time and preapproved rollback before authorizing any change.')
+    return {
+        'schema_version': 'trajectory-operator-review-v1',
+        'selected_path': mode, 'numerical_verdict': kind,
+        'recommended_action': {'fix': fix, 'instruction': instruction, 'execution_authorized': False},
+        'assumptions': [
+            'The documented cooling topology applies: the chilled-water, pump and air sensors lie on their corresponding cooling paths to the rack.',
+            'Rows are ordered one-minute observations; temperatures are deviations from nominal, with rack nominal 26°C and modeled threshold 32°C.',
+            'Positive effort means more cooling; the modeled operating range is 12 effort units, subject to stricter verified site limits.',
+            f'The stated {horizon}-minute incident horizon includes investigation time; {elapsed} observed minutes have elapsed and {horizon-elapsed} remain.',
+            'The current regime, modeled disturbances and limited fitted world family remain relevant over the remaining horizon; all worlds can omit the same mechanism.',
+            'Prefix and final-action effort use illustrative costs. Escalation receives no assumed human rescue benefit in the model comparison.',
+        ],
+        'uncertainty': {
+            **risks,
+            'risk_scope': 'Fitted-model complete sequence versus conditional continuation; neither is measured field safety.',
+            'forecast_readiness': {'status': 'NOT_EVALUATED', 'scope': 'No uploaded-log observational readiness audit is applied to this saved replay.'},
+            'empirical_intervention_safety': {'available': False, 'reason': 'Model estimates do not establish site intervention safety.'},
+            'limitations': [
+                'Sparse nested Monte Carlo can miss adverse observation branches and understate sequence risk.',
+                'The final-action Monte Carlo upper bound is conditional on fitted worlds; it does not cover omitted mechanisms, selected-policy risk or field safety.',
+                'A low risk estimate, agreement between worlds or a numerical DECIDE verdict does not authorize a plant action.',
+            ],
+        },
+        'evidence_that_would_change_recommendation': [
+            {'code': 'CURRENT_REGIME_ACTION_LOGS',
+             'evidence': 'Current-regime logs covering load, prefix commands, achieved actuator settings and sensor responses, plus independent intervention-risk calibration from comparable reviewed actions.',
+             'decision_change': 'Different response directions, delayed effects or poor intervention calibration could favor acting immediately, another probe, stabilization or escalation. Observational fit alone does not identify those effects.'},
+            {'code': 'INDEPENDENT_MODEL_ERROR',
+             'evidence': 'Independent current-regime forecast errors and mechanism checks, including behavior outside the fitted world family or a new maintenance/load regime.',
+             'decision_change': 'Large errors or new mechanisms require withdrawing reliance on this fit and recomputing the full path and remaining deadline. A new observational audit would remain separate from intervention validation.'},
+            {'code': 'ACTUATOR_AND_ROLLBACK',
+             'evidence': 'Verified units, actuator direction and latency, absolute command limits, safe rollback conditions, site deadlines and the responsible operator contact.',
+             'decision_change': 'An infeasible command, reversed response or inadequate rollback/time budget invalidates the planned path and requires the site incident procedure; no universal fallback setpoint is inferred.'},
+        ],
+        'monitoring': {
+            'cadence_minutes': 1, 'horizon_minutes': horizon, 'remaining_minutes': horizon-elapsed,
+            'signals': ['rk', 's_chw', 's_pump', 's_air', 'load', 'u_chw', 'u_pump', 'u_air'],
+            'instructions': [
+                'At each one-minute sample, verify rack/local sensor readings, load and achieved actuator settings against the reviewed prefix or continuation command; use faster site monitoring if required.',
+                'Record timestamps and response direction. Reassess after each sample and any load, maintenance or equipment change; mean model trajectories are not prediction intervals.',
+                f'Review the remaining {horizon-elapsed}-minute budget before continuing an investigation; do not wait until the modeled horizon ends to escalate.',
+            ],
+        },
+        'escalation': {
+            'owner': 'Responsible site operator / facilities incident lead; the site must supply a contact.',
+            'triggers': [
+                'Measured rack inlet exceeds 32°C (rk > 6 deviation), or any stricter site threshold/alarm is reached.',
+                'Temperature worsens, actuator response is absent/reversed, model predictions fail materially, or data is stale/missing.',
+                'The planned prefix/continuation cannot meet site limits or the deadline without an authorized reviewed action.',
+            ],
+            'instructions': 'Notify the responsible operator immediately and follow the site incident/stabilization procedure. Use only a preapproved rollback when safe; the app does not execute commands, contact people or supply a universally safe setpoint.',
+        },
+        'operator_review': {'status': 'PENDING_REAL_HUMAN_REVIEW', 'feedback_recorded': False,
+                            'instruction': 'No real human approval or participant feedback is supplied by this replay.'},
+    }
+
+
 def explain_incident(result):
     """Return JSON-ready next steps and auditable reasons for a cooling incident.
 

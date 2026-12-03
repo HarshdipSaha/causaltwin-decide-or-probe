@@ -230,3 +230,64 @@ def test_external_control_panel_surfaces_failure_and_unsafe_fallback(tmp_path):
     visible = '\n'.join(x.value for x in list(app.markdown) + list(app.warning) + list(app.caption))
     assert 'no observed reliability gain' in visible
     assert 'zero-torque fallback' in visible
+
+
+def test_trajectory_context_is_structured_and_ignores_hidden_safety_and_readiness_claims():
+    operator = importlib.import_module('causaltwin.operator')
+    assert hasattr(operator, 'explain_trajectory'), 'Structured trajectory operator context is missing'
+    source = {'mode': 'stabilize_probe', 'kind': 'UNVERIFIED', 'elapsed': 2,
+              'fix': ['u_air', 1.2, 1.], 'model_sequence_risk': .1,
+              'model_final_conditional_risk': .02, 'model_final_mc_upper': .04,
+              'p_fail': .99, 'p_nothing': .9, 'failed_probe': False,
+              'readiness': {'status': 'CHECKED'}, 'human_authorized': True}
+    original = copy.deepcopy(source)
+    context = operator.explain_trajectory(source, horizon=10)
+    assert source == original
+    assert json.loads(json.dumps(context)) == context
+    assert context['recommended_action']['execution_authorized'] is False
+    assert context['selected_path'] == 'stabilize_probe'
+    assert context['monitoring']['cadence_minutes'] == 1
+    assert context['monitoring']['horizon_minutes'] == 10
+    assert context['monitoring']['remaining_minutes'] == 8
+    assert any('10-minute' in item for item in context['assumptions'])
+    assert {'CURRENT_REGIME_ACTION_LOGS', 'INDEPENDENT_MODEL_ERROR', 'ACTUATOR_AND_ROLLBACK'} <= {
+        item['code'] for item in context['evidence_that_would_change_recommendation']}
+    assert context['uncertainty']['forecast_readiness']['status'] == 'NOT_EVALUATED'
+    assert context['uncertainty']['empirical_intervention_safety']['available'] is False
+    assert context['escalation']['triggers']
+    assert context['operator_review']['status'] == 'PENDING_REAL_HUMAN_REVIEW'
+    changed = {**source, 'p_fail': 0., 'p_nothing': 0., 'failed_probe': True,
+               'readiness': {'status': 'OUT_OF_SUPPORT'}, 'human_authorized': False}
+    assert operator.explain_trajectory(changed, horizon=10) == context
+
+
+def test_trajectory_model_export_and_render_include_review_context_before_reveal(tmp_path, monkeypatch):
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+
+    record = {'seed': 13001, 'stratum': 'changed_short_deadline', 'horizon': 10,
+              'p_nothing': .8, 'rows': [{'seed': 13001, 'policy': 'full', 'branch': 0,
+                'mode': 'probe', 'kind': 'UNVERIFIED', 'elapsed': 2, 'fix': ['u_air', 1.2, 1.],
+                'model_sequence_risk': .1, 'model_final_conditional_risk': .02,
+                'model_final_mc_upper': .04, 'p_fail': .75, 'alternatives': []}]}
+    (tmp_path / 'trajectory_results.json').write_text(json.dumps([record]), encoding='utf-8')
+    exported = []
+    original_download = st.download_button
+    def capture(label, data, *args, **kwargs):
+        if label == 'Download trajectory model explanation':
+            exported.append(json.loads(data))
+        return original_download(label, data, *args, **kwargs)
+    monkeypatch.setattr(st, 'download_button', capture)
+    script = f'from pathlib import Path\nfrom app.trajectory_view import trajectory_incident\ntrajectory_incident(Path({str(tmp_path)!r}))'
+    app = AppTest.from_string(script).run(timeout=30)
+    assert not app.exception
+    assert exported and 'operator_explanation' in exported[-1]
+    context = exported[-1]['operator_explanation']
+    assert context['recommended_action']['execution_authorized'] is False
+    assert 'p_fail' not in exported[-1] and 'p_nothing' not in exported[-1]
+    visible = '\n'.join([x.value for x in list(app.markdown) + list(app.caption)] + [x.label for x in app.expander])
+    assert 'Trajectory assumptions' in visible
+    assert 'Evidence that would change the chosen path' in visible
+    assert 'Trajectory monitoring and urgent escalation' in visible
+    assert 'Human operator review: pending' in visible
+    assert '75.0%' not in visible

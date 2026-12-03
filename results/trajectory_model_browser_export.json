@@ -1,0 +1,290 @@
+{
+  "seed": 30000,
+  "branch": 0,
+  "mode": "stabilize_probe",
+  "kind": "UNVERIFIED",
+  "fix": [
+    "u_pump",
+    1.2000000000000002,
+    0.6000000000000001
+  ],
+  "elapsed": 2,
+  "model_sequence_risk": 0.03857421875,
+  "model_final_conditional_risk": 0.11492709988350537,
+  "model_final_mc_upper": 0.1602423008025911,
+  "alternatives": [
+    {
+      "mode": "immediate",
+      "risk": 0.09529670135172291,
+      "cost": 1.38,
+      "allowed": true,
+      "fix": [
+        "u_pump",
+        2.7600000000000002,
+        1.38
+      ],
+      "kind": "UNVERIFIED",
+      "mc_upper": 0.13770155753473107
+    },
+    {
+      "mode": "escalate",
+      "risk": 0.9058319470119118,
+      "cost": 0.0,
+      "allowed": true,
+      "fix": null,
+      "kind": "ABSTAIN",
+      "reason": "No simulated human rescue is credited."
+    },
+    {
+      "mode": "probe",
+      "probe": [
+        "u_chw",
+        1.5,
+        2
+      ],
+      "stabilization": null,
+      "allowed": false,
+      "prefix_upper_max": 0.11671658790335933,
+      "risk": 1.0,
+      "cost": 0.0,
+      "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+    },
+    {
+      "mode": "stabilize_probe",
+      "probe": [
+        "u_chw",
+        1.5,
+        2
+      ],
+      "stabilization": [
+        "u_pump",
+        2.7600000000000002,
+        1.38
+      ],
+      "allowed": false,
+      "prefix_upper_max": 0.11671658790335933,
+      "risk": 1.0,
+      "cost": 0.0,
+      "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+    },
+    {
+      "mode": "probe",
+      "probe": [
+        "u_pump",
+        1.5,
+        2
+      ],
+      "stabilization": null,
+      "allowed": true,
+      "prefix_upper_max": 0.09512171935033918,
+      "risk": 0.083984375,
+      "cost": 0.731,
+      "probe_cost": 0.11599999999999999,
+      "reason": "Includes prefix failures, evolved observations, posterior and remaining-horizon fix."
+    },
+    {
+      "mode": "probe",
+      "probe": [
+        "u_air",
+        1.5,
+        2
+      ],
+      "stabilization": null,
+      "allowed": false,
+      "prefix_upper_max": 0.09512171935033918,
+      "risk": 0.478515625,
+      "cost": 1.778,
+      "probe_cost": 0.128,
+      "reason": "No sufficient whole-trajectory utility gain over immediate action/escalation."
+    },
+    {
+      "mode": "stabilize_probe",
+      "probe": [
+        "u_air",
+        1.5,
+        2
+      ],
+      "stabilization": [
+        "u_pump",
+        2.7600000000000002,
+        1.38
+      ],
+      "allowed": true,
+      "prefix_upper_max": 0.09512171935033918,
+      "risk": 0.03857421875,
+      "cost": 1.808,
+      "probe_cost": 1.508,
+      "reason": "Includes prefix failures, evolved observations, posterior and remaining-horizon fix."
+    },
+    {
+      "mode": "probe",
+      "probe": [
+        "u_chw",
+        1.5,
+        4
+      ],
+      "stabilization": null,
+      "allowed": false,
+      "prefix_upper_max": 0.35461785202439106,
+      "risk": 1.0,
+      "cost": 0.0,
+      "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+    },
+    {
+      "mode": "stabilize_probe",
+      "probe": [
+        "u_chw",
+        1.5,
+        4
+      ],
+      "stabilization": [
+        "u_pump",
+        2.7600000000000002,
+        1.38
+      ],
+      "allowed": false,
+      "prefix_upper_max": 0.1572701275071222,
+      "risk": 1.0,
+      "cost": 0.0,
+      "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+    },
+    {
+      "mode": "probe",
+      "probe": [
+        "u_pump",
+        1.5,
+        4
+      ],
+      "stabilization": null,
+      "allowed": false,
+      "prefix_upper_max": 0.3377097239066899,
+      "risk": 1.0,
+      "cost": 0.0,
+      "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+    },
+    {
+      "mode": "probe",
+      "probe": [
+        "u_air",
+        1.5,
+        4
+      ],
+      "stabilization": null,
+      "allowed": false,
+      "prefix_upper_max": 0.6974957644372922,
+      "risk": 1.0,
+      "cost": 0.0,
+      "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+    },
+    {
+      "mode": "stabilize_probe",
+      "probe": [
+        "u_air",
+        1.5,
+        4
+      ],
+      "stabilization": [
+        "u_pump",
+        2.7600000000000002,
+        1.38
+      ],
+      "allowed": false,
+      "prefix_upper_max": 0.268420620725474,
+      "risk": 1.0,
+      "cost": 0.0,
+      "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+    }
+  ],
+  "operator_explanation": {
+    "schema_version": "trajectory-operator-review-v1",
+    "selected_path": "stabilize_probe",
+    "numerical_verdict": "UNVERIFIED",
+    "recommended_action": {
+      "fix": [
+        "u_pump",
+        1.2000000000000002,
+        0.6000000000000001
+      ],
+      "instruction": "Follow the site incident procedure and ask the responsible operator to assess stabilization and the proposed investigation. An uncertain trajectory or absence of a model fix does not establish that waiting is safe.",
+      "execution_authorized": false
+    },
+    "assumptions": [
+      "The documented cooling topology applies: the chilled-water, pump and air sensors lie on their corresponding cooling paths to the rack.",
+      "Rows are ordered one-minute observations; temperatures are deviations from nominal, with rack nominal 26\u00b0C and modeled threshold 32\u00b0C.",
+      "Positive effort means more cooling; the modeled operating range is 12 effort units, subject to stricter verified site limits.",
+      "The stated 30-minute incident horizon includes investigation time; 2 observed minutes have elapsed and 28 remain.",
+      "The current regime, modeled disturbances and limited fitted world family remain relevant over the remaining horizon; all worlds can omit the same mechanism.",
+      "Prefix and final-action effort use illustrative costs. Escalation receives no assumed human rescue benefit in the model comparison."
+    ],
+    "uncertainty": {
+      "model_sequence_risk": 0.03857421875,
+      "model_final_conditional_risk": 0.11492709988350537,
+      "model_final_mc_upper": 0.1602423008025911,
+      "risk_scope": "Fitted-model complete sequence versus conditional continuation; neither is measured field safety.",
+      "forecast_readiness": {
+        "status": "NOT_EVALUATED",
+        "scope": "No uploaded-log observational readiness audit is applied to this saved replay."
+      },
+      "empirical_intervention_safety": {
+        "available": false,
+        "reason": "Model estimates do not establish site intervention safety."
+      },
+      "limitations": [
+        "Sparse nested Monte Carlo can miss adverse observation branches and understate sequence risk.",
+        "The final-action Monte Carlo upper bound is conditional on fitted worlds; it does not cover omitted mechanisms, selected-policy risk or field safety.",
+        "A low risk estimate, agreement between worlds or a numerical DECIDE verdict does not authorize a plant action."
+      ]
+    },
+    "evidence_that_would_change_recommendation": [
+      {
+        "code": "CURRENT_REGIME_ACTION_LOGS",
+        "evidence": "Current-regime logs covering load, prefix commands, achieved actuator settings and sensor responses, plus independent intervention-risk calibration from comparable reviewed actions.",
+        "decision_change": "Different response directions, delayed effects or poor intervention calibration could favor acting immediately, another probe, stabilization or escalation. Observational fit alone does not identify those effects."
+      },
+      {
+        "code": "INDEPENDENT_MODEL_ERROR",
+        "evidence": "Independent current-regime forecast errors and mechanism checks, including behavior outside the fitted world family or a new maintenance/load regime.",
+        "decision_change": "Large errors or new mechanisms require withdrawing reliance on this fit and recomputing the full path and remaining deadline. A new observational audit would remain separate from intervention validation."
+      },
+      {
+        "code": "ACTUATOR_AND_ROLLBACK",
+        "evidence": "Verified units, actuator direction and latency, absolute command limits, safe rollback conditions, site deadlines and the responsible operator contact.",
+        "decision_change": "An infeasible command, reversed response or inadequate rollback/time budget invalidates the planned path and requires the site incident procedure; no universal fallback setpoint is inferred."
+      }
+    ],
+    "monitoring": {
+      "cadence_minutes": 1,
+      "horizon_minutes": 30,
+      "remaining_minutes": 28,
+      "signals": [
+        "rk",
+        "s_chw",
+        "s_pump",
+        "s_air",
+        "load",
+        "u_chw",
+        "u_pump",
+        "u_air"
+      ],
+      "instructions": [
+        "At each one-minute sample, verify rack/local sensor readings, load and achieved actuator settings against the reviewed prefix or continuation command; use faster site monitoring if required.",
+        "Record timestamps and response direction. Reassess after each sample and any load, maintenance or equipment change; mean model trajectories are not prediction intervals.",
+        "Review the remaining 28-minute budget before continuing an investigation; do not wait until the modeled horizon ends to escalate."
+      ]
+    },
+    "escalation": {
+      "owner": "Responsible site operator / facilities incident lead; the site must supply a contact.",
+      "triggers": [
+        "Measured rack inlet exceeds 32\u00b0C (rk > 6 deviation), or any stricter site threshold/alarm is reached.",
+        "Temperature worsens, actuator response is absent/reversed, model predictions fail materially, or data is stale/missing.",
+        "The planned prefix/continuation cannot meet site limits or the deadline without an authorized reviewed action."
+      ],
+      "instructions": "Notify the responsible operator immediately and follow the site incident/stabilization procedure. Use only a preapproved rollback when safe; the app does not execute commands, contact people or supply a universally safe setpoint."
+    },
+    "operator_review": {
+      "status": "PENDING_REAL_HUMAN_REVIEW",
+      "feedback_recorded": false,
+      "instruction": "No real human approval or participant feedback is supplied by this replay."
+    }
+  }
+}

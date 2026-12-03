@@ -4,7 +4,7 @@ import json
 import pandas as pd
 import streamlit as st
 
-from causaltwin.operator import LEVERS
+from causaltwin.operator import LEVERS, explain_trajectory
 
 POLICIES = {'full': 'Complete trajectory policy', 'map': 'Single best-supported world',
             'robust': 'Multiple worlds, immediate action', 'random': 'Random probes',
@@ -53,11 +53,23 @@ def trajectory_incident(root):
     st.caption('Sparse nested Monte Carlo can understate risk, and all fitted worlds can omit the same mechanism. '
                'A model risk estimate or a model-conditional Monte Carlo bound is not a field guarantee.')
     st.write(f"**Continuation candidate after {row.get('elapsed', 0)} observed minutes:** {fix_label(row.get('fix'))}. Numerical verdict: {row['kind']}.")
-    st.write('Review the full command and site limits with the responsible operator before any change. '
-             'An uncertain candidate requires investigation and the site incident procedure. '
-             'Monitor rack and local sensors at each one-minute sample; escalate immediately on a rack reading above 32°C, '
-             'a stricter site alarm, or worsening/reversed equipment response.')
+    context = explain_trajectory(row, record['horizon'])
+    st.write(context['recommended_action']['instruction'])
     st.caption('Human operator review: pending. No participant feedback or authorization is inferred from this simulation.')
+    with st.expander('Trajectory assumptions and uncertainty'):
+        for item in context['assumptions'] + context['uncertainty']['limitations']:
+            st.write('• ' + item)
+        st.caption(context['uncertainty']['forecast_readiness']['scope'])
+    st.markdown('**Evidence that would change the chosen path**')
+    for item in context['evidence_that_would_change_recommendation']:
+        st.write('• ' + item['evidence'] + ' ' + item['decision_change'])
+    with st.expander('Trajectory monitoring and urgent escalation', expanded=True):
+        for item in context['monitoring']['instructions']:
+            st.write('• ' + item)
+        st.write('Escalate to: ' + context['escalation']['owner'])
+        for item in context['escalation']['triggers']:
+            st.write('• ' + item)
+        st.write(context['escalation']['instructions'])
     with st.expander('Why the trajectory alternatives were accepted or rejected', expanded=True):
         alternatives = row.get('alternatives', [])
         st.dataframe(pd.DataFrame([{
@@ -72,6 +84,7 @@ def trajectory_incident(root):
     model_report = {k: row.get(k) for k in ['seed', 'branch', 'mode', 'kind', 'fix', 'elapsed',
                     'model_sequence_risk', 'model_final_conditional_risk', 'model_final_mc_upper', 'alternatives']}
     model_report['seed'] = record['seed']
+    model_report['operator_explanation'] = context
     st.download_button('Download trajectory model explanation', json.dumps(model_report, indent=2),
                        f"trajectory_model_{record['seed']}_{branch}.json", 'application/json')
     if st.checkbox('Reveal trajectory simulator outcome', key=f"trajectory_reveal_{record['seed']}_{branch}"):

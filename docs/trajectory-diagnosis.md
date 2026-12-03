@@ -28,6 +28,10 @@ An isotonic reporting adjustment fitted on the earlier development portion worse
 
 These ablations predate independent-review corrections to residual release and nested validation; they compare confidence hypotheses, not the final planner's prospective performance. `trajectory_execution_precision*` is also explicitly developmental and predates those corrections. `trajectory_regressions.json` replays the four known failures after corrections, using a different policy/scoring RNG; it is useful for debugging and cannot establish generalization.
 
+## Final review limitations recorded after the prospective freeze
+
+Read-only, outcome-blind review approved the implementation at `2b771fd` with no additional blocking defects. Simulated and executed endpoint controllers use the same algorithm and candidate grid but different Monte Carlo screening seeds; sequence forecasts therefore approximate the executed numerical action map. Sparse nested observation paths can miss harmful histories. No exact sequence-risk calibration, empirical non-harm guarantee or true-world posterior coverage is claimed. The committed implementation and prospective protocol were not altered during the run in response to this review or to fresh outcomes.
+
 ## Evaluation and product boundaries
 
 The prospective protocol freezes 80 fresh requested incident seeds, four controlled strata and repeated observation branches before execution. Publish positive, null and adverse outcomes, requested-seed denominators, action and final-action coverage, missed recoverable cases, error counts and incident-cluster intervals. Escalation assumes no hidden human rescue.
