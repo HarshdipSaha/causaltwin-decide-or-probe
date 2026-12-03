@@ -152,14 +152,63 @@ NOTES: All examples are synthetic development-log fixtures; not a causal benchma
 - No fabricated voice, user review or intervention outcome
 NOTES:
 
-## Slide 20 | bullets | Limits and honest engineering
+## Slide 20 | bullets | Prospective confirmation: frozen before execution
+- 164 eligible incidents, seeds 500–699; 0 policy errors
+- Frozen commit 7d0d0faa1124; no new tuning
+- Primary: DoP versus MAP and robust random probes
+- Two 97.5% intervals; Bonferroni family-wise adjustment
+- The prespecified comparisons do not establish lower DoP risk against both controls on this cohort.
+NOTES:
+
+## Slide 21 | table | Confirmation: decisions, harm and coverage
+- Method | Success | Harm | DECIDE | Total cost
+- MAP | 127/164 | 0/164 | 137 | 1.06
+- Robust, no probes | 134/164 | 0/164 | 97 | 1.30
+- Robust + random probes | 136/164 | 10/164 | 150 | 1.10
+- Decide-or-Probe | 135/164 | 4/164 | 125 | 1.11
+- MAP on identical DoP observations | 131/164 | 4/164 | 130 | 0.94
+NOTES: Outcomes include uncertain best guesses. Matched MAP uses identical DoP measurements and shares its experiment planner. Model verification is not real safety.
+
+## Slide 22 | bullets | Prespecified primary risk comparisons
+- dop - single_map [p_fail]: -0.016 [-0.045, +0.014]
+- dop - random_probes_robust [p_fail]: -0.013 [-0.045, +0.015]
+- Negative favors DoP; adjusted 97.5% percentile intervals
+- All other comparisons are secondary, pointwise 95%
+- Earlier null and unfavorable rounds remain public
+NOTES: 2,000 paired bootstrap resamples. Same simulator and frozen configuration; conditional on oracle feasibility. No competition rank or real-world safety inference.
+
+## Slide 23 | bullets | External NASA prognostic check
+- FD001: official 100 train engines / 100 test endpoints
+- NASA simulated turbofans; predict remaining life ≤30 cycles
+- Residual AUROC 0.980; balanced accuracy 0.893
+- Raw sensors tie at 0.893; age only 0.707
+- Predictive evidence, not intervention or field validation
+NOTES: Fixed protocol before execution, train-only fitting, hashed official NASA archive, per-engine predictions published. Not the official continuous-RUL regression benchmark; this is a declared binary endpoint task.
+
+## Slide 24 | bullets | Measured PCMCI+ discovery scaling
+- 9 / 25 / 50 / 100 sensors; three fixed seeds each
+- 100 sensors: 21.75 s, 173.3 MiB mean peak
+- Cross-lag precision 0.865, recall 1.000
+- Also 44.3 false contemporaneous adjacencies
+- Discovery component only; cooling planner remains nine-sensor
+NOTES: Sparse linear Gaussian VAR1, 1,500 samples, no hidden confounders. All 12 runs completed. Cross-lag metric does not count contemporaneous false edges; both are reported.
+
+## Slide 25 | bullets | Fresh live APIs: value measured, not assumed
+- 42 Groq + 31 Jev fresh completions; zero cache hits
+- All note variants and no-note DoP: 15/20 success, zero observed harm
+- Notes did not improve success on this separate cohort
+- Jev guard: 0/5 false allows, 2/5 false blocks
+- Synthetic notes/rules; tokens and latency published
+NOTES: Local .env keys; no credentials deployed. Successful completions exclude preflight and failed transport retry attempts. Reader accuracy on 21 notes: keyword20, Jev18, Groq14. No corpus or operator study claim.
+
+## Slide 26 | bullets | Limits and honest engineering
 - Thermal coefficient bounds rejected after a development regression
 - Risk estimates remain imperfect; no field safety claim
 - Operator feedback and field intervention trial still pending
-- No sensor-scaling study or official competition ranking claimed
+- Discovery-only scaling; no field safety or official rank claim
 NOTES:
 
-## Slide 21 | bullets | Reproduce and inspect
+## Slide 27 | bullets | Reproduce and inspect
 - Demo: causaltwin-decide-or-probe.streamlit.app
 - Repo: github.com/HarshdipSaha/causaltwin-decide-or-probe
 - python -m pytest -q

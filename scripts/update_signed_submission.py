@@ -249,6 +249,9 @@ performance claims for the v2 engine. Older rounds remain separately selectable 
           'python -m pytest -q','Versions, command, protocol and raw results are published','Confirm Project ID and video sharing link before submission'])
     (ROOT/'deck/content.md').write_text(text,encoding='utf-8')
     print('Updated current README and',i,'slides from frozen v2 evidence')
+    if (ROOT/'results/confirmation_summary.json').exists():
+        from update_confirmation_submission import main as confirmation_main
+        confirmation_main()
 
 
 if __name__ == '__main__': main()
