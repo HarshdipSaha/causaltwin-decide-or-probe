@@ -6,6 +6,7 @@ Probes are applied to the plant too, so they consume real minutes and can fail t
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from time import perf_counter
 
 import numpy as np
 
@@ -148,6 +149,7 @@ def _probe_cost(probe):
 
 def robust_policy(prep, seed, name="dop", probes_mode="evsi", pi=None, weights0=None, max_probes=MAX_PROBES):
     """Worlds -> (optional note reweight) -> decide, else probe (EVSI or random) -> decide."""
+    started = perf_counter()
     sc = prep.sc
     worlds = prep.worlds
     W = np.array([w.weight for w in worlds]) if weights0 is None else np.asarray(weights0, float)
@@ -194,11 +196,13 @@ def robust_policy(prep, seed, name="dop", probes_mode="evsi", pi=None, weights0=
     return _result(prep, name, seed, fix, dec.kind if dec else "NONE", hist, elapsed, probes, failed, pcost,
                    {"k_ok": dec.k_ok if dec else 0, "n_worlds": len(worlds), "p_worst": dec.p_worst if dec else 1.0,
                     "w_max": float(W.max()), "trace": trace, "p_model_nothing": p_model_nothing,
-                    "p_model_after": float(dec.p_weighted) if dec else None})
+                    "p_model_after": float(dec.p_weighted) if dec else None,
+                    "recommendation_s": perf_counter() - started})
 
 
 def single_policy(prep, seed, name="single_random", probes=0):
     """One graph (random Meek-consistent extension), decide on it. With probes: random probes, then MAP world."""
+    started = perf_counter()
     sc = prep.sc
     ext = [w for w in prep.worlds if w.kind == "ext"]
     rng = np.random.default_rng(seed + 99)
@@ -218,12 +222,17 @@ def single_policy(prep, seed, name="single_random", probes=0):
             if f:
                 failed = True; break
         wi = int(np.argmax(W))
+    elif name == "single_map":
+        wi = int(np.argmax(W))
     else:
         wi = prep.worlds.index(ext[int(rng.integers(0, len(ext)))])
     w = prep.worlds[wi]
     P = pfail_matrix([w], A[-TAU:], CANDS, HORIZON - elapsed, seed=seed)
     dec = decide([w], np.array([1.0]), P, CANDS, max_weighted=max(CFG["max_w"], 0.0), max_worst=CFG["max_worst"])
-    return _result(prep, name, seed, dec.fix, dec.kind, hist, elapsed, used, failed, pcost)
+    return _result(prep, name, seed, dec.fix, dec.kind, hist, elapsed, used, failed, pcost,
+                   {"p_model_nothing": float(P[0, 0]), "p_model_after": float(dec.p_weighted),
+                    "p_worst": float(dec.p_worst), "selected_world": w.name if hasattr(w, "name") else str(wi),
+                    "recommendation_s": perf_counter() - started})
 
 
 def correlational_policy(prep, seed, name="correlational"):

@@ -12,7 +12,7 @@ import numpy as np
 from .pipeline import (correlational_policy, oracle_policy, prepare_cached, robust_policy, single_policy)
 from .plant import make_scenario
 
-POLICIES = ["oracle", "correlational", "single_random", "single_map_probes", "dop", "random_probes_robust",
+POLICIES = ["oracle", "correlational", "single_random", "single_map", "single_map_probes", "dop", "random_probes_robust",
             "zero_probe_robust"]
 NOTE_POLICIES = ["dop_note_keyword", "dop_note_groq", "dop_note_jev", "dop_note_true",
                  "dop_note_jev_wrong25", "dop_note_jev_wrong50", "zero_note_true", "zero_note_none"]
@@ -24,6 +24,7 @@ def run_seed(seed, policies=POLICIES, use_oracle=False, cfg=None):
         from . import engine
         engine.CFG.update(cfg)
     prep = prepare_cached(seed, use_oracle=use_oracle)
+    preparation_s = time.time() - t0
     if prep is None:
         return {"seed": seed, "skipped": True, "reason": "no dangerous incident"}
     sc = prep.sc
@@ -49,6 +50,7 @@ def run_seed(seed, policies=POLICIES, use_oracle=False, cfg=None):
         "oracle": lambda: orc,
         "correlational": lambda: correlational_policy(prep, seed),
         "single_random": lambda: single_policy(prep, seed, "single_random", 0),
+        "single_map": lambda: single_policy(prep, seed, "single_map", 0),
         "single_map_probes": lambda: single_policy(prep, seed, "single_map_probes", 3),
         "dop": lambda: robust_policy(prep, seed, "dop", "evsi"),
         "random_probes_robust": lambda: robust_policy(prep, seed, "random_probes_robust", "random"),
@@ -66,6 +68,10 @@ def run_seed(seed, policies=POLICIES, use_oracle=False, cfg=None):
         except Exception as e:  # keep the benchmark going; record the failure
             out["rows"].append({"policy": p, "seed": seed, "error": repr(e), "tb": traceback.format_exc()[-600:]})
     out["secs"] = round(time.time() - t0, 1)
+    out["preparation_s"] = preparation_s
+    import psutil
+    mem = psutil.Process().memory_info()
+    out["worker_peak_rss_mb"] = getattr(mem, "peak_wset", mem.rss) / 1024 ** 2
     return out
 
 
@@ -90,6 +96,14 @@ def summarise(results, policies=POLICIES + NOTE_POLICIES):
         summ[p] = {"n": len(pr), "success": g("success"), "harm": g("harm"), "p_fail": g("p_fail"),
                    "total_cost": g("total_cost"), "probe_min": g("probe_min"), "failed_probe": g("failed_probe"),
                    "unverified": float(np.mean([r["kind"] in ("UNVERIFIED", "ABSTAIN", "BEST_GUESS") for r in pr]))}
+        verified = [r for r in pr if r["kind"] == "DECIDE"]
+        summ[p].update({"verified_n": len(verified),
+                        "best_guess_n": sum(r["kind"] in ("UNVERIFIED", "BEST_GUESS") for r in pr),
+                        "abstain_n": sum(r["kind"] == "ABSTAIN" for r in pr),
+                        "verified_coverage": len(verified) / len(pr),
+                        "action_coverage": sum(r.get("fix") is not None for r in pr) / len(pr),
+                        "verified_success": float(np.mean([r["success"] for r in verified])) if verified else None,
+                        "fix_cost": g("fix_cost")})
     return summ
 
 

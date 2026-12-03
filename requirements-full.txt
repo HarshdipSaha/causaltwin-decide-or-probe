@@ -7,3 +7,4 @@ python-dotenv
 groq
 typesafe-sdk
 pytest
+psutil>=6.0
