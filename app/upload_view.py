@@ -58,6 +58,9 @@ def uploaded_logs(root):
             with st.spinner("Discovering graph extensions, fitting worlds and evaluating interventions…"):
                 result = analyse_logs(frame)
             st.session_state['observed_result'] = {'digest': digest, 'result': result}
+        except ImportError as exc:
+            st.error(f"Live discovery dependency is unavailable: {exc}. Install the repository requirements and restart the app.")
+            return
         except (ValueError, np.linalg.LinAlgError) as exc:
             st.error(f"Could not fit these logs: {exc}")
             return

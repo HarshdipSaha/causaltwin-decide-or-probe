@@ -4,3 +4,4 @@ numpy>=1.26
 matplotlib>=3.8
 scipy>=1.11
 tigramite>=5.2
+joblib>=1.3
