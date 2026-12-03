@@ -1,0 +1,80 @@
+{
+  "created_utc": "2026-12-03T11:11:30.571523+00:00",
+  "commit": "5e6333471866d24926753240be972614fe8320b6",
+  "source_sha256": {
+    "causaltwin/reliability.py": "a30884b5032ed97c77b21015c3ea2f6f81802ef706433801b1f04da49dc6f7be",
+    "causaltwin/reliability_report.py": "74eb2e4e23c7e01327f3ee1d025859b31acea57b5f412088ca79cb19fad7b20c",
+    "causaltwin/trajectory.py": "df303cb7a025433e10e3eab5b805573115e89e810e3cbd006785de42e3c3b694",
+    "causaltwin/confidence.py": "a825cb5afc661b75297ffd83505a254747d74323adc064a7b748c008c71f7f20",
+    "causaltwin/engine.py": "39cac569609400a9f9ac6a32926974f6970b5155a29bb3d160111ff4b7a6d46b",
+    "causaltwin/pipeline.py": "9c4ca01da885bcb03b231dbeb222fe912caad90ab57accd8f4f6c4b9ad0041e3",
+    "causaltwin/plant.py": "c270b586737eb0a113b48a94027d394a37211a030db2debcee168e9245e8e068",
+    "causaltwin/discovery.py": "640e06a5f49308bc1d2618b0d52fa1dc0cb36bfb8ccc6cc33d9a35697bb477be",
+    "causaltwin/graph.py": "77a8975d57aa02648ce7a1e4b84e7e8255766088f93eeedd4ee111e795a49e74",
+    "requirements.txt": "02aae96d77b4cc793c6d86e78b2dfcd2cb7b794377a02652ce967a3689c8a49a",
+    "scripts/eval_reliability.py": "02de830e8e89cacc330a9bf8b83e6fd01ec6fa64a19f15961a78feca18c42731",
+    "docs/trajectory-evaluation-protocol.md": "7c0142f373f03f8bbe7bae51dc2a83dc9f46e40b24213e906196c1ed5fd034e2"
+  },
+  "source_hash_convention": "SHA256 after CRLF and CR physical newlines are normalized to LF; source files are not modified.",
+  "raw_source_sha256": {
+    "causaltwin/reliability.py": "a30884b5032ed97c77b21015c3ea2f6f81802ef706433801b1f04da49dc6f7be",
+    "causaltwin/reliability_report.py": "74eb2e4e23c7e01327f3ee1d025859b31acea57b5f412088ca79cb19fad7b20c",
+    "causaltwin/trajectory.py": "df303cb7a025433e10e3eab5b805573115e89e810e3cbd006785de42e3c3b694",
+    "causaltwin/confidence.py": "a825cb5afc661b75297ffd83505a254747d74323adc064a7b748c008c71f7f20",
+    "causaltwin/engine.py": "f4ee3c9430c41b944665f318406e22c228ec44e64ef1d00a48ce12d5a87f3746",
+    "causaltwin/pipeline.py": "e3254532b5e10305e3e6aeebab727969f9766dae1e1ebcab89a432654651c430",
+    "causaltwin/plant.py": "94f96b0a1cad4f2906a734d92b66b107f6e35f7490fb28f3874282e15823a97c",
+    "causaltwin/discovery.py": "e8606639d24507fdb39ea00b263efa32398aa6864560d3247ff93a174a788814",
+    "causaltwin/graph.py": "11bcc44a3fd2c8b120064a0667f86ff6f48aeddf38e3b4e7aa86ddf620ecc72c",
+    "requirements.txt": "b4a72ae6ef251d966f7ca7ff81d807db85552dec4f4569925400303dccd03fdc",
+    "scripts/eval_reliability.py": "02de830e8e89cacc330a9bf8b83e6fd01ec6fa64a19f15961a78feca18c42731",
+    "docs/trajectory-evaluation-protocol.md": "7c0142f373f03f8bbe7bae51dc2a83dc9f46e40b24213e906196c1ed5fd034e2"
+  },
+  "trajectory_config": {
+    "residual_scale": 1.0,
+    "temperature": 0.1,
+    "log_bf_limit": 4.0,
+    "max_prefix_risk": 0.1,
+    "min_gain": 0.1,
+    "observation_paths": 4,
+    "continuation_samples": 24,
+    "prefix_samples": 64,
+    "validation_samples": 512,
+    "max_probe_duration": 4
+  },
+  "legacy_cfg": {
+    "max_w": 0.02,
+    "max_worst": 0.05,
+    "M": 64,
+    "net": true,
+    "temper": 0.05,
+    "ar_lik": false,
+    "probe_temper": 1.0,
+    "min_evsi": 0.3,
+    "margin": 0.25
+  },
+  "policies": [
+    "full",
+    "map",
+    "robust",
+    "random",
+    "matched_map"
+  ],
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "joblib": "1.6.0",
+    "tigramite": "5.2.10.1"
+  },
+  "protocol": "docs/trajectory-evaluation-protocol.md",
+  "count": 80,
+  "start_seed": 30000,
+  "branches": 4,
+  "score_samples": 160,
+  "jobs": 4,
+  "bootstrap_samples": 2000,
+  "status": "Frozen before any fresh-cohort execution; no outcomes observed."
+}
