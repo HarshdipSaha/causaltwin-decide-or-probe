@@ -60,7 +60,7 @@ def topo_order(nodes0, directed):
     names = list(nodes0)
     indeg = {n: 0 for n in names}
     out = {n: [] for n in names}
-    for (a, b) in directed:
+    for (a, b) in sorted(directed):
         out[a[0]].append(b[0]); indeg[b[0]] += 1
     q = [n for n in names if indeg[n] == 0]
     order = []

@@ -58,7 +58,8 @@ def discover_stable(df, n_sub=3, tau_max=1):
 def prepare_cached(seed: int, use_oracle=False):
     import pickle
     from pathlib import Path
-    f = Path(__file__).resolve().parent.parent / "results" / "cache_prep" / f"{seed}_{int(use_oracle)}.pkl"
+    # Prior caches used unordered graph enumeration and must not silently survive this change.
+    f = Path(__file__).resolve().parent.parent / "results" / "cache_prep" / f"{seed}_{int(use_oracle)}_ordered1.pkl"
     if f.exists():
         return pickle.loads(f.read_bytes())
     sc = make_scenario(seed)
@@ -82,7 +83,7 @@ def prepare(sc: Scenario, seed: int, use_oracle=False, stable=True) -> Prepared:
     pre = np.arange(150, tm)
     post = np.arange(tm + 60, len(df))
     worlds = build_worlds(d, u, lag, A, dep, pre, post, seed=seed)
-    return Prepared(sc, A, dep, worlds, tm, {"directed": d, "undirected": u})
+    return Prepared(sc, A, dep, worlds, tm, {"directed": d, "undirected": u, "lag": lag})
 
 
 # ------------------------------------------------------------------------------------- plant helpers
@@ -147,9 +148,10 @@ def _probe_cost(probe):
     return 0.04 * dur + 0.02 * abs(step) * LEVER_COST[lv] * dur
 
 
-def robust_policy(prep, seed, name="dop", probes_mode="evsi", pi=None, weights0=None, max_probes=MAX_PROBES):
+def robust_policy(prep, seed, name="dop", probes_mode="evsi", pi=None, weights0=None, max_probes=MAX_PROBES, cands=None):
     """Worlds -> (optional note reweight) -> decide, else probe (EVSI or random) -> decide."""
     started = perf_counter()
+    cands = CANDS if cands is None else cands
     sc = prep.sc
     worlds = prep.worlds
     W = np.array([w.weight for w in worlds]) if weights0 is None else np.asarray(weights0, float)
@@ -166,8 +168,8 @@ def robust_policy(prep, seed, name="dop", probes_mode="evsi", pi=None, weights0=
     p_model_nothing = None
     for k in range(max_probes + 1):
         h_rem = HORIZON - elapsed
-        P = pfail_matrix(worlds, A[-TAU:], CANDS, h_rem, seed=seed)
-        dec = decide(worlds, W, P, CANDS)
+        P = pfail_matrix(worlds, A[-TAU:], cands, h_rem, seed=seed)
+        dec = decide(worlds, W, P, cands)
         if p_model_nothing is None:
             p_model_nothing = float(W @ P[:, 0])
         trace.append({"weights": W.round(3).tolist(), "decision": dec.kind})
@@ -177,7 +179,7 @@ def robust_policy(prep, seed, name="dop", probes_mode="evsi", pi=None, weights0=
         if probes_mode == "none" or left < 2:
             break
         if probes_mode == "evsi":
-            sc_list = evsi_scores(worlds, W, A[-TAU:], CANDS, P, h_rem, seed=seed)
+            sc_list = evsi_scores(worlds, W, A[-TAU:], cands, P, h_rem, seed=seed)
             ok = [s for s in sc_list if not s["unsafe"] and s["probe"][2] <= left and s["evsi"] > CFG["min_evsi"]]
             if not ok:
                 break
@@ -200,9 +202,10 @@ def robust_policy(prep, seed, name="dop", probes_mode="evsi", pi=None, weights0=
                     "recommendation_s": perf_counter() - started})
 
 
-def single_policy(prep, seed, name="single_random", probes=0):
+def single_policy(prep, seed, name="single_random", probes=0, cands=None):
     """One graph (random Meek-consistent extension), decide on it. With probes: random probes, then MAP world."""
     started = perf_counter()
+    cands = CANDS if cands is None else cands
     sc = prep.sc
     ext = [w for w in prep.worlds if w.kind == "ext"]
     rng = np.random.default_rng(seed + 99)
@@ -227,8 +230,8 @@ def single_policy(prep, seed, name="single_random", probes=0):
     else:
         wi = prep.worlds.index(ext[int(rng.integers(0, len(ext)))])
     w = prep.worlds[wi]
-    P = pfail_matrix([w], A[-TAU:], CANDS, HORIZON - elapsed, seed=seed)
-    dec = decide([w], np.array([1.0]), P, CANDS, max_weighted=max(CFG["max_w"], 0.0), max_worst=CFG["max_worst"])
+    P = pfail_matrix([w], A[-TAU:], cands, HORIZON - elapsed, seed=seed)
+    dec = decide([w], np.array([1.0]), P, cands, max_weighted=max(CFG["max_w"], 0.0), max_worst=CFG["max_worst"])
     return _result(prep, name, seed, dec.fix, dec.kind, hist, elapsed, used, failed, pcost,
                    {"p_model_nothing": float(P[0, 0]), "p_model_after": float(dec.p_weighted),
                     "p_worst": float(dec.p_worst), "selected_world": w.name if hasattr(w, "name") else str(wi),

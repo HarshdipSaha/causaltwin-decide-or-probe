@@ -56,6 +56,15 @@ def run_seed(seed, policies=POLICIES, use_oracle=False, cfg=None):
         "random_probes_robust": lambda: robust_policy(prep, seed, "random_probes_robust", "random"),
         "zero_probe_robust": lambda: robust_policy(prep, seed, "zero_probe_robust", "none"),
     }
+    def legacy_map():
+        from .engine import fix_candidates
+        row = single_policy(prep, seed, "single_map", cands=fix_candidates(None, sign_both=True))
+        row["policy"] = "legacy_single_map"
+        return row
+    def legacy_robust():
+        from .engine import fix_candidates
+        return robust_policy(prep, seed, "legacy_robust", "none", cands=fix_candidates(None, sign_both=True))
+    fns.update({"legacy_single_map": legacy_map, "legacy_robust": legacy_robust})
     for rd in ("keyword", "groq", "jev", "true", "jev_wrong25", "jev_wrong50"):
         fns[f"dop_note_{rd}"] = (lambda rd=rd: robust_policy(prep, seed, f"dop_note_{rd}", "evsi", pi=notes_ctx["pis"][rd]))
     fns["zero_note_true"] = lambda: robust_policy(prep, seed, "zero_note_true", "none", pi=notes_ctx["pis"]["true"])

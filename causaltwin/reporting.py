@@ -37,6 +37,7 @@ def build_report(results):
     summary = summarise(results, policies)
     paired = {}
     for a, b in [("zero_probe_robust", "single_random"), ("zero_probe_robust", "single_map"),
+                 ("zero_probe_robust", "legacy_robust"), ("single_map", "legacy_single_map"),
                  ("dop", "zero_probe_robust"), ("dop_note_jev", "dop")]:
         for metric in ("success", "harm", "p_fail", "fix_cost"):
             ci = paired_ci(results, a, b, metric)

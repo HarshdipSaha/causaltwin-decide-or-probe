@@ -18,6 +18,7 @@ LOGC = -0.5 * np.log(2 * np.pi)
 CFG = {"max_w": 0.02, "max_worst": 0.05, "M": 64, "net": True, "temper": 0.05,
        "ar_lik": False, "probe_temper": 1.0, "min_evsi": 0.3, "margin": 0.25}   # margin chosen on dev seeds 1032-1099
 MIN_WORLD_WEIGHT = 0.05
+MODEL_VERSION = "cooling-positive-ordered-v2"
 
 
 # ---------------------------------------------------------------------------------------- structure
@@ -154,7 +155,7 @@ def build_parents(directed0, lag_edges):
 
 def orientations(directed, undirected, cap=64, rng=None):
     """All acyclic orientations of the undirected same-step edges (capped)."""
-    und = [tuple(sorted(e)) for e in undirected]
+    und = sorted(tuple(sorted(e)) for e in undirected)
     k = len(und)
     rng = rng or np.random.default_rng(0)
     combos = itertools.product([0, 1], repeat=k) if k <= 10 else (tuple(rng.integers(0, 2, k)) for _ in range(1500))
@@ -170,7 +171,7 @@ def orientations(directed, undirected, cap=64, rng=None):
     if not out:                                  # no acyclic orientation: fall back to node order
         order = {n: i for i, n in enumerate(NODES)}
         d = set(directed)
-        for (a, b) in [tuple(sorted(e)) for e in undirected]:
+        for (a, b) in und:
             d.add((a, b) if order[a[0]] < order[b[0]] else (b, a))
         while not is_acyclic(NODES, d) and d:
             d.discard(sorted(d, key=lambda e: (e[0][0], e[1][0]))[-1])
@@ -194,7 +195,7 @@ def build_worlds(directed, undirected, lag_edges, A, dep, pre_rows, post_rows, c
         cands.append(w)
     bics = np.array([w.bic for w in cands])
     wts = np.exp(-0.5 * temper * (bics - bics.min()))
-    order = np.argsort(-wts)[:cap]
+    order = np.argsort(-wts, kind="stable")[:cap]
     ext = [cands[i] for i in order]
     wsel = wts[order] / wts[order].sum()
     mass = 1.0 - (conf_mass if with_conf and undirected else 0.0)
@@ -203,7 +204,7 @@ def build_worlds(directed, undirected, lag_edges, A, dep, pre_rows, post_rows, c
     worlds = list(ext)
     if with_conf and undirected:
         base = ext[0]
-        prio = sorted(undirected, key=lambda e: -sum(1 for (n, _) in e if n in LEVERS or n == "rk" or n in SENSOR.values()))
+        prio = sorted(undirected, key=lambda e: (-sum(1 for (n, _) in e if n in LEVERS or n == "rk" or n in SENSOR.values()), tuple(sorted(e))))
         variants = [(e, rho) for e in prio[:n_conf] for rho in (0.5, 1.0)]
         for k, (e, rho) in enumerate(variants):
             a, b = sorted(e)
@@ -239,7 +240,8 @@ def fit_world(w: World, A, dep, pre_rows, post_rows):
         if nd == "load":
             continue
         r = res_post[:, IDX[nd]]
-        phi[IDX[nd]] = float(np.clip(np.corrcoef(r[1:], r[:-1])[0, 1], 0.0, 0.97))
+        if r[1:].std() > 1e-12 and r[:-1].std() > 1e-12:
+            phi[IDX[nd]] = float(np.clip(np.corrcoef(r[1:], r[:-1])[0, 1], 0.0, 0.97))
     w.phi = phi
     w.resid = res_post[1:] - phi[None, :] * res_post[:-1]          # innovations
     w.isig = np.maximum(w.resid.std(0), 1e-3)
@@ -390,12 +392,18 @@ def rollout_world(w: World, last_rows, H, forced=None, M=48, seed=0, n_cand=1, u
 
 
 def fail_prob(traj):
+    if not np.isfinite(traj).all():
+        raise ValueError("Forecast must be finite; no risk estimate is available for an unstable model.")
     return (traj[..., IDX["rk"]] > FAIL_DEV).any(axis=-1).mean(axis=-1)
 
 
 # --------------------------------------------------------------------------------------- candidates
-def fix_candidates(base_levels, sign_both=True):
-    """list of (lever, delta_effort, cost). base_levels not needed for cost."""
+def fix_candidates(base_levels, sign_both=False):
+    """Cooling-incident action grid: increase the site's documented cooling-effort controls.
+
+    This operating rule is shared by all deployed policies; it is not a learned sign
+    or a guarantee about total plant risk. sign_both=True reproduces the legacy grid.
+    """
     out = []
     for lv in LEVERS:
         for pct in PCTS:
@@ -444,6 +452,12 @@ def decide(worlds, weights, P, cands, max_weighted=None, max_worst=None, min_w=M
     max_weighted = CFG["max_w"] if max_weighted is None else max_weighted
     max_worst = CFG["max_worst"] if max_worst is None else max_worst
     W = np.asarray(weights)
+    P = np.asarray(P)
+    if (P.shape != (len(worlds),len(cands)+1) or not np.isfinite(P).all()
+            or (P < 0).any() or (P > 1).any()):
+        raise ValueError("Risk matrix must contain finite probabilities for every world and action.")
+    if W.shape != (len(worlds),) or not np.isfinite(W).all() or (W < 0).any() or not np.isclose(W.sum(),1):
+        raise ValueError("World weights must be finite, nonnegative and sum to one.")
     big = W >= min_w
     if not big.any():
         big = np.ones(len(W), dtype=bool)

@@ -47,3 +47,15 @@ def test_small_weight_worlds_still_count_towards_weighted_risk():
     d = decide([None, None], [0.96, 0.04], p, CANDS[:1])
     assert d.kind == "UNVERIFIED"
     assert d.p_weighted == pytest.approx(0.04)
+
+
+def test_nonfinite_forecast_cannot_be_treated_as_zero_failure_risk():
+    from causaltwin.engine import fail_prob
+    with pytest.raises(ValueError,match='finite'):
+        fail_prob(np.full((1,2,3,9),np.nan))
+
+
+@pytest.mark.parametrize('value',[np.nan,np.inf,-0.1,1.1])
+def test_invalid_risk_cannot_produce_a_recommendation(value):
+    with pytest.raises(ValueError):
+        decide([None],[1.0],np.array([[.8,value]]),CANDS[:1])
