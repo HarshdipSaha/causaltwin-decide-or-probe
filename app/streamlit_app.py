@@ -61,11 +61,13 @@ with tab_real:
 
 # --------------------------------------------------------------------------------------------- model checks
 with tab_models:
+    from app.benchmark_evidence import live_models
+    live_models(RES)
     m = load_json("models.json")
     if not m:
         st.info("results/models.json not found.")
     else:
-        st.subheader("Jev 1.13.0 and Groq gpt-oss-120b: live calls")
+        st.subheader("Earlier model checks · synthetic notes")
         rows = []
         for setname, label in [("handwritten", "50 notes written by the author's AI assistant (synthetic)"), ("groq_written", "100 notes written by Groq from the true event (synthetic)")]:
             for reader in ("keyword", "groq", "jev"):

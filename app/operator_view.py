@@ -13,7 +13,10 @@ NAMES = {"oracle": "Oracle (hidden plant)", "correlational": "Predict then optim
          "dop_note_jev": "Decide-or-Probe + Jev notes", "dop_note_true": "Decide-or-Probe + true note target",
          "zero_note_none": "Robust · no notes"}
 NAMES.update({"legacy_robust": "Robust · legacy bidirectional grid",
-              "legacy_single_map": "MAP · legacy bidirectional grid"})
+              "legacy_single_map": "MAP · legacy bidirectional grid",
+              "matched_map_probes": "MAP · identical DoP probe observations",
+              "dop_note_keyword": "Decide-or-Probe + keyword notes",
+              "dop_note_groq": "Decide-or-Probe + Groq notes"})
 VERDICTS = {"DECIDE": "Model-verified recommendation", "UNVERIFIED": "Uncertain best guess",
             "BEST_GUESS": "Uncertain best guess", "ABSTAIN": "Abstain · no action recommended"}
 LEVERS = {"u_chw": "Chilled-water cooling", "u_pump": "Pump cooling", "u_air": "Air cooling"}
@@ -114,7 +117,9 @@ def incident(root):
 
 
 def scoreboard(root):
-    rounds = {"Cooling controls v2 · seeds 400–499": "signed_summary.json",
+    rounds = {"Prospective confirmation · seeds 500–699": "confirmation_summary.json",
+              "Live synthetic notes · seeds 700–723": "live_notes_summary.json",
+              "Cooling controls v2 · seeds 400–499": "signed_summary.json",
               "Earlier corrected v1 · seeds 300–399": "corrected_summary.json",
               "Historical · seeds 200–299 (pre-fix)": "historical_200-299_summary.json",
               "Historical · seeds 0–99 (pre-fix)": "historical_0-99_summary.json"}
@@ -142,6 +147,15 @@ def scoreboard(root):
     st.caption("Verified coverage counts causal DECIDE outputs, not real-world safety. Single-graph checks use only the selected graph. "
                "Oracle and predict-then-optimise have no comparable causal verification status. Best guesses are included in overall success. Costs are illustrative units.")
     st.subheader("Does the observed difference hold up?")
+    if report.get("primary_risk_comparisons"):
+        primary = [{"Primary comparison": k, "Risk difference": v["mean"],
+                    "97.5% interval": f'[{v["lo"]:+.3f}, {v["hi"]:+.3f}]',
+                    "Excludes zero": v["lo"] > 0 or v["hi"] < 0}
+                   for k, v in report["primary_risk_comparisons"].items()]
+        st.dataframe(pd.DataFrame(primary), hide_index=True, width="stretch")
+        st.caption("Two prespecified primary risk comparisons; 97.5% percentile intervals use Bonferroni adjustment for nominal family-wise 95% coverage. Negative differences favor Decide-or-Probe. All comparisons below are secondary, pointwise 95% intervals.")
+    if "matched_map_probes" in report["summary"]:
+        st.caption("Matched MAP receives the exact experiments and observations chosen by DoP, then chooses one posterior-best world. It is an analysis control sharing the probe planner, not an independent policy or latency comparison.")
     comparisons = [{"Comparison": k, "Difference": v["mean"], "95% interval": f'[{v["lo"]:+.3f}, {v["hi"]:+.3f}]',
                     "Excludes zero": v["lo"] > 0 or v["hi"] < 0} for k, v in report["paired"].items()]
     st.dataframe(pd.DataFrame(comparisons), hide_index=True, width="stretch")
@@ -161,7 +175,10 @@ def scoreboard(root):
         perf = [{"Method": NAMES.get(p, p), **v} for p, v in report["performance"].items()]
         if perf:
             st.dataframe(pd.DataFrame(perf).round(3), hide_index=True, width="stretch")
-            st.write(f'Preparation median: {report["preparation_median_s"]:.2f} s. '
-                     f'Largest worker lifetime peak RSS: {report["worker_peak_rss_mb"]:.0f} MB.')
-        st.caption("Recommendation timing excludes discovery and hidden-plant scoring; probe execution is included. Six concurrent workers affect latency. "
+            prep, rss = report.get("preparation_median_s"), report.get("worker_peak_rss_mb")
+            if prep is not None and rss is not None:
+                st.write(f'Preparation median: {prep:.2f} s. Largest worker lifetime peak RSS: {rss:.0f} MB.')
+        st.caption("Recommendation timing excludes discovery and hidden-plant scoring; probe execution is included. Concurrent workers affect latency; see each run manifest. "
                    "RSS includes discovery/scoring and can span multiple seeds; it is not per-policy memory. Oracle and correlational recommendation timings were not instrumented.")
+    from app.benchmark_evidence import external_and_scaling
+    external_and_scaling(root)
