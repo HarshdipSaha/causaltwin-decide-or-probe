@@ -1,0 +1,258 @@
+{
+  "protocol": "external-pendulum-recovery-v1",
+  "phase": "dev",
+  "fresh_test_claim": false,
+  "freeze_commit": null,
+  "worktree_head_at_evaluation": "9b6d354385f57d3a1bee0f3f629b4dcc4ab042e7",
+  "training_seeds": [
+    2772869646,
+    1790402675,
+    2945957233,
+    1417425532,
+    3106469776,
+    1554403890,
+    2418985784,
+    1898967551,
+    742847406,
+    3908034635,
+    123335,
+    664549180,
+    712501935,
+    1670554086,
+    2864949557,
+    1508199573,
+    3977171974,
+    3373380501,
+    1171310326,
+    3155827930,
+    179013587,
+    3243479815,
+    431460577,
+    1130990841,
+    1852216782,
+    3624024166,
+    472073765,
+    4247762511,
+    2979549440,
+    1455011981,
+    552450267,
+    1132334926
+  ],
+  "evaluation_seeds": [
+    465756792,
+    2805950168,
+    695136404,
+    1856023933,
+    3168659223,
+    2134606876,
+    3028928963,
+    3098795886,
+    341573830,
+    3589638034,
+    2623988540,
+    2306904669,
+    986076780,
+    1814211461,
+    3027049671,
+    4285882536
+  ],
+  "episodes": 48,
+  "training_transitions": 3200,
+  "evaluation_transitions": 4800,
+  "reset_options": {
+    "x_init": 0.35,
+    "y_init": 0.5
+  },
+  "exclusions": [],
+  "policies": [
+    "learned_mpc",
+    "pd",
+    "zero"
+  ],
+  "provenance": {
+    "python": "3.12.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "gymnasium": "1.2.3",
+    "environment_id": "Pendulum-v1",
+    "rendering": false,
+    "simulator_source_sha256": "ff7149cbcd2e1d196bced43f664b1dde0ea3580c8144ed0393bda3dcc0d554b9",
+    "official_docs": "https://gymnasium.farama.org/environments/classic_control/pendulum/",
+    "official_source": "https://github.com/Farama-Foundation/Gymnasium/blob/v1.2.3/gymnasium/envs/classic_control/pendulum.py",
+    "implementation_sha256": {
+      "causaltwin/external_control.py": "c075ed7554b1929c61ae107c80820eb6e7ef5ee6214406966be3f621ceab3a4f",
+      "scripts/eval_external_control.py": "83d313e5af9b7ed4de25165bf75749488764f8a4ddf1c136b5b424e794a9cb7e",
+      "tests/test_external_control.py": "e6fab6e931e49fbb2d6168437799983e4dec81b201b33a77f19a772119d77ba6",
+      "requirements-external.txt": "8c40507c85ff7333e69f43079608158d101fe07eba12ae9c0fea4fa393b422a3"
+    }
+  },
+  "summary": {
+    "policies": {
+      "learned_mpc": {
+        "episodes": 16,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "failure_wilson_95_ci": [
+          0.0,
+          0.1936076805344365
+        ],
+        "safety_failures": 0,
+        "recoveries_final_20": 16,
+        "native_cost_sum_mean": 0.3106373673989534,
+        "effort_squared_sum_mean": 7.59704822134962,
+        "absolute_torque_sum_mean": 7.441785993374651,
+        "decision_seconds_mean": 0.6481990999964182,
+        "wall_seconds_mean": 0.6626136250015406,
+        "feasible_decision_fraction_mean": 1.0
+      },
+      "pd": {
+        "episodes": 16,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "failure_wilson_95_ci": [
+          0.0,
+          0.1936076805344365
+        ],
+        "safety_failures": 0,
+        "recoveries_final_20": 16,
+        "native_cost_sum_mean": 0.33810018691098476,
+        "effort_squared_sum_mean": 7.768425891253704,
+        "absolute_torque_sum_mean": 9.41273977857169,
+        "decision_seconds_mean": 0.002272000010634656,
+        "wall_seconds_mean": 0.009800112499760871,
+        "feasible_decision_fraction_mean": null
+      },
+      "zero": {
+        "episodes": 16,
+        "failures": 16,
+        "failure_rate": 1.0,
+        "failure_wilson_95_ci": [
+          0.8063923194655637,
+          1.0
+        ],
+        "safety_failures": 16,
+        "recoveries_final_20": 0,
+        "native_cost_sum_mean": 301.2787568987935,
+        "effort_squared_sum_mean": 0.0,
+        "absolute_torque_sum_mean": 0.0,
+        "decision_seconds_mean": 0.00025404998450540006,
+        "wall_seconds_mean": 0.008006168750398501,
+        "feasible_decision_fraction_mean": null
+      }
+    },
+    "paired_learned_minus_pd": {
+      "native_cost_sum": {
+        "mean": -0.027462819512031313,
+        "paired_sd": 0.024180653860566382,
+        "bootstrap_95_ci": [
+          -0.03894370421180424,
+          -0.015940061001703018
+        ]
+      },
+      "effort_squared_sum": {
+        "mean": -0.17137766990408415,
+        "paired_sd": 0.15484405676518376,
+        "bootstrap_95_ci": [
+          -0.24678545567829624,
+          -0.09990016308728684
+        ]
+      },
+      "absolute_torque_sum": {
+        "mean": -1.9709537851970396,
+        "paired_sd": 1.2742652496129883,
+        "bootstrap_95_ci": [
+          -2.57878827570854,
+          -1.3585952121242044
+        ]
+      },
+      "decision_seconds": {
+        "mean": 0.6459270999857836,
+        "paired_sd": 0.13741958330695475,
+        "bootstrap_95_ci": [
+          0.5831330548355481,
+          0.7098979849861962
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.6528135125017798,
+        "paired_sd": 0.13773320215043705,
+        "bootstrap_95_ci": [
+          0.5899244621909474,
+          0.7170126465644671
+        ]
+      },
+      "failure": {
+        "mean": 0.0,
+        "paired_sd": 0.0,
+        "bootstrap_95_ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "paired_learned_minus_zero": {
+      "native_cost_sum": {
+        "mean": -300.96811953139456,
+        "paired_sd": 62.20243266777577,
+        "bootstrap_95_ci": [
+          -330.3368666712307,
+          -270.96619040967295
+        ]
+      },
+      "effort_squared_sum": {
+        "mean": 7.59704822134962,
+        "paired_sd": 7.980653979825288,
+        "bootstrap_95_ci": [
+          3.990128090166783,
+          11.526821070109374
+        ]
+      },
+      "absolute_torque_sum": {
+        "mean": 7.441785993374651,
+        "paired_sd": 5.408364915699131,
+        "bootstrap_95_ci": [
+          4.9194694128167615,
+          10.011195611572475
+        ]
+      },
+      "decision_seconds": {
+        "mean": 0.6479450500119128,
+        "paired_sd": 0.1380704601846505,
+        "bootstrap_95_ci": [
+          0.5849096014333555,
+          0.71232148739266
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.6546074562511421,
+        "paired_sd": 0.1382133427397814,
+        "bootstrap_95_ci": [
+          0.5913467998454734,
+          0.7191320692212002
+        ]
+      },
+      "failure": {
+        "mean": -1.0,
+        "paired_sd": 0.0,
+        "bootstrap_95_ci": [
+          -1.0,
+          -1.0
+        ]
+      }
+    }
+  },
+  "artifacts_sha256": {
+    "external_control_dev_training.csv": "2da4691225fa127b69d390e05eead146ae6785cc3a415a919a8a7d56022d4d87",
+    "external_control_dev_model.json": "8dfad42ff0b998e027362f6060209d3007429845acda4447016979cf9bcc1538",
+    "external_control_dev_episodes.csv": "4c94b31237bb0455c73f135e97e07c219dd0ce4e605796d01dbd7177d03af824",
+    "external_control_dev_steps.csv": "240adc1f055687bf38b19c97d6f881d96dc7153d69fef5b07a33ebfd849d3979"
+  },
+  "wall_seconds": 12.215827599997283,
+  "limitations": [
+    "Independent adapter; no cooling-engine transfer was tested.",
+    "Near-upright reset-selected recovery only; not the default swing-up task.",
+    "Deterministic, fully observed simulator; bootstrap worlds do not cover structural misspecification.",
+    "Restricted feedback shooting; no global minimum-effort guarantee.",
+    "No human operator review or real-plant safety evidence."
+  ]
+}

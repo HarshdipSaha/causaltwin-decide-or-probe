@@ -1,0 +1,2 @@
+# Optional external-control benchmark; no rendering or cooling-app dependency.
+gymnasium==1.2.3
