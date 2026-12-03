@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from .plant import NODES
+from .readiness import ANALYSIS_VERSION
 
 MIN_ROWS, MAX_ROWS = 300, 5000
 
@@ -50,7 +51,7 @@ def analyse_logs(frame):
                          fix_candidates, forced_for, rollout_world)
     from .pipeline import discover_stable
     from .plant import HORIZON, IDX, LEVERS
-    from .readiness import ANALYSIS_VERSION, audit_plan, forecast_audit, readiness, support_check
+    from .readiness import audit_plan, forecast_audit, readiness, support_check
     started = perf_counter()
     frame = validate_logs(frame)
     plan = audit_plan(frame)

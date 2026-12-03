@@ -2,6 +2,8 @@
 import hashlib
 import io
 import json
+import importlib
+from threading import Lock
 
 import numpy as np
 import pandas as pd
@@ -10,6 +12,21 @@ import streamlit as st
 from app.operator_view import LEVERS, VERDICTS
 from causaltwin.observed import MAX_ROWS, validate_logs
 from causaltwin.readiness import ANALYSIS_VERSION
+_ANALYSIS_MODULE_LOCK = Lock()
+
+
+def analyse_current_logs(frame):
+    """Handle a module left in memory by a rolling Streamlit deployment, once per version."""
+    from causaltwin import observed
+    with _ANALYSIS_MODULE_LOCK:
+        if getattr(observed,'ANALYSIS_VERSION',None) != ANALYSIS_VERSION:
+            observed=importlib.reload(observed)
+        analyse=observed.analyse_logs
+    result=analyse(frame)
+    required={'analysis_version','audit','support','readiness','training_rows','withheld_rows','raw_model_kind'}
+    if result.get('analysis_version') != ANALYSIS_VERSION or not required.issubset(result):
+        raise ValueError('The live analysis module is still updating. Reload the app and analyse again.')
+    return result
 
 
 def uploaded_logs(root):
@@ -54,10 +71,9 @@ def uploaded_logs(root):
     confirmed = st.checkbox("These logs use the cooling topology, one-minute cadence and units described above.")
     digest = hashlib.sha256(raw + ANALYSIS_VERSION.encode()).hexdigest()
     if st.button("Discover and analyse these logs", type="primary", disabled=not confirmed):
-        from causaltwin.observed import analyse_logs
         try:
             with st.spinner("Discovering graph extensions, fitting worlds and evaluating interventions…"):
-                result = analyse_logs(frame)
+                result = analyse_current_logs(frame)
             st.session_state['observed_result'] = {'digest': digest, 'result': result}
         except ImportError as exc:
             st.error(f"Live discovery dependency is unavailable: {exc}. Install the repository requirements and restart the app.")
