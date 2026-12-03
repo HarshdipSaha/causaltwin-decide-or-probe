@@ -1,3 +1,11 @@
+> Update, 3 Dec 2026: the comparison below is a historical public-README snapshot, not a ranking.
+> Current demo: https://causaltwin-decide-or-probe.streamlit.app/ . Corrected evaluation now includes
+> a best-supported single-graph (MAP) baseline, verdict coverage, risk calibration and measured
+> recommendation latency/worker peak RSS. On 85 fresh eligible incidents, robust achieves 68
+> successes versus MAP's 64; both have four harmful outcomes. Paired outcome intervals include
+> zero, and robust costs more. Overconfidence remains a material limitation. See README and
+> results/corrected_summary.json. No operator review, field safety or scaling claim.
+
 # CausalTwin entries (SNH-AI-01): how we compare
 
 Snapshot: 2 Dec 2026, public GitHub only. 16 other repos use the CausalTwin name; about 12 are non-empty. I read the

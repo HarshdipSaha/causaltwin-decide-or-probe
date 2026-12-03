@@ -1,77 +1,134 @@
-# CausalTwin: Decide-or-Probe
+# CausalTwin: Robust Decisions
 
-SpectoV National Hackathon (SNH'26), AI track, challenge **SNH-AI-01 CausalTwin**.
+SNH'26 AI track, **SNH-AI-01 CausalTwin**. Built by Harshdip Saha.
 
-> Data from a plant usually fits several cause-and-effect explanations equally well. Most tools pick one and
-> recommend a fix. CausalTwin keeps all the plausible explanations ("worlds") and picks the smallest fix that is safe
-> in every likely one, or says it can't decide.
+Evaluate candidate fixes across rival causal explanations and show when the evidence is insufficient.
 
-CPU only. No GPU, no fine-tuning, no vector database.
+**[Open the interactive demo](https://causaltwin-decide-or-probe.streamlit.app/)** ·
+[Evaluation protocol](docs/evaluation-protocol.md) · [Operator review guide](docs/operator-review.md)
 
-## What is real and what is simulated
-| Part | Data | Real or simulated |
-|---|---|---|
-| Fix benchmark (CausalTwin-Bench) | Hidden data-centre cooling plant, 1-min logs, designed incidents | **Simulated.** Scoring a fix needs to know what would have happened under that fix, which no recorded dataset has. |
-| Mechanism-fingerprint check | UCI Hydraulic Systems rig, 2205 real cycles with experimenter-set component faults | **Real** (`scripts/real_hydraulic.py`) |
-| Maintenance notes (benchmark) | Written by Groq from the true event | **Synthetic** |
-| Maintenance notes (hand set) | 50 notes written by the author's AI assistant | **Synthetic.** No real technician-note corpus was reachable (the public NIST excavator host is offline). |
-| Site rules / guard cases | 60 constructed rule and change cases | **Synthetic** |
+## What the engine checks
 
-## Results
+PCMCI+ and site topology produce graph extensions and latent-confounder variants. Each world has
+fitted ridge equations and persistent residual noise. Candidate setpoint changes are evaluated
+by intervention rollouts. The engine chooses a low-cost candidate and optionally increases it
+by a 25% safety margin **only if the final action passes the same checks**:
 
-### Held-out benchmark (simulated plant, seeds 0-99, never used for tuning)
-91 incidents where an oracle fix exists (7 seeds had no dangerous incident, 2 had no feasible fix). Each method's fix
-is applied to the hidden plant; same noise for every method.
+- Weighted failure risk <=2%, using every world.
+- Worst risk <=5% and no risk increase above 5 percentage points in worlds weighted **at least 5%**.
+  If no world reaches the cutoff, these checks use all worlds.
+- `DECIDE`: final action passes these model checks. This is **not an operational safety guarantee**.
+- `UNVERIFIED`: expected-utility best guess requiring operator review. `ABSTAIN`: no action proposed.
 
-| Method | Fix success | Harm (worse than nothing) | True failure risk after fix | Probe minutes |
-|---|---|---|---|---|
-| Oracle (true plant) | 0.97 | 0.00 | 0.08 | 0 |
-| Standard ML (gradient boosting) | 0.03 | 0.19 | 0.72 | 0 |
-| Single graph, random orientation | 0.74 | 0.07 | 0.18 | 0 |
-| Single graph + 3 random probes, MAP | 0.77 | 0.14 | 0.19 | 9.1 |
-| Decide-or-Probe (value-of-information probes) | 0.79 | 0.03 | 0.14 | 0.6 |
-| Robust over worlds + random probes | 0.79 | 0.05 | 0.16 | 1.9 |
-| **Robust over worlds, no probes** | **0.80** | **0.01** | **0.12** | 0 |
-| Decide-or-Probe + Jev-read notes | 0.75 | 0.03 | 0.15 | 0.5 |
+The action grid is discrete; the optional margin means the returned action is not necessarily the smallest passing action.
+Keeping multiple models does not ensure that the true plant is among them.
 
-Paired 95% bootstrap intervals (`results/heldout_summary.json`):
-- Robust over worlds vs single graph: failure risk -0.063 [-0.116, -0.015], harm -0.055 [-0.110, -0.011].
-- Robust over worlds vs standard ML: failure risk -0.605 [-0.669, -0.540].
-- Probing vs no probing: failure risk +0.024 [-0.001, +0.057]. **Probing did not help.**
-- Jev-read notes vs no notes: failure risk +0.034 [+0.004, +0.075]. **Notes slightly hurt.**
+## Corrected, frozen evaluation: seeds 300–399
 
-**What worked:** keeping rival explanations and choosing the smallest fix that is safe in all of them, with a no-harm
-rule. **What didn't:** the probing step and the note evidence added no value in this benchmark. Seeds 0-99 are now
-seen; any further change is evaluated on fresh seeds.
+Method frozen at `16f376a903f4` before the run. 100 seeds; 7 lacked a dangerous incident,
+8 had no oracle-feasible fix; **85 scored incidents, zero policy errors**. No tuning on these seeds.
+All causal policies share discovered extensions, actions, M=64 rollouts, thresholds, margin and
+logged information. MAP selects the highest-weight graph extension before probes; latent
+variants are used only by multi-world policies. Neither no-probe method reads technician notes.
 
-### Real rig (UCI Hydraulic Systems)
-Each sensor's equation is fitted on 21 healthy cycles; the pattern of broken equations is used to identify the degraded
-component, holding out whole severity levels: balanced accuracy **0.737** (raw sensor shifts: 0.735, chance 0.25).
-Recall: cooler 0.98, pump 1.00, valve 0.67, accumulator 0.31. It works on real hardware but is no better than raw shifts.
+| Method | Success | Harm | Mean true risk | Fix cost | Model-verified coverage | Best guesses | Abstentions |
+|---|---|---|---|---|---|---|---|
+| Oracle (hidden plant) | 81/85 | 0/85 | 0.084 | 0.59 | n/a | 0 | 0 |
+| Predict then optimise | 6/85 | 15/85 | 0.659 | 0.18 | n/a | 26 | 0 |
+| Random single graph | 63/85 | 7/85 | 0.199 | 1.10 | 60/85 | 25 | 0 |
+| Best-supported single graph (MAP) | 64/85 | 4/85 | 0.159 | 0.98 | 72/85 | 13 | 0 |
+| Robust, no probes | 68/85 | 4/85 | 0.138 | 1.16 | 53/85 | 32 | 0 |
+| Decide-or-Probe | 63/85 | 6/85 | 0.149 | 1.00 | 63/85 | 21 | 1 |
 
-### Language-model pieces (live calls, `results/models.json`)
-- Jev 1.13.0 reading maintenance notes: 1.00 on the 50 hand-set notes (keyword rules 0.74, Groq 0.60); 0.84 on 100
-  Groq-written notes (keyword 0.91, Groq 0.77). Weak on vague notes (0.42).
-- Jev guard (veto only, fails closed) on 60 constructed cases: false-allow 4.5%, false-block 13.2%.
-- 115 Jev calls: 52,776 input / 5,486 output tokens, mean 453 ms. Groq: 198 calls, 31,777 in / 11,350 out, mean 7.3 s.
+Success means hidden-plant Monte Carlo failure risk <=15% and no failed probe. Harm means risk
+more than **5 percentage points** above doing nothing. Costs use illustrative units. Outcomes
+include best guesses; verified coverage is separate and counts errors in its denominator.
+Single-graph verification checks only its selected graph. The oracle and predictive baseline
+have no comparable causal verification status. Full results include probe and total costs.
 
-## Run it
+Robust has higher observed success than MAP, **the same observed harm**, and higher intervention
+cost. Paired risk difference robust minus MAP: **-0.021, 95% interval
+[-0.065, +0.024]**. Success and harm intervals also include zero.
+**This run does not establish an outcome advantage over MAP.** The intervention-cost difference
+does exclude zero, favoring MAP. Probing did not demonstrate an improvement.
+
+### Calibration and performance
+
+**Risk estimates are overconfident.** On 53 robust `DECIDE` outputs, average predicted risk
+was **0.7%** versus **9.8%** hidden-plant risk; mean absolute error **9.4%**.
+44/53 of those recommendations met the success threshold.
+Calibration tables are split by verdict. Failed probes remain in outcome scoring but are excluded
+from calibration of conditional final-action risk. Hidden-plant risk itself is Monte Carlo estimated.
+
+Robust recommendation median **2.97 s**, p95 **4.77 s**; preparation median
+**12.19 s**. Six concurrent workers; recommendation timing excludes discovery
+and hidden-plant scoring. Largest Windows worker lifetime peak RSS: **197 MB**,
+including discovery/scoring and potentially several seeds. This is not per-policy memory or
+a scaling study. Correlational and oracle recommendation latency was not instrumented.
+
+### Historical rounds remain visible
+
+| Robust-no-probe round | Success | Harm | Best guesses |
+|---|---|---|---|
+| 0–99, margin 0 (historical) | 73/91 | 1/91 | 31 |
+| 200–299, margin .25, pre-fix (historical) | 71/84 | 1/84 | 36 |
+| 300–399, validated margin .25 (corrected) | 68/85 | 4/85 | 32 |
+
+The historical runs used pre-fix behavior: margin increases were not revalidated. Their model
+estimates may refer to the smaller action. They are preserved unchanged, with historical
+scoreboards. Different seeds and settings prevent a direct causal before/after comparison.
+The 200–299 run had **36/84 UNVERIFIED outputs**; the corrected run has **32/85**.
+
+## The public demo
+
+Three explicitly selected examples from the corrected run: success (300), uncertain best guess
+(308), and failed recommendation (305). These illustrate behavior; they are not a representative
+sample. Change a cooling lever and effort, inspect predicted downstream trajectories and per-world
+risks, review the recommendation, then reveal the simulated outcome. Every control selects a
+precomputed intervention; viewing needs no keys, heavy model libraries or live API calls.
+Mean trajectories are not prediction intervals or risk guarantees. Detailed tables live in expanders.
+
+## What is real
+
+- Fix evaluation: **simulated cooling plant**, with a hidden true mechanism.
+- UCI Hydraulic Systems: **real rig measurements**, 2,205 cycles. Severity-held-out diagnosis:
+  mechanism fingerprint 0.737 balanced accuracy vs raw shifts 0.735. This checks diagnosis,
+  not intervention effectiveness on real hardware.
+- Technician notes and guard cases: **synthetic**. Note readers and guards remain experimental;
+  they do not participate in the default robust replay. No benefit from notes is claimed.
+- Operator feedback: **pending**, not simulated or fabricated. See the review guide.
+
+## Reproduce
+
+Public replay (four light dependencies):
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run app/streamlit_app.py
 ```
-python -m venv .venv && .venv\Scripts\pip install numpy scipy pandas scikit-learn tigramite matplotlib streamlit joblib pytest typesafe-sdk groq python-dotenv
-copy .env.example .env             # add TYPESAFE_API_KEY and GROQ_API_KEY
-python -m pytest tests -q
-python -m causaltwin.bench --seeds 0-99 --jobs 6 --out results/heldout_0-99.json
-python scripts/eval_models.py      # live Jev / Groq checks
-python scripts/real_hydraulic.py   # needs data/real/hydraulic (UCI dataset 447)
-streamlit run app/streamlit_app.py
+
+Full evaluation and tests:
+```powershell
+python -m pip install -r requirements-full.txt
+python -m pytest -q
+python scripts/report_benchmark.py results/corrected_300-399.json results/corrected_summary.json
+python scripts/build_corrected_demo.py
+python scripts/update_submission.py
+python deck/build_deck.py
 ```
-Responses from Groq and Jev are cached in `results/model_cache/` so runs replay offline.
 
-## Layout
-`causaltwin/` plant, graph logic, engine (PCMCI+ discovery, worlds, rollouts, decision, probes), pipeline, bench, notes,
-guard, explain · `app/` Streamlit demo · `scripts/` live and real-data checks · `docs/` spec, design review, decisions ·
-`deck/` submission deck.
+The one-shot frozen runner refuses to overwrite its manifest/results. Its exact original command,
+commit, configuration, platform and package versions are in `results/corrected_manifest.json`.
+Raw JSON files contain every seed, exclusions and per-policy verdicts. Recomputing 300–399 now
+is a reproduction, not a new unseen test; use another output path with `python -m causaltwin.bench`.
+Historical model experiments need optional Jev/Groq keys; never commit `.env`.
 
-## Disclosure
-Third-party: tigramite (PCMCI+), scikit-learn, TypeSafe Jev 1.13.0, Groq gpt-oss-120b, UCI Hydraulic Systems dataset
-(Helwig et al.). Registration ID: 9228182636 (registered phone number).
+## Limits and disclosure
+
+One simulator family, a finite candidate grid, imperfect graph discovery, overconfident model risk,
+and no field intervention trial. Some methods rely on documented equipment topology. No scaling
+or operational safety claim. Do not compare success percentages across different teams' simulators.
+
+Third-party: tigramite PCMCI+, scikit-learn, numpy/scipy, Streamlit, UCI Hydraulic Systems
+(Helwig et al.); experimental TypeSafe Jev 1.13.0 and Groq gpt-oss-120b. No LLM training,
+GPU or vector database. Project ID must be confirmed in the submission portal; demo video and
+deck sharing links still require final submission preparation.

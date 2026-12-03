@@ -2,8 +2,8 @@
 
 Re-run:  .venv\\Scripts\\python.exe deck\\build_deck.py [--render]
   --render  also exports PDF + PNG per slide through PowerPoint COM (deck/render/).
-Figures are drawn with matplotlib into deck/figs/. Nothing here is hand-typed data:
-bench numbers come from results/dev_grid.json (+ results/dev5.json for the correlational baseline).
+Figures are drawn with matplotlib into deck/figs/.
+Current benchmark numbers come from results/corrected_summary.json.
 Anything unmeasured is drawn/typed as a visible [TBD] marker.
 """
 import json
@@ -34,7 +34,7 @@ OUT = DECK / "SNH26_CausalTwin.pptx"
 
 NAVY, ORANGE, GREY, LIGHT = "#1F3864", "#E07B20", "#6B7280", "#EEF1F6"
 GREEN, RED, DARK, MID = "#2E7D4F", "#B83227", "#222B3A", "#C9D1E0"
-SHORT_TITLE = "CausalTwin: Decide-or-Probe"
+SHORT_TITLE = "CausalTwin: Robust Decisions"
 AUTHOR = "Harshdip Saha"
 
 plt.rcParams["font.family"] = ["Arial", "DejaVu Sans"]
@@ -87,7 +87,7 @@ def save(f, name):
 # ----------------------------------------------------------------------------- data
 def load_results():
     res = ROOT / "results"
-    return [json.load(open(res / f)) for f in ("heldout_summary.json", "real_hydraulic.json", "models.json")]
+    return [json.load(open(res / f)) for f in ("corrected_summary.json", "real_hydraulic.json", "models.json")]
 
 
 # ----------------------------------------------------------------------------- figures
@@ -201,13 +201,13 @@ def fig_bench(summ, w=7.3, h=4.7):
     S = summ["summary"]
     order = [("oracle", "Oracle (true plant)"), ("zero_probe_robust", "Robust, no probes"), ("dop", "Decide-or-Probe"),
              ("dop_note_jev", "Decide-or-Probe + Jev notes"), ("random_probes_robust", "Robust + random probes"),
-             ("single_map_probes", "Single graph + probes, MAP"), ("single_random", "Single graph"),
+             ("single_map_probes", "Single graph + probes, MAP"), ("single_map", "Best-supported graph (MAP)"), ("single_random", "Random single graph"),
              ("correlational", "Standard ML (gradient boosting)")]
-    keys = [k for k, _ in order][::-1]
-    labs = [l for _, l in order][::-1]
+    keys = [k for k, _ in order if k in S][::-1]
+    labs = [l for k, l in order if k in S][::-1]
     f = plt.figure(figsize=(w, h))
-    f.text(0.005, 0.965, "Simulated plant, held-out seeds 0-99, never used for tuning", fontsize=12.5, color=ORANGE, fontweight="bold", va="center")
-    f.text(0.005, 0.92, f"n = {S['oracle']['n']} oracle-feasible incidents; harm = worse than doing nothing", fontsize=11, color=GREY, va="center")
+    f.text(0.005, 0.965, "Corrected simulated plant, frozen seeds 300-399", fontsize=12.5, color=ORANGE, fontweight="bold", va="center")
+    f.text(0.005, 0.92, f"n = {S['oracle']['n']}; harm = risk >5 percentage points above no action", fontsize=11, color=GREY, va="center")
     metrics = [("success", "Fix success\n(higher better)", 1.0), ("harm", "Harm rate\n(lower better)", 0.3), ("p_fail", "Failure risk\n(lower better)", 0.95)]
     x0, pw, gap = 0.395, 0.165, 0.025
     for i, (m, title, xmax) in enumerate(metrics):
@@ -418,21 +418,32 @@ def fig_repro(w=5.9, h=4.7):
     return save(f, "repro")
 
 
+def fig_workflow(w=12.1, h=4.1):
+    f, ax = newfig(w, h)
+    labels = ["Logs + events\nsite topology", "PCMCI+\ncandidate graphs", "Rival worlds\nridge + AR noise", "Intervention\nrollouts", "Validate final\naction or flag"]
+    for i, label in enumerate(labels):
+        x = .1 + i * 2.42
+        box(ax, x, 2.1, 2.2, 1.05, label, fs=12, bold=True)
+        if i < 4:
+            arrow(ax, (x + 2.2, 2.62), (x + 2.42, 2.62))
+    ax.text(.1, 1.55, "Weighted risk: every world. Worst-risk / no-harm: worlds weighted >=5%.", fontsize=13, color=NAVY)
+    ax.text(.1, 1.05, "Optional margin increase must pass the same checks. Otherwise retain the validated action.", fontsize=12, color=DARK)
+    ax.text(.1, .55, "DECIDE = model checks passed; UNVERIFIED = best guess; ABSTAIN = no action.", fontsize=12, color=ORANGE)
+    return save(f, "workflow")
+
+
 def make_figures():
     summ, hyd, models = load_results()
-    figs = {
-        "rival_worlds": (fig_rival_worlds(), (5.9, 4.7)),
-        "decision_logic": (fig_decision_logic(), (12.1, 4.1)),
-        "architecture": (fig_architecture(), (12.1, 4.1)),
-        "plant": (fig_plant(), (5.9, 4.7)),
-        "bench_bars": (fig_bench(summ), (7.3, 4.7)),
-        "ci_forest": (fig_forest(summ), (7.3, 4.7)),
-        "real_hydraulic": (fig_hydraulic(hyd), (7.3, 4.7)),
-        "jev_note": (fig_jev(summ, models), (7.3, 4.7)),
-        "incident_timeline": (fig_timeline(), (5.9, 4.7)),
-        "demo_panels": (fig_demo(), (12.1, 4.1)),
-        "repro": (fig_repro(), (5.9, 4.7)),
+    builders = {
+        "rival_worlds": (fig_rival_worlds, (5.9, 4.7)),
+        "workflow": (fig_workflow, (12.1, 4.1)),
+        "plant": (fig_plant, (5.9, 4.7)),
+        "bench_bars": (lambda: fig_bench(summ), (7.3, 4.7)),
+        "real_hydraulic": (lambda: fig_hydraulic(hyd), (7.3, 4.7)),
+        "demo_panels": (fig_demo, (12.1, 4.1)),
     }
+    needed = {s["fig"]["name"] for s in parse_content() if s["fig"] and s["fig"]["name"] != "none"}
+    figs = {name: (builders[name][0](), builders[name][1]) for name in needed}
     live = FIGS / "app_live.png"
     if live.exists():  # real Streamlit screenshot replaces the wireframe
         from PIL import Image
@@ -730,10 +741,11 @@ def build_table(prs, s, figs):
     rows = [[c.strip() for c in b.split("|")] for b in s["bullets"]]
     ncol = len(rows[0])
     rows = [(r + [""] * ncol)[:ncol] for r in rows]
-    fs = 20 if s["layout"] == "table" else 17
+    fs = 17 if ncol >= 5 else (20 if s["layout"] == "table" else 17)
     if s["layout"] == "checklist" and len(rows) > 7:
         fs = 16.5
-    widths = {2: [3.6, 8.53], 3: [3.9, 4.2, 4.03], 4: [4.3, 2.0, 3.4, 2.43]}[ncol]
+    widths = {2: [3.6, 8.53], 3: [3.9, 4.2, 4.03], 4: [4.3, 2.0, 3.4, 2.43],
+              5: [4.3, 1.8, 1.4, 2.4, 2.23]}[ncol]
     rh = 0.66 if s["layout"] == "table" else 0.57
     gt = sl.shapes.add_table(len(rows), ncol, Inches(0.6), Inches(1.4), Inches(12.13), Inches(rh * len(rows)))
     t = gt.table
@@ -766,7 +778,7 @@ def main():
     prs.slide_width, prs.slide_height = Inches(W), Inches(H)
     for s in slides:
         BUILD[s["layout"]](prs, s, figs)
-    prs.core_properties.title = "CausalTwin: Decide-or-Probe (SNH'26 AI track)"
+    prs.core_properties.title = "CausalTwin: Robust Decisions (SNH'26 AI track)"
     prs.core_properties.author = AUTHOR
     prs.save(OUT)
     print("saved", OUT, len(slides), "slides")

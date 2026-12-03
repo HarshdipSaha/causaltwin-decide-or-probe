@@ -27,7 +27,7 @@ def incident(root):
     if not index:
         st.info("Corrected interactive examples are being prepared. Historical runs remain on the Scoreboard.")
         return
-    st.caption("Prepared simulation replay · no API keys · outcomes are hidden until you reveal them")
+    st.caption("Prepared simulation replay · no API keys · labels disclose the example category; numerical outcomes stay hidden until revealed")
     label = st.selectbox("Choose an example", [x["label"] for x in index])
     item = next(x for x in index if x["label"] == label)
     case = read(root, f'corrected_demo/{item["seed"]}.json')
