@@ -1,0 +1,10 @@
+{
+  "residual_scale": 1.0,
+  "temperature": 0.1,
+  "log_bf_limit": 4.0,
+  "observation_paths": 2,
+  "continuation_samples": 8,
+  "prefix_samples": 64,
+  "validation_samples": 64,
+  "max_probe_duration": 2
+}

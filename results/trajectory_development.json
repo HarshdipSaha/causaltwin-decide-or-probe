@@ -1,0 +1,1436 @@
+{
+  "scope": "Development only; 500-699 already inspected and never reused as fresh evidence.",
+  "seeds": [
+    12000,
+    12001,
+    12002,
+    12003,
+    12004,
+    12005,
+    12006,
+    12007,
+    12008,
+    12009,
+    12010,
+    12011,
+    12012,
+    12013,
+    12014,
+    12015,
+    12016,
+    12017,
+    12018,
+    12019,
+    12020,
+    12021,
+    12022,
+    12023
+  ],
+  "selection": "lowest development MAE; smaller scale breaks ties",
+  "residual_scale_summary": {
+    "1.0": {
+      "n": 22,
+      "mae": 0.05836202555883807,
+      "predicted": 0.0623370359662181,
+      "true_risk": 0.08849431818181819
+    },
+    "1.5": {
+      "n": 22,
+      "mae": 0.07485225449223687,
+      "predicted": 0.11235225449223685,
+      "true_risk": 0.037500000000000006
+    },
+    "2.0": {
+      "n": 22,
+      "mae": 0.14368864399791642,
+      "predicted": 0.17351818945246186,
+      "true_risk": 0.029829545454545456
+    }
+  },
+  "selected_residual_scale": 1.0,
+  "calibration": {
+    "x": [
+      0.0,
+      0.002951362677244991,
+      0.0075520833333333325,
+      0.0078125,
+      0.013618677331453565,
+      0.02968750593756868,
+      0.043359375000000006,
+      0.1000000000003085,
+      0.16823999451434488,
+      0.17580819759563124,
+      0.2823985550163408
+    ],
+    "y": [
+      0.012500000000000002,
+      0.012500000000000002,
+      0.015625,
+      0.022656250000000003,
+      0.022656250000000003,
+      0.03125,
+      0.0625,
+      0.0640625,
+      0.0640625,
+      0.3625,
+      0.4875
+    ],
+    "training_seeds": [
+      12000,
+      12001,
+      12002,
+      12003,
+      12004,
+      12005,
+      12006,
+      12007,
+      12008,
+      12009,
+      12010,
+      12011,
+      12013,
+      12014
+    ],
+    "samples": 14,
+    "scope": "development cooling simulator only; not field or uploaded-data calibration",
+    "use": "Reporting adjustment only; does not certify action safety or change planner choices."
+  },
+  "calibration_validation": {
+    "n": 8,
+    "raw_mae": 0.07897608233937613,
+    "adjusted_mae": 0.11342297744680113
+  },
+  "cases": [
+    {
+      "seed": 12000,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.1000000000003085,
+          "mc_upper": 0.15883966489713514,
+          "true_risk": 0.075,
+          "fix": [
+            "u_air",
+            1.6800000000000002,
+            1.1200000000000003
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.025000000000308498
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.16463403173279198,
+          "mc_upper": 0.23788488942106323,
+          "true_risk": 0.040625,
+          "fix": [
+            "u_air",
+            2.7600000000000002,
+            1.8400000000000003
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.12400903173279199
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.31326190762652695,
+          "mc_upper": 0.400109018311886,
+          "true_risk": 0.040625,
+          "fix": [
+            "u_air",
+            2.7600000000000002,
+            1.8400000000000003
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.2726369076265269
+        }
+      ],
+      "extra_conf": true,
+      "ambiguity": 1
+    },
+    {
+      "seed": 12001,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.0078125,
+          "mc_upper": 0.039364112466210965,
+          "true_risk": 0.05,
+          "fix": [
+            "u_air",
+            1.6800000000000002,
+            1.1200000000000003
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.0421875
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.03220203783900644,
+          "mc_upper": 0.0769598383197479,
+          "true_risk": 0.015625,
+          "fix": [
+            "u_air",
+            2.64,
+            1.7600000000000002
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.016577037839006437
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.084389023760199,
+          "mc_upper": 0.14522395559209933,
+          "true_risk": 0.00625,
+          "fix": [
+            "u_air",
+            3.12,
+            2.08
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.07813902376019899
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 1
+    },
+    {
+      "seed": 12002,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.16823999451434488,
+          "mc_upper": 0.22888060735591634,
+          "true_risk": 0.053125,
+          "fix": [
+            "u_air",
+            0.72,
+            0.4800000000000001
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.11511499451434487
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.2509726670998644,
+          "mc_upper": 0.3152133048334524,
+          "true_risk": 0.00625,
+          "fix": [
+            "u_air",
+            1.92,
+            1.28
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.24472266709986437
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.3233355355760197,
+          "mc_upper": 0.39419109349524234,
+          "true_risk": 0.0,
+          "fix": [
+            "u_air",
+            3.12,
+            2.08
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.3233355355760197
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 2
+    },
+    {
+      "seed": 12003,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.008171874289681191,
+          "mc_upper": 0.03879284636620906,
+          "true_risk": 0.00625,
+          "fix": [
+            "u_chw",
+            3.24,
+            2.7
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.001921874289681191
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.06512239476785513,
+          "mc_upper": 0.11964461281717505,
+          "true_risk": 0.0125,
+          "fix": [
+            "u_chw",
+            2.64,
+            2.2
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.05262239476785513
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.1389505197678551,
+          "mc_upper": 0.20850836691337143,
+          "true_risk": 0.003125,
+          "fix": [
+            "u_chw",
+            3.4799999999999995,
+            2.8999999999999995
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.13582551976785512
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 2
+    },
+    {
+      "seed": 12004,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.043359375000000006,
+          "mc_upper": 0.08967333476017787,
+          "true_risk": 0.0625,
+          "fix": [
+            "u_pump",
+            1.08,
+            0.5400000000000001
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.019140624999999994
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.013535787434361313,
+          "mc_upper": 0.046794143739766314,
+          "true_risk": 0.003125,
+          "fix": [
+            "u_pump",
+            3.0,
+            1.5
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.010410787434361312
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.048822245767694644,
+          "mc_upper": 0.09690697839180389,
+          "true_risk": 0.003125,
+          "fix": [
+            "u_pump",
+            3.5999999999999996,
+            1.8
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.04569724576769464
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 0
+    },
+    {
+      "seed": 12005,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.0,
+          "mc_upper": 0.021770424664382823,
+          "true_risk": 0.0,
+          "fix": [
+            "u_pump",
+            0.24,
+            0.12
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.0
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.041431074849599084,
+          "mc_upper": 0.08355711514388511,
+          "true_risk": 0.0,
+          "fix": [
+            "u_pump",
+            0.36,
+            0.18
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.041431074849599084
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.06786336651626576,
+          "mc_upper": 0.1198734691279547,
+          "true_risk": 0.0,
+          "fix": [
+            "u_pump",
+            1.44,
+            0.72
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.06786336651626576
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 3
+    },
+    {
+      "seed": 12006,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.013618677331453565,
+          "mc_upper": 0.045842834672295794,
+          "true_risk": 0.01875,
+          "fix": [
+            "u_air",
+            0.48,
+            0.32
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.005131322668546434
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.06555982598999471,
+          "mc_upper": 0.11908565299962413,
+          "true_risk": 0.01875,
+          "fix": [
+            "u_air",
+            1.32,
+            0.8800000000000001
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.04680982598999471
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.11718270946243645,
+          "mc_upper": 0.18156613272377475,
+          "true_risk": 0.015625,
+          "fix": [
+            "u_air",
+            2.16,
+            1.4400000000000004
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.10155770946243645
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 3
+    },
+    {
+      "seed": 12007,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.2823985550163408,
+          "mc_upper": 0.3631401001304432,
+          "true_risk": 0.4875,
+          "fix": [
+            "u_air",
+            3.5999999999999996,
+            2.4
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.20510144498365918
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.48645667862390457,
+          "mc_upper": 0.5215315709348646,
+          "true_risk": 0.284375,
+          "fix": [
+            "u_pump",
+            2.2800000000000002,
+            1.1400000000000001
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.20208167862390458
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.4919453376894465,
+          "mc_upper": 0.5315368303540303,
+          "true_risk": 0.19375,
+          "fix": [
+            "u_pump",
+            3.4799999999999995,
+            1.7399999999999998
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.2981953376894465
+        }
+      ],
+      "extra_conf": true,
+      "ambiguity": 2
+    },
+    {
+      "seed": 12008,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.02968750593756868,
+          "mc_upper": 0.07073497938392828,
+          "true_risk": 0.03125,
+          "fix": [
+            "u_chw",
+            1.44,
+            1.2
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.0015624940624313216
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.07591146512448119,
+          "mc_upper": 0.13129817375948838,
+          "true_risk": 0.0125,
+          "fix": [
+            "u_chw",
+            2.64,
+            2.2
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.06341146512448119
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.15221354811308618,
+          "mc_upper": 0.22137748782926034,
+          "true_risk": 0.00625,
+          "fix": [
+            "u_chw",
+            3.5999999999999996,
+            3.0
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.14596354811308618
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 2
+    },
+    {
+      "seed": 12009,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.0075520833333333325,
+          "mc_upper": 0.036804619661169484,
+          "true_risk": 0.015625,
+          "fix": [
+            "u_air",
+            1.2000000000000002,
+            0.8000000000000002
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.008072916666666667
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.015625,
+          "mc_upper": 0.05013571572585294,
+          "true_risk": 0.003125,
+          "fix": [
+            "u_air",
+            2.88,
+            1.9200000000000004
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.0125
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.05025264535389775,
+          "mc_upper": 0.09873496706448436,
+          "true_risk": 0.003125,
+          "fix": [
+            "u_air",
+            2.7600000000000002,
+            1.8400000000000003
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.04712764535389775
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 2
+    },
+    {
+      "seed": 12010,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.0,
+          "mc_upper": 0.022730278469709472,
+          "true_risk": 0.034375,
+          "fix": [
+            "u_air",
+            0.6000000000000001,
+            0.4000000000000001
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.034375
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.015755208333333333,
+          "mc_upper": 0.05158429907144518,
+          "true_risk": 0.00625,
+          "fix": [
+            "u_air",
+            1.08,
+            0.7200000000000002
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.009505208333333333
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.03515625,
+          "mc_upper": 0.08009270332736454,
+          "true_risk": 0.003125,
+          "fix": [
+            "u_air",
+            2.4000000000000004,
+            1.6000000000000003
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.03203125
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 2
+    },
+    {
+      "seed": 12011,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.007942708333333335,
+          "mc_upper": 0.037503103867816634,
+          "true_risk": 0.015625,
+          "fix": [
+            "u_pump",
+            2.64,
+            1.3199999999999998
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.007682291666666665
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.046875,
+          "mc_upper": 0.09434799106608684,
+          "true_risk": 0.009375,
+          "fix": [
+            "u_pump",
+            3.5999999999999996,
+            1.8
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.0375
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.10182291666666668,
+          "mc_upper": 0.162867746133319,
+          "true_risk": 0.009375,
+          "fix": [
+            "u_pump",
+            3.4799999999999995,
+            1.7399999999999998
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.09244791666666669
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 0
+    },
+    {
+      "seed": 12012,
+      "skipped": true
+    },
+    {
+      "seed": 12013,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.17580819759563124,
+          "mc_upper": 0.23902734752178956,
+          "true_risk": 0.3625,
+          "fix": [
+            "u_air",
+            1.08,
+            0.7200000000000002
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.18669180240436875
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.28476598406679693,
+          "mc_upper": 0.3599518224600621,
+          "true_risk": 0.228125,
+          "fix": [
+            "u_air",
+            2.2800000000000002,
+            1.5200000000000002
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.056640984066796934
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.37690351367449126,
+          "mc_upper": 0.4565677644299072,
+          "true_risk": 0.2125,
+          "fix": [
+            "u_air",
+            3.24,
+            2.16
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.16440351367449127
+        }
+      ],
+      "extra_conf": true,
+      "ambiguity": 3
+    },
+    {
+      "seed": 12014,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.002951362677244991,
+          "mc_upper": 0.02994751300739361,
+          "true_risk": 0.003125,
+          "fix": [
+            "u_pump",
+            3.0,
+            1.5
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.00017363732275500927
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.023080751634569307,
+          "mc_upper": 0.0638301076093302,
+          "true_risk": 0.003125,
+          "fix": [
+            "u_pump",
+            3.12,
+            1.56
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.019955751634569308
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.08243645446886505,
+          "mc_upper": 0.1427040277904221,
+          "true_risk": 0.003125,
+          "fix": [
+            "u_pump",
+            3.5999999999999996,
+            1.8
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.07931145446886505
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 2
+    },
+    {
+      "seed": 12015,
+      "skipped": true
+    },
+    {
+      "seed": 12016,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.2010174256139541,
+          "mc_upper": 0.24810120126471472,
+          "true_risk": 0.00625,
+          "fix": [
+            "u_air",
+            2.88,
+            1.9200000000000004
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.1947674256139541
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.25400474226397846,
+          "mc_upper": 0.3015595146693578,
+          "true_risk": 0.00625,
+          "fix": [
+            "u_air",
+            2.7600000000000002,
+            1.8400000000000003
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.24775474226397845
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.3010986467763885,
+          "mc_upper": 0.35570923653420206,
+          "true_risk": 0.00625,
+          "fix": [
+            "u_air",
+            3.0,
+            2.0
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.2948486467763885
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 3
+    },
+    {
+      "seed": 12017,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.06731767402399574,
+          "mc_upper": 0.12389127336069439,
+          "true_risk": 0.0625,
+          "fix": [
+            "u_air",
+            2.88,
+            1.9200000000000004
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.004817674023995744
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.1467287022958672,
+          "mc_upper": 0.2191780034336869,
+          "true_risk": 0.05625,
+          "fix": [
+            "u_air",
+            3.5999999999999996,
+            2.4
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.09047870229586721
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.2122197029489224,
+          "mc_upper": 0.2926830256309336,
+          "true_risk": 0.05625,
+          "fix": [
+            "u_air",
+            3.5999999999999996,
+            2.4
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.1559697029489224
+        }
+      ],
+      "extra_conf": true,
+      "ambiguity": 1
+    },
+    {
+      "seed": 12018,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.1471894960207209,
+          "mc_upper": 0.21053290396604546,
+          "true_risk": 0.384375,
+          "fix": [
+            "u_pump",
+            0.48,
+            0.24
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.23718550397927912
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.278003130051323,
+          "mc_upper": 0.3432396906555626,
+          "true_risk": 0.021875,
+          "fix": [
+            "u_chw",
+            0.12,
+            0.1
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.256128130051323
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.3872484929903061,
+          "mc_upper": 0.46051967383264675,
+          "true_risk": 0.021875,
+          "fix": [
+            "u_chw",
+            0.36,
+            0.3
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.36537349299030614
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 3
+    },
+    {
+      "seed": 12019,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.015755208333333333,
+          "mc_upper": 0.050335585086932366,
+          "true_risk": 0.003125,
+          "fix": [
+            "u_air",
+            2.4000000000000004,
+            1.6000000000000003
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.012630208333333334
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.024766182046281542,
+          "mc_upper": 0.06370393578659495,
+          "true_risk": 0.003125,
+          "fix": [
+            "u_air",
+            3.4799999999999995,
+            2.32
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.021641182046281543
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.12229759157082673,
+          "mc_upper": 0.187003552217806,
+          "true_risk": 0.003125,
+          "fix": [
+            "u_air",
+            3.3600000000000003,
+            2.2400000000000007
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.11917259157082673
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 0
+    },
+    {
+      "seed": 12020,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.00390625,
+          "mc_upper": 0.031181555852291716,
+          "true_risk": 0.015625,
+          "fix": [
+            "u_pump",
+            0.96,
+            0.48
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.01171875
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.005942984380393847,
+          "mc_upper": 0.03496795100414439,
+          "true_risk": 0.0,
+          "fix": [
+            "u_pump",
+            1.6800000000000002,
+            0.8400000000000001
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.005942984380393847
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.011979166666666666,
+          "mc_upper": 0.04553383490554593,
+          "true_risk": 0.0,
+          "fix": [
+            "u_pump",
+            2.64,
+            1.3199999999999998
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.011979166666666666
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 2
+    },
+    {
+      "seed": 12021,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.0,
+          "mc_upper": 0.02177042466438282,
+          "true_risk": 0.009375,
+          "fix": [
+            "u_air",
+            1.56,
+            1.04
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.009375
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.019661458333333333,
+          "mc_upper": 0.05632532322151981,
+          "true_risk": 0.00625,
+          "fix": [
+            "u_air",
+            3.24,
+            2.16
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.013411458333333333
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.10963541666666668,
+          "mc_upper": 0.17215164622423254,
+          "true_risk": 0.00625,
+          "fix": [
+            "u_air",
+            2.16,
+            1.4400000000000004
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.10338541666666667
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 0
+    },
+    {
+      "seed": 12022,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.0036458333333333334,
+          "mc_upper": 0.0314655796398073,
+          "true_risk": 0.0125,
+          "fix": [
+            "u_pump",
+            2.2800000000000002,
+            1.1400000000000001
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.008854166666666666
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.030989583333333334,
+          "mc_upper": 0.07543594318531205,
+          "true_risk": 0.00625,
+          "fix": [
+            "u_pump",
+            3.4799999999999995,
+            1.7399999999999998
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.024739583333333336
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.10052083333333334,
+          "mc_upper": 0.1649043705316853,
+          "true_risk": 0.00625,
+          "fix": [
+            "u_pump",
+            3.5999999999999996,
+            1.8
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.09427083333333333
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 2
+    },
+    {
+      "seed": 12023,
+      "rows": [
+        {
+          "scale": 1.0,
+          "predicted": 0.08504006990221998,
+          "mc_upper": 0.14256934758253495,
+          "true_risk": 0.2375,
+          "fix": [
+            "u_chw",
+            1.44,
+            1.2
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.15245993009778003
+        },
+        {
+          "scale": 1.5,
+          "predicted": 0.12972490862814218,
+          "mc_upper": 0.19556726103129718,
+          "true_risk": 0.08125,
+          "fix": [
+            "u_chw",
+            2.52,
+            2.1
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.048474908628142174
+        },
+        {
+          "scale": 2.0,
+          "predicted": 0.18786434255759943,
+          "mc_upper": 0.2615046696472774,
+          "true_risk": 0.05625,
+          "fix": [
+            "u_chw",
+            3.4799999999999995,
+            2.8999999999999995
+          ],
+          "kind": "UNVERIFIED",
+          "absolute_error": 0.13161434255759943
+        }
+      ],
+      "extra_conf": false,
+      "ambiguity": 2
+    }
+  ],
+  "inspected_failures": [
+    {
+      "seed": 537,
+      "scope": "inspected development case, not fresh evidence",
+      "observations": "identical legacy DoP probe transcript for every posterior ablation",
+      "prefix_failed": true,
+      "variants": [
+        {
+          "variant": "legacy",
+          "posterior_max": 0.9938209425769153,
+          "posterior_ess": 1.0124344858775556,
+          "predicted_conditional_risk": 1.0,
+          "true_conditional_risk": 0.996875,
+          "mc_upper": 1.0,
+          "world_risk_envelope": [
+            1.0,
+            1.0
+          ],
+          "fix": null,
+          "kind": "ABSTAIN"
+        },
+        {
+          "variant": "joint_ar_t",
+          "posterior_max": 0.9025687346473124,
+          "posterior_ess": 1.2205589148210232,
+          "predicted_conditional_risk": 0.9999999999999998,
+          "true_conditional_risk": 0.996875,
+          "mc_upper": 0.9999999999999998,
+          "world_risk_envelope": [
+            1.0,
+            1.0
+          ],
+          "fix": null,
+          "kind": "ABSTAIN"
+        },
+        {
+          "variant": "joint_ar_t_tempered",
+          "posterior_max": 0.37305552230024397,
+          "posterior_ess": 3.4345408699790876,
+          "predicted_conditional_risk": 1.0,
+          "true_conditional_risk": 0.996875,
+          "mc_upper": 1.0,
+          "world_risk_envelope": [
+            1.0,
+            1.0
+          ],
+          "fix": null,
+          "kind": "ABSTAIN"
+        },
+        {
+          "variant": "joint_ar_t_bounded",
+          "posterior_max": 0.37305552230024397,
+          "posterior_ess": 3.4345408699790876,
+          "predicted_conditional_risk": 1.0,
+          "true_conditional_risk": 0.996875,
+          "mc_upper": 1.0,
+          "world_risk_envelope": [
+            1.0,
+            1.0
+          ],
+          "fix": null,
+          "kind": "ABSTAIN"
+        }
+      ]
+    },
+    {
+      "seed": 545,
+      "scope": "inspected development case, not fresh evidence",
+      "observations": "identical legacy DoP probe transcript for every posterior ablation",
+      "prefix_failed": true,
+      "variants": [
+        {
+          "variant": "legacy",
+          "posterior_max": 0.20695234342547053,
+          "posterior_ess": 5.235884247431049,
+          "predicted_conditional_risk": 0.23131692692736872,
+          "true_conditional_risk": 0.325,
+          "mc_upper": 0.3134651078846812,
+          "world_risk_envelope": [
+            0.1953125,
+            1.0
+          ],
+          "fix": [
+            "u_air",
+            0.12,
+            0.08
+          ],
+          "kind": "UNVERIFIED"
+        },
+        {
+          "variant": "joint_ar_t",
+          "posterior_max": 0.22039700464519937,
+          "posterior_ess": 4.979783351633666,
+          "predicted_conditional_risk": 0.2261623885737789,
+          "true_conditional_risk": 0.325,
+          "mc_upper": 0.30788856499317313,
+          "world_risk_envelope": [
+            0.1953125,
+            1.0
+          ],
+          "fix": [
+            "u_air",
+            0.12,
+            0.08
+          ],
+          "kind": "UNVERIFIED"
+        },
+        {
+          "variant": "joint_ar_t_tempered",
+          "posterior_max": 0.21700093109053584,
+          "posterior_ess": 5.2099846430643595,
+          "predicted_conditional_risk": 0.23030704544321662,
+          "true_conditional_risk": 0.325,
+          "mc_upper": 0.31213995118461196,
+          "world_risk_envelope": [
+            0.1953125,
+            1.0
+          ],
+          "fix": [
+            "u_air",
+            0.12,
+            0.08
+          ],
+          "kind": "UNVERIFIED"
+        },
+        {
+          "variant": "joint_ar_t_bounded",
+          "posterior_max": 0.2139163104919197,
+          "posterior_ess": 5.359523509077114,
+          "predicted_conditional_risk": 0.23509891643149886,
+          "true_conditional_risk": 0.325,
+          "mc_upper": 0.31687845398014114,
+          "world_risk_envelope": [
+            0.1953125,
+            1.0
+          ],
+          "fix": [
+            "u_air",
+            0.12,
+            0.08
+          ],
+          "kind": "UNVERIFIED"
+        }
+      ]
+    },
+    {
+      "seed": 550,
+      "scope": "inspected development case, not fresh evidence",
+      "observations": "identical legacy DoP probe transcript for every posterior ablation",
+      "prefix_failed": true,
+      "variants": [
+        {
+          "variant": "legacy",
+          "posterior_max": 0.2620183803993205,
+          "posterior_ess": 3.99354741828636,
+          "predicted_conditional_risk": 3.564606300551342e-13,
+          "true_conditional_risk": 0.35625,
+          "mc_upper": 0.023496030629016458,
+          "world_risk_envelope": [
+            0.0,
+            0.0078125
+          ],
+          "fix": [
+            "u_pump",
+            0.24,
+            0.12
+          ],
+          "kind": "UNVERIFIED"
+        },
+        {
+          "variant": "joint_ar_t",
+          "posterior_max": 0.2665887191550524,
+          "posterior_ess": 4.217820185442044,
+          "predicted_conditional_risk": 1.113095590805347e-07,
+          "true_conditional_risk": 0.35625,
+          "mc_upper": 0.023496220742484704,
+          "world_risk_envelope": [
+            0.0,
+            0.0078125
+          ],
+          "fix": [
+            "u_pump",
+            0.24,
+            0.12
+          ],
+          "kind": "UNVERIFIED"
+        },
+        {
+          "variant": "joint_ar_t_tempered",
+          "posterior_max": 0.1301981237098935,
+          "posterior_ess": 10.155924877642821,
+          "predicted_conditional_risk": 0.0005430887466971598,
+          "true_conditional_risk": 0.35625,
+          "mc_upper": 0.024423613278994425,
+          "world_risk_envelope": [
+            0.0,
+            0.0078125
+          ],
+          "fix": [
+            "u_pump",
+            0.24,
+            0.12
+          ],
+          "kind": "UNVERIFIED"
+        },
+        {
+          "variant": "joint_ar_t_bounded",
+          "posterior_max": 0.1301981237098935,
+          "posterior_ess": 10.155924877642821,
+          "predicted_conditional_risk": 0.0005430887466971598,
+          "true_conditional_risk": 0.35625,
+          "mc_upper": 0.024423613278994425,
+          "world_risk_envelope": [
+            0.0,
+            0.0078125
+          ],
+          "fix": [
+            "u_pump",
+            0.24,
+            0.12
+          ],
+          "kind": "UNVERIFIED"
+        }
+      ]
+    },
+    {
+      "seed": 614,
+      "scope": "inspected development case, not fresh evidence",
+      "observations": "identical legacy DoP probe transcript for every posterior ablation",
+      "prefix_failed": false,
+      "variants": [
+        {
+          "variant": "legacy",
+          "posterior_max": 1.0,
+          "posterior_ess": 1.0,
+          "predicted_conditional_risk": 0.1640625,
+          "true_conditional_risk": 0.9375,
+          "mc_upper": 0.2390029738162208,
+          "world_risk_envelope": [
+            0.125,
+            1.0
+          ],
+          "fix": [
+            "u_pump",
+            0.12,
+            0.06
+          ],
+          "kind": "UNVERIFIED"
+        },
+        {
+          "variant": "joint_ar_t",
+          "posterior_max": 0.858872339344537,
+          "posterior_ess": 1.3385732792450447,
+          "predicted_conditional_risk": 0.16506364311046848,
+          "true_conditional_risk": 0.9375,
+          "mc_upper": 0.23993847425751652,
+          "world_risk_envelope": [
+            0.125,
+            1.0
+          ],
+          "fix": [
+            "u_pump",
+            0.12,
+            0.06
+          ],
+          "kind": "UNVERIFIED"
+        },
+        {
+          "variant": "joint_ar_t_tempered",
+          "posterior_max": 0.2112226874186189,
+          "posterior_ess": 7.943795172825718,
+          "predicted_conditional_risk": 0.3304294307168125,
+          "true_conditional_risk": 0.9375,
+          "mc_upper": 0.3910684930936472,
+          "world_risk_envelope": [
+            0.125,
+            1.0
+          ],
+          "fix": [
+            "u_pump",
+            0.24,
+            0.12
+          ],
+          "kind": "UNVERIFIED"
+        },
+        {
+          "variant": "joint_ar_t_bounded",
+          "posterior_max": 0.2112226874186189,
+          "posterior_ess": 7.943795172825718,
+          "predicted_conditional_risk": 0.3304294307168125,
+          "true_conditional_risk": 0.9375,
+          "mc_upper": 0.3910684930936472,
+          "world_risk_envelope": [
+            0.125,
+            1.0
+          ],
+          "fix": [
+            "u_pump",
+            0.24,
+            0.12
+          ],
+          "kind": "UNVERIFIED"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "A risk-envelope miss suggests model-family/noise error; it does not identify which mechanism is absent.",
+    "Residual scaling is a sensitivity variant, not a general parameter-uncertainty model.",
+    "Posterior ablations reuse identical actual legacy experiments, not hypothetical new outcomes."
+  ]
+}

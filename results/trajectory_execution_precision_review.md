@@ -1,0 +1,7 @@
+# Development execution diagnostics: interpretation
+
+`trajectory_execution_precision.json` and the reduced-sample seed 12024 smoke run are development diagnostics, not prospective or confirmatory evidence. They predate the forced-control-release residual correction, generating-world continuation scoring correction, nested action validation correction, and increase of final validation samples from 256 to 512. Their original outputs/manifests remain unchanged; final performance claims must use the later frozen implementation.
+
+The four-stratum development run requested seeds 12040–12043 with four adaptive execution branches, 160 continuation samples and four workers. No policy errors occurred. Recorded per-incident runtimes were 52.2, 59.4, 33.9 and 24.4 seconds (mean 42.5; wall time about 66 seconds). Source changes can increase those runtimes.
+
+Incident paired risk differences full minus MAP were 0.009375, 0.3484375, -0.0390625, 0.2078125 (sample SD 0.1797). Differences full minus robust were 0.009375, 0.0546875, -0.0015625, 0.0390625 (SD 0.0260). These are adverse to the full policy on average. With only four development incidents and a subsequent correctness revision, these SDs are weak planning information, not a reliable power calculation. At the larger SD, the normal approximation gives a 97.5% primary-interval half-width near 0.045 for 80 incidents; the worst bounded-difference SD yields roughly 0.25. The proposed 80-incident fresh evaluation is bounded, finite evidence and must report inconclusive/adverse results.

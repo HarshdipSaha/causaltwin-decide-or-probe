@@ -1,0 +1,1044 @@
+{
+  "config": {
+    "residual_scale": 1.0,
+    "temperature": 0.1,
+    "log_bf_limit": 4.0,
+    "max_prefix_risk": 0.1,
+    "min_gain": 0.1,
+    "observation_paths": 4,
+    "continuation_samples": 24,
+    "prefix_samples": 64,
+    "validation_samples": 512,
+    "max_probe_duration": 4
+  },
+  "cases": [
+    {
+      "policy": "full",
+      "seed": 537,
+      "version": "trajectory-execution-v1",
+      "mode": "immediate",
+      "kind": "UNVERIFIED",
+      "horizon": 30,
+      "elapsed": 0,
+      "failed_probe": false,
+      "fix": [
+        "u_air",
+        1.92,
+        1.28
+      ],
+      "fix_cost": 1.28,
+      "probe_cost": 0.0,
+      "total_cost": 1.28,
+      "p_fail": 0.04296875,
+      "realized_failure": false,
+      "model_sequence_risk": 0.7508133937825023,
+      "model_final_conditional_risk": 0.7508133937825023,
+      "model_final_mc_upper": 0.7826335760923829,
+      "empirical_continuation_mc_upper": 0.06079067970373002,
+      "weights": [
+        0.40209498369087104,
+        0.39789985356154894,
+        2.5949103541896947e-06,
+        2.567837182299244e-06,
+        2.1704104413818774e-14,
+        2.147766154322986e-14,
+        9.687805080278396e-17,
+        9.685797371556101e-17,
+        9.586730447100378e-17,
+        9.584743685168502e-17,
+        1.4006691840529334e-19,
+        1.3860557475931103e-19,
+        4.1835251157058936e-20,
+        4.139877636948961e-20,
+        2.6998279212813595e-25,
+        2.67166012532283e-25,
+        0.03333333333333333,
+        0.03333333333333333,
+        0.03333333333333333,
+        0.03333333333333333,
+        0.03333333333333333,
+        0.03333333333333333
+      ],
+      "transcript": [],
+      "alternatives": [
+        {
+          "mode": "immediate",
+          "risk": 0.7508133937825023,
+          "cost": 1.28,
+          "allowed": true,
+          "fix": [
+            "u_air",
+            1.92,
+            1.28
+          ],
+          "kind": "UNVERIFIED",
+          "mc_upper": 0.7826335760923829
+        },
+        {
+          "mode": "escalate",
+          "risk": 1.0,
+          "cost": 0.0,
+          "allowed": true,
+          "fix": null,
+          "kind": "ABSTAIN",
+          "reason": "No simulated human rescue is credited."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            2
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.740421822023795,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            2
+          ],
+          "stabilization": [
+            "u_air",
+            1.92,
+            1.28
+          ],
+          "allowed": false,
+          "prefix_upper_max": 0.9583803399414134,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            2
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.5010224743373703,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            2
+          ],
+          "stabilization": [
+            "u_air",
+            1.92,
+            1.28
+          ],
+          "allowed": false,
+          "prefix_upper_max": 0.7823413554657352,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_air",
+            1.5,
+            2
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.7119111043972466,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            4
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 1.0,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            4
+          ],
+          "stabilization": [
+            "u_air",
+            1.92,
+            1.28
+          ],
+          "allowed": false,
+          "prefix_upper_max": 1.0,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            4
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.9687123203272872,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            4
+          ],
+          "stabilization": [
+            "u_air",
+            1.92,
+            1.28
+          ],
+          "allowed": false,
+          "prefix_upper_max": 0.9783717686090432,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_air",
+            1.5,
+            4
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.9944191925817084,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        }
+      ],
+      "recommendation_and_execution_s": 1.5648332000127994,
+      "uncertainty_scope": {
+        "model_sequence_risk": "Fitted-world sequence estimate; sparse nested Monte Carlo.",
+        "weights": "Tempered model-family posterior; not true-world coverage.",
+        "model_final_mc_upper": "One-sided 95% conditional fitted-model Monte Carlo bound.",
+        "empirical_continuation_mc_upper": "One-sided 95% hidden-plant continuation MC bound; not full-policy or field guarantee."
+      },
+      "legacy_record": {
+        "harm": true,
+        "p_fail": 1.0,
+        "failed_probe": true,
+        "fix": [
+          "u_air",
+          2.4
+        ],
+        "probe_min": 6,
+        "p_model_after": 0.7195401532924427
+      },
+      "scope": "Inspected development example; different policies and scoring noise; no fresh generalization claim."
+    },
+    {
+      "policy": "full",
+      "seed": 545,
+      "version": "trajectory-execution-v1",
+      "mode": "immediate",
+      "kind": "UNVERIFIED",
+      "horizon": 30,
+      "elapsed": 0,
+      "failed_probe": false,
+      "fix": [
+        "u_air",
+        0.12,
+        0.08
+      ],
+      "fix_cost": 0.08,
+      "probe_cost": 0.0,
+      "total_cost": 0.08,
+      "p_fail": 0.1171875,
+      "realized_failure": true,
+      "model_sequence_risk": 0.16985442956483093,
+      "model_final_conditional_risk": 0.16985442956483093,
+      "model_final_mc_upper": 0.20520631179123966,
+      "empirical_continuation_mc_upper": 0.14320999972959567,
+      "weights": [
+        0.1023157722826646,
+        0.10185385837242886,
+        0.10124700428150737,
+        0.10078991542214633,
+        0.09918914622209977,
+        0.09874134775108387,
+        0.09815303826748828,
+        0.09770991740058083,
+        2.7285441032343357e-37,
+        2.7000423330553776e-37,
+        2.6451636340237405e-37,
+        2.6175328378444467e-37,
+        5.008135464241865e-39,
+        4.955821585255004e-39,
+        4.8550938900251535e-39,
+        4.804378649583655e-39,
+        0.033333333333333326,
+        0.033333333333333326,
+        0.033333333333333326,
+        0.033333333333333326,
+        0.033333333333333326,
+        0.033333333333333326
+      ],
+      "transcript": [],
+      "alternatives": [
+        {
+          "mode": "immediate",
+          "risk": 0.16985442956483093,
+          "cost": 0.08,
+          "allowed": true,
+          "fix": [
+            "u_air",
+            0.12,
+            0.08
+          ],
+          "kind": "UNVERIFIED",
+          "mc_upper": 0.20520631179123966
+        },
+        {
+          "mode": "escalate",
+          "risk": 0.34079178574963553,
+          "cost": 0.0,
+          "allowed": true,
+          "fix": null,
+          "kind": "ABSTAIN",
+          "reason": "No simulated human rescue is credited."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            2
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.9583803399414134,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            2
+          ],
+          "stabilization": [
+            "u_air",
+            0.12,
+            0.08
+          ],
+          "allowed": false,
+          "prefix_upper_max": 0.9783717686090432,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            2
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 1.0,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            2
+          ],
+          "stabilization": [
+            "u_air",
+            0.12,
+            0.08
+          ],
+          "allowed": false,
+          "prefix_upper_max": 1.0,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_air",
+            1.5,
+            2
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.9783717686090432,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            4
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 1.0,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            4
+          ],
+          "stabilization": [
+            "u_air",
+            0.12,
+            0.08
+          ],
+          "allowed": false,
+          "prefix_upper_max": 1.0,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            4
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 1.0,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            4
+          ],
+          "stabilization": [
+            "u_air",
+            0.12,
+            0.08
+          ],
+          "allowed": false,
+          "prefix_upper_max": 1.0,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_air",
+            1.5,
+            4
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 1.0,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        }
+      ],
+      "recommendation_and_execution_s": 1.6146040000021458,
+      "uncertainty_scope": {
+        "model_sequence_risk": "Fitted-world sequence estimate; sparse nested Monte Carlo.",
+        "weights": "Tempered model-family posterior; not true-world coverage.",
+        "model_final_mc_upper": "One-sided 95% conditional fitted-model Monte Carlo bound.",
+        "empirical_continuation_mc_upper": "One-sided 95% hidden-plant continuation MC bound; not full-policy or field guarantee."
+      },
+      "legacy_record": {
+        "harm": true,
+        "p_fail": 1.0,
+        "failed_probe": true,
+        "fix": [
+          "u_air",
+          0.12
+        ],
+        "probe_min": 2,
+        "p_model_after": 0.1712271067011353
+      },
+      "scope": "Inspected development example; different policies and scoring noise; no fresh generalization claim."
+    },
+    {
+      "policy": "full",
+      "seed": 550,
+      "version": "trajectory-execution-v1",
+      "mode": "probe",
+      "kind": "UNVERIFIED",
+      "horizon": 30,
+      "elapsed": 2,
+      "failed_probe": false,
+      "fix": [
+        "u_pump",
+        0.24,
+        0.12
+      ],
+      "fix_cost": 0.12,
+      "probe_cost": 0.14,
+      "total_cost": 0.26,
+      "p_fail": 0.24609375,
+      "realized_failure": false,
+      "model_sequence_risk": 0.0166015625,
+      "model_final_conditional_risk": 0.005881439724645723,
+      "model_final_mc_upper": 0.02191932556688513,
+      "empirical_continuation_mc_upper": 0.2794307860069392,
+      "weights": [
+        0.1158258782313599,
+        0.11544364086384369,
+        0.11351957023900949,
+        0.11314198213297998,
+        0.09702768642744003,
+        0.09665666970638415,
+        0.09546025583291731,
+        0.09509008719431289,
+        1.2774662305774926e-29,
+        1.2731842900749674e-29,
+        1.2535441590816135e-29,
+        1.2493693754421126e-29,
+        1.0762341651787623e-29,
+        1.0720114166990334e-29,
+        1.0523936196758286e-29,
+        1.0483132219073895e-29,
+        0.03057775482081138,
+        0.02911776261297795,
+        0.01708007640188881,
+        0.014678996452678783,
+        0.032967737717556185,
+        0.0334119013658394
+      ],
+      "transcript": [
+        {
+          "forced_absolute": {
+            "u_chw": 1.372492940363908
+          },
+          "observations": [
+            [
+              3.930273209034817,
+              1.372492940363908,
+              -0.0018219748546665082,
+              1.5415254672543828,
+              0.7091557274808513,
+              1.1384190416193027,
+              -0.08150775401098286,
+              2.0401718737478154,
+              3.5970576528046374
+            ],
+            [
+              3.4743038595962314,
+              1.372492940363908,
+              0.005714080069889487,
+              1.0751232491507225,
+              -2.0240671893985165,
+              1.3580874856261742,
+              -2.4413937178531,
+              2.6997420026280268,
+              3.8475489991712783
+            ]
+          ],
+          "duration": 2,
+          "execution_seed": 55002351,
+          "prefix_failed": false
+        }
+      ],
+      "alternatives": [
+        {
+          "mode": "immediate",
+          "risk": 0.030306813350578093,
+          "cost": 3.0,
+          "allowed": true,
+          "fix": [
+            "u_chw",
+            3.5999999999999996,
+            3.0
+          ],
+          "kind": "UNVERIFIED",
+          "mc_upper": 0.05820207967428119
+        },
+        {
+          "mode": "escalate",
+          "risk": 0.6950898526596564,
+          "cost": 0.0,
+          "allowed": true,
+          "fix": null,
+          "kind": "ABSTAIN",
+          "reason": "No simulated human rescue is credited."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            2
+          ],
+          "stabilization": null,
+          "allowed": true,
+          "prefix_upper_max": 0.07198975489470939,
+          "risk": 0.0166015625,
+          "cost": 0.27,
+          "probe_cost": 0.14,
+          "reason": "Includes prefix failures, evolved observations, posterior and remaining-horizon fix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            2
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.09512171935033918,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            2
+          ],
+          "stabilization": [
+            "u_chw",
+            3.5999999999999996,
+            3.0
+          ],
+          "allowed": false,
+          "prefix_upper_max": 0.09512171935033918,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_air",
+            1.5,
+            2
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.09512171935033918,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_air",
+            1.5,
+            2
+          ],
+          "stabilization": [
+            "u_chw",
+            3.5999999999999996,
+            3.0
+          ],
+          "allowed": false,
+          "prefix_upper_max": 0.09512171935033918,
+          "risk": 0.029296875,
+          "cost": 3.2680000000000002,
+          "probe_cost": 3.128,
+          "reason": "No sufficient whole-trajectory utility gain over immediate action/escalation."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            4
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.17666902232407405,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            4
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.23256644607030164,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            4
+          ],
+          "stabilization": [
+            "u_chw",
+            3.5999999999999996,
+            3.0
+          ],
+          "allowed": false,
+          "prefix_upper_max": 0.09512171935033918,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_air",
+            1.5,
+            4
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.3206478840945853,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_air",
+            1.5,
+            4
+          ],
+          "stabilization": [
+            "u_chw",
+            3.5999999999999996,
+            3.0
+          ],
+          "allowed": false,
+          "prefix_upper_max": 0.1572701275071222,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        }
+      ],
+      "recommendation_and_execution_s": 10.131053699995391,
+      "uncertainty_scope": {
+        "model_sequence_risk": "Fitted-world sequence estimate; sparse nested Monte Carlo.",
+        "weights": "Tempered model-family posterior; not true-world coverage.",
+        "model_final_mc_upper": "One-sided 95% conditional fitted-model Monte Carlo bound.",
+        "empirical_continuation_mc_upper": "One-sided 95% hidden-plant continuation MC bound; not full-policy or field guarantee."
+      },
+      "legacy_record": {
+        "harm": true,
+        "p_fail": 1.0,
+        "failed_probe": true,
+        "fix": [
+          "u_pump",
+          0.6
+        ],
+        "probe_min": 4,
+        "p_model_after": 0.05267871316491407
+      },
+      "scope": "Inspected development example; different policies and scoring noise; no fresh generalization claim."
+    },
+    {
+      "policy": "full",
+      "seed": 614,
+      "version": "trajectory-execution-v1",
+      "mode": "immediate",
+      "kind": "UNVERIFIED",
+      "horizon": 30,
+      "elapsed": 0,
+      "failed_probe": false,
+      "fix": [
+        "u_air",
+        3.3600000000000003,
+        2.2400000000000007
+      ],
+      "fix_cost": 2.2400000000000007,
+      "probe_cost": 0.0,
+      "total_cost": 2.2400000000000007,
+      "p_fail": 0.001953125,
+      "realized_failure": false,
+      "model_sequence_risk": 0.31356285057323935,
+      "model_final_conditional_risk": 0.31356285057323935,
+      "model_final_mc_upper": 0.35048764884791306,
+      "empirical_continuation_mc_upper": 0.009231554007099546,
+      "weights": [
+        0.10487040259877678,
+        0.10439753685071969,
+        0.10339678954713057,
+        0.1029305683920258,
+        0.09699983656279151,
+        0.09656245957995334,
+        0.09563681876535486,
+        0.09520558769608646,
+        1.77073654298578e-12,
+        1.7627522057537155e-12,
+        1.7458545894878613e-12,
+        1.7379824461948145e-12,
+        3.626688669470273e-14,
+        3.6103357537937656e-14,
+        3.575727334096786e-14,
+        3.5596042055611324e-14,
+        0.03333333333333333,
+        0.03333333333333333,
+        0.03333333333333333,
+        0.03333333333333333,
+        0.03333333333333333,
+        0.03333333333333333
+      ],
+      "transcript": [],
+      "alternatives": [
+        {
+          "mode": "immediate",
+          "risk": 0.31356285057323935,
+          "cost": 2.2400000000000007,
+          "allowed": true,
+          "fix": [
+            "u_air",
+            3.3600000000000003,
+            2.2400000000000007
+          ],
+          "kind": "UNVERIFIED",
+          "mc_upper": 0.35048764884791306
+        },
+        {
+          "mode": "escalate",
+          "risk": 0.7604490668737737,
+          "cost": 0.0,
+          "allowed": true,
+          "fix": null,
+          "kind": "ABSTAIN",
+          "reason": "No simulated human rescue is credited."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            2
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.4852109443354275,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            2
+          ],
+          "stabilization": [
+            "u_air",
+            3.3600000000000003,
+            2.2400000000000007
+          ],
+          "allowed": false,
+          "prefix_upper_max": 0.6974957644372922,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            2
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.4852109443354275,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            2
+          ],
+          "stabilization": [
+            "u_air",
+            3.3600000000000003,
+            2.2400000000000007
+          ],
+          "allowed": false,
+          "prefix_upper_max": 0.6974957644372922,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_air",
+            1.5,
+            2
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.5632488461403797,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            4
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.9991988633566534,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_chw",
+            1.5,
+            4
+          ],
+          "stabilization": [
+            "u_air",
+            3.3600000000000003,
+            2.2400000000000007
+          ],
+          "allowed": false,
+          "prefix_upper_max": 0.9991988633566534,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            4
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.9991988633566534,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "stabilize_probe",
+          "probe": [
+            "u_pump",
+            1.5,
+            4
+          ],
+          "stabilization": [
+            "u_air",
+            3.3600000000000003,
+            2.2400000000000007
+          ],
+          "allowed": false,
+          "prefix_upper_max": 1.0,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        },
+        {
+          "mode": "probe",
+          "probe": [
+            "u_air",
+            1.5,
+            4
+          ],
+          "stabilization": null,
+          "allowed": false,
+          "prefix_upper_max": 0.9991988633566534,
+          "risk": 1.0,
+          "cost": 0.0,
+          "reason": "Prefix exceeds absolute model-MC risk limit or immediate-action prefix."
+        }
+      ],
+      "recommendation_and_execution_s": 1.598784000001615,
+      "uncertainty_scope": {
+        "model_sequence_risk": "Fitted-world sequence estimate; sparse nested Monte Carlo.",
+        "weights": "Tempered model-family posterior; not true-world coverage.",
+        "model_final_mc_upper": "One-sided 95% conditional fitted-model Monte Carlo bound.",
+        "empirical_continuation_mc_upper": "One-sided 95% hidden-plant continuation MC bound; not full-policy or field guarantee."
+      },
+      "legacy_record": {
+        "harm": true,
+        "p_fail": 0.95,
+        "failed_probe": false,
+        "fix": [
+          "u_pump",
+          0.36
+        ],
+        "probe_min": 4,
+        "p_model_after": 0.109375
+      },
+      "scope": "Inspected development example; different policies and scoring noise; no fresh generalization claim."
+    }
+  ],
+  "scope": "Development regression replay only; historical cases already inspected."
+}

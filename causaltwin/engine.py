@@ -341,7 +341,8 @@ def path_loglik_batch(w: World, hist_rows, paths, forced_nodes):
 
 
 # ------------------------------------------------------------------------------------------ rollouts
-def rollout_world(w: World, last_rows, H, forced=None, M=48, seed=0, n_cand=1, until=None):
+def rollout_world(w: World, last_rows, H, forced=None, M=48, seed=0, n_cand=1, until=None,
+                  initial_residual=None, return_residual=False):
     """Batched rollout. forced: {node: array (n_cand,) of values or NaN}. Returns traj (n_cand, M, H, 9).
     Residuals follow a per-node AR(1) seeded from the last observed residual (slow hidden drivers persist);
     unforced levers obey the documented supervisor authority limit."""
@@ -355,7 +356,14 @@ def rollout_world(w: World, last_rows, H, forced=None, M=48, seed=0, n_cand=1, u
     if forced:
         for nd, v in forced.items():
             fv[nd] = np.repeat(np.asarray(v, float), M)
-    e = np.tile(last_residual(w, last_rows[-TAU:])[None, :], (B, 1))
+    if initial_residual is None:  # Preserve frozen-policy behavior unless explicit context is supplied.
+        e = np.tile(last_residual(w, last_rows[-TAU:])[None, :], (B, 1))
+    else:
+        initial_residual=np.asarray(initial_residual,float)
+        if initial_residual.shape==(len(NODES),): initial_residual=np.tile(initial_residual,(M,1))
+        if initial_residual.shape!=(M,len(NODES)) or not np.isfinite(initial_residual).all():
+            raise ValueError('Initial residual must be finite with shape (9,) or (M,9).')
+        e=np.tile(initial_residual,(n_cand,1))
     for t in range(H):
         cur = TAU + t
         e = w.phi[None, :] * e + w.resid[np.tile(idx[:, t], n_cand)]
@@ -370,7 +378,8 @@ def rollout_world(w: World, last_rows, H, forced=None, M=48, seed=0, n_cand=1, u
                 m = ~np.isnan(fv[n])
                 v = np.where(m, fv[n], v)
             arr[:, cur, IDX[n]] = v
-    return arr[:, TAU:, :].reshape(n_cand, M, H, len(NODES))
+    trajectories=arr[:, TAU:, :].reshape(n_cand, M, H, len(NODES))
+    return (trajectories,e.reshape(n_cand,M,len(NODES))) if return_residual else trajectories
 
 
 def fail_prob(traj):
@@ -402,13 +411,14 @@ def forced_for(cands, base_levels):
     return f                                     # index 0 = do nothing
 
 
-def pfail_matrix(worlds, last_rows, cands, H, M=None, seed=0):
+def pfail_matrix(worlds, last_rows, cands, H, M=None, seed=0, initial_residuals=None):
     M = M or CFG["M"]
     base = {lv: float(last_rows[-1, IDX[lv]]) for lv in LEVERS}
     f = forced_for(cands, base)
     P = np.zeros((len(worlds), len(cands) + 1))
     for i, w in enumerate(worlds):
-        P[i] = fail_prob(rollout_world(w, last_rows, H, f, M, seed, n_cand=len(cands) + 1))
+        kwargs={} if initial_residuals is None else {'initial_residual':initial_residuals[i]}
+        P[i] = fail_prob(rollout_world(w, last_rows, H, f, M, seed, n_cand=len(cands) + 1,**kwargs))
     return P
 
 

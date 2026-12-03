@@ -1,0 +1,59 @@
+{
+  "created_utc": "2026-12-03T11:01:06.964931+00:00",
+  "commit": "0b58bfc0a159bd5c6669af902dc7f3cd83722761",
+  "source_sha256": {
+    "causaltwin/reliability.py": "68810220201f945e4c234d1e217d981f69f94f6d53b92229cd1b37690060408c",
+    "causaltwin/reliability_report.py": "1d30ff1f19dd7a664a66e231a406003dd5d8dab2dc8b8cb118f727ea643b4c85",
+    "causaltwin/trajectory.py": "52994bf69bd86047a614b78808b3f21e5890b531fa2e82a55cb9486f5a45a311",
+    "causaltwin/confidence.py": "31ee8a5578bf512df9ec9749b69c2fa0fcdfde7610a709a5234f2e28d9b91d0b",
+    "causaltwin/engine.py": "d2c9c212833f1510cb2f20193bf470e8b8ad0d3813f6fef4fe5b6c754b4a165b",
+    "causaltwin/pipeline.py": "e3254532b5e10305e3e6aeebab727969f9766dae1e1ebcab89a432654651c430",
+    "causaltwin/plant.py": "94f96b0a1cad4f2906a734d92b66b107f6e35f7490fb28f3874282e15823a97c",
+    "scripts/eval_reliability.py": "e22cf86212fc0a473d5630876eae9746e54aeb0e59131d49c7da48b3926863f7",
+    "docs/trajectory-evaluation-protocol.md": "1472fe70fa35c812eef31ada70da4307d2e47d1cc05b257c59dc621a4b5ba1e1"
+  },
+  "trajectory_config": {
+    "residual_scale": 1.0,
+    "temperature": 0.1,
+    "log_bf_limit": 4.0,
+    "max_prefix_risk": 0.1,
+    "min_gain": 0.1,
+    "observation_paths": 4,
+    "continuation_samples": 24,
+    "prefix_samples": 64,
+    "validation_samples": 256,
+    "max_probe_duration": 4
+  },
+  "legacy_cfg": {
+    "max_w": 0.02,
+    "max_worst": 0.05,
+    "M": 64,
+    "net": true,
+    "temper": 0.05,
+    "ar_lik": false,
+    "probe_temper": 1.0,
+    "min_evsi": 0.3,
+    "margin": 0.25
+  },
+  "policies": [
+    "full",
+    "map",
+    "robust",
+    "random",
+    "matched_map"
+  ],
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "tigramite": "5.2.10.1"
+  },
+  "protocol": "docs/trajectory-evaluation-protocol.md",
+  "count": 4,
+  "start_seed": 12040,
+  "branches": 4,
+  "score_samples": 160,
+  "jobs": 4,
+  "status": "DEVELOPMENT; not prospective evidence."
+}

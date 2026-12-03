@@ -21,7 +21,7 @@ st.markdown(f"<h2 style='color:{NAVY};margin-bottom:0'>CausalTwin: Robust Decisi
 st.info("**What is real and what is simulated.** The cooling plant here is a **simulation** (a fix can only be scored if the true outcome is known). "
         "The maintenance notes are **synthetic**. The UCI Hydraulic Systems rig on the 'Real data' tab is **real**.", icon="ℹ️")
 
-tab_case, tab_upload, tab_board, tab_real, tab_models = st.tabs(["Incident", "Analyse logs", "Scoreboard", "Real data", "Language-model checks"])
+tab_case, tab_trajectory, tab_upload, tab_board, tab_real, tab_models = st.tabs(["Incident", "Trajectory policy", "Analyse logs", "Scoreboard", "Real data", "Language-model checks"])
 
 
 def load_json(name):
@@ -38,6 +38,9 @@ with tab_board:
 with tab_upload:
     from app.upload_view import uploaded_logs
     uploaded_logs(RES)
+with tab_trajectory:
+    from app.trajectory_view import trajectory_incident
+    trajectory_incident(RES)
 
 # ------------------------------------------------------------------------------------------------ real data
 with tab_real:

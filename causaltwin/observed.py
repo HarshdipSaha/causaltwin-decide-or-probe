@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from .plant import NODES
+from .operator import EXPLANATION_VERSION, explain_incident
 from .readiness import ANALYSIS_VERSION
 
 MIN_ROWS, MAX_ROWS = 300, 5000
@@ -98,7 +99,7 @@ def analyse_logs(frame):
                 'worst': float(P[checked,j].max()), 'world_risks': P[:,j].tolist(),
                 'forecast': {v: weighted_forecasts[j,:,i].tolist() for i,v in enumerate(variables)}}
                for j,c in enumerate([None]+cands)]
-    return {'rows': len(frame), 'worlds': [{'name': w.name, 'weight': w.weight} for w in worlds],
+    result = {'rows': len(frame), 'worlds': [{'name': w.name, 'weight': w.weight} for w in worlds],
             'actions': actions, 'kind': dec.kind, 'fix': dec.fix,
             'model_risk': dec.p_weighted, 'worst_checked_risk': dec.p_worst, 'reason': reason,
             'maintenance_row': tm, 'elapsed_s': perf_counter()-started,
@@ -106,4 +107,7 @@ def analyse_logs(frame):
             'analysis_version': ANALYSIS_VERSION, 'audit': audit, 'support': support,
             'readiness': checked_readiness, 'simulation_paths_per_world': CFG['M'],
             'data_source': 'uploaded observations', 'ground_truth_available': False,
-            'cfg': dict(CFG), 'min_world_weight': MIN_WORLD_WEIGHT}
+            'cfg': dict(CFG), 'min_world_weight': MIN_WORLD_WEIGHT,
+            'latest_rack_deviation': float(A[-1, IDX['rk']])}
+    result['operator_explanation'] = explain_incident(result)
+    return result

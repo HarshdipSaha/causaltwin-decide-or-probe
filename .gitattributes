@@ -1,0 +1,4 @@
+# Frozen protocol source hashes were recorded with LF; pandas CSV bytes used CRLF.
+/docs/cmapss-protocol.md text eol=lf
+/docs/discovery-scaling-protocol.md text eol=lf
+/results/cmapss_external_predictions.csv text eol=crlf

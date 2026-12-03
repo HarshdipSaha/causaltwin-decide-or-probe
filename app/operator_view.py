@@ -17,7 +17,7 @@ NAMES.update({"legacy_robust": "Robust · legacy bidirectional grid",
               "matched_map_probes": "MAP · identical DoP probe observations",
               "dop_note_keyword": "Decide-or-Probe + keyword notes",
               "dop_note_groq": "Decide-or-Probe + Groq notes"})
-VERDICTS = {"DECIDE": "Model-verified recommendation", "UNVERIFIED": "Uncertain best guess",
+VERDICTS = {"DECIDE": "Numerical model checks passed", "UNVERIFIED": "Uncertain best guess",
             "BEST_GUESS": "Uncertain best guess", "ABSTAIN": "Abstain · no action recommended"}
 LEVERS = {"u_chw": "Chilled-water cooling", "u_pump": "Pump cooling", "u_air": "Air cooling"}
 
@@ -99,6 +99,19 @@ def incident(root):
                "in worlds weighted at least 5% (all worlds if none meets that cutoff). All worlds enter weighted risk. "
                "These checks do not guarantee safety in the real plant. UNVERIFIED is a best guess; ABSTAIN proposes no fix.")
 
+    from causaltwin.operator import explain_incident
+    from app.explanation_view import operator_explanation
+    explanation = explain_incident({
+        'kind': rec['kind'], 'raw_model_kind': rec['kind'], 'fix': rec.get('fix'),
+        'model_risk': rec['p_model_after'], 'worst_checked_risk': rec['p_worst'],
+        'worlds': case['worlds'], 'actions': case['actions'],
+        'latest_rack_deviation': case['timeline']['rk'][-1],
+        'data_source': 'prepared simulation replay',
+    })
+    operator_explanation(explanation)
+    st.download_button('Download operator explanation JSON', json.dumps(explanation, indent=2),
+                       f'operator_explanation_{seed}.json', 'application/json')
+
     st.subheader("4 · Reveal the simulated outcome")
     if st.checkbox("Reveal hidden-plant outcome", key=f"reveal_{seed}_{idx}"):
         st.write(f'**Your trial:** true simulated failure risk {selected["true_risk"]:.1%}; '
@@ -117,6 +130,9 @@ def incident(root):
 
 
 def scoreboard(root):
+    from app.trajectory_view import trajectory_evidence
+    trajectory_evidence(root)
+    st.subheader('Earlier immediate-action policy and probe benchmarks')
     rounds = {"Prospective confirmation · seeds 500–699": "confirmation_summary.json",
               "Live synthetic notes · seeds 700–723": "live_notes_summary.json",
               "Cooling controls v2 · seeds 400–499": "signed_summary.json",

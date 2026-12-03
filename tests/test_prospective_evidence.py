@@ -14,6 +14,33 @@ def read(name):
     return json.loads((ROOT / "results" / name).read_text(encoding="utf-8"))
 
 
+def assert_frozen_text_hash(payload, expected):
+    """Check authored text against its original hash across Git LF/CRLF checkouts.
+
+    Historical protocols were frozen as LF and CSV exports as CRLF. Keep those
+    hashes unchanged and try only exact bytes and their newline equivalents.
+    Never use this helper for archives, raw datasets or other binary evidence.
+    Spaces, values, encoding, ordering and the presence of a final newline remain
+    significant; this is not a semantic or whitespace-normalizing comparison.
+    """
+    lf = payload.replace(b'\r\n', b'\n')
+    variants = [payload, lf, lf.replace(b'\n', b'\r\n')]
+    assert expected in {hashlib.sha256(candidate).hexdigest() for candidate in variants}
+
+
+@pytest.mark.parametrize('original,checkout', [
+    (b'protocol\nclaim\n', b'protocol\r\nclaim\r\n'),
+    (b'seed,risk\r\n1,0.2\r\n', b'seed,risk\n1,0.2\n'),
+])
+def test_frozen_text_verification_accepts_git_newline_conversion_only(original, checkout):
+    expected = hashlib.sha256(original).hexdigest()
+    assert_frozen_text_hash(checkout, expected)
+    with pytest.raises(AssertionError):
+        assert_frozen_text_hash(checkout.replace(b'claim', b'claims').replace(b'0.2', b'0.3'), expected)
+    with pytest.raises(AssertionError):
+        assert_frozen_text_hash(checkout + b' ', expected)
+
+
 def test_adjusted_interval_is_wider_without_changing_pairs_or_mean():
     results = [dict(seed=i, oracle_feasible=True, rows=[dict(policy="a", p_fail=i / 10),
                                                        dict(policy="b", p_fail=0.3)]) for i in range(8)]
@@ -67,8 +94,8 @@ def test_external_predictions_and_protocol_hashes_match_published_evidence():
         if not (ROOT / "results" / name).exists():
             pytest.skip("External studies have not finished")
         report = read(name)
-        assert hashlib.sha256((ROOT / report["protocol"]).read_bytes()).hexdigest() == report["protocol_sha256"]
+        assert_frozen_text_hash((ROOT / Path(report["protocol"].replace('\\', '/'))).read_bytes(), report["protocol_sha256"])
     nasa = read("cmapss_external.json")
-    assert hashlib.sha256((ROOT / nasa["predictions"]["file"]).read_bytes()).hexdigest() == nasa["predictions"]["sha256"]
+    assert_frozen_text_hash((ROOT / Path(nasa["predictions"]["file"].replace('\\', '/'))).read_bytes(), nasa["predictions"]["sha256"])
     assert nasa["samples"]["engine_overlap"] == 0
     assert nasa["samples"]["test_endpoints"] == nasa["samples"]["test_engines"] == 100

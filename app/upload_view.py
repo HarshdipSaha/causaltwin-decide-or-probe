@@ -11,6 +11,7 @@ import streamlit as st
 
 from app.operator_view import LEVERS, VERDICTS
 from causaltwin.observed import MAX_ROWS, validate_logs
+from causaltwin.operator import EXPLANATION_VERSION
 from causaltwin.readiness import ANALYSIS_VERSION
 _ANALYSIS_MODULE_LOCK = Lock()
 
@@ -19,11 +20,12 @@ def analyse_current_logs(frame):
     """Handle a module left in memory by a rolling Streamlit deployment, once per version."""
     from causaltwin import observed
     with _ANALYSIS_MODULE_LOCK:
-        if getattr(observed,'ANALYSIS_VERSION',None) != ANALYSIS_VERSION:
+        if (getattr(observed,'ANALYSIS_VERSION',None) != ANALYSIS_VERSION
+                or getattr(observed, 'EXPLANATION_VERSION', None) != EXPLANATION_VERSION):
             observed=importlib.reload(observed)
         analyse=observed.analyse_logs
     result=analyse(frame)
-    required={'analysis_version','audit','support','readiness','training_rows','withheld_rows','raw_model_kind'}
+    required={'analysis_version','audit','support','readiness','training_rows','withheld_rows','raw_model_kind','operator_explanation'}
     if result.get('analysis_version') != ANALYSIS_VERSION or not required.issubset(result):
         raise ValueError('The live analysis module is still updating. Reload the app and analyse again.')
     return result
@@ -31,6 +33,7 @@ def analyse_current_logs(frame):
 
 def uploaded_logs(root):
     st.subheader("Analyse cooling-system logs")
+    st.caption('Immediate-action analysis with operator explanations. The complete-trajectory selector is available as saved simulation replays on Trajectory policy; it is not run on this upload.')
     st.write("Run discovery and intervention predictions on observations you supply. This model uses the documented cooling-system topology and units below.")
     with st.expander("Required columns, units and assumptions", expanded=False):
         st.code("load,u_chw,u_pump,u_air,s_chw,s_pump,s_air,fn,rk")
@@ -69,7 +72,7 @@ def uploaded_logs(root):
     if frame['rk'].iloc[-1] > 6:
         st.warning("The last measured rack temperature already exceeds 32°C. A future-risk forecast cannot undo an existing threshold breach.")
     confirmed = st.checkbox("These logs use the cooling topology, one-minute cadence and units described above.")
-    digest = hashlib.sha256(raw + ANALYSIS_VERSION.encode()).hexdigest()
+    digest = hashlib.sha256(raw + ANALYSIS_VERSION.encode() + EXPLANATION_VERSION.encode()).hexdigest()
     if st.button("Discover and analyse these logs", type="primary", disabled=not confirmed):
         try:
             with st.spinner("Discovering graph extensions, fitting worlds and evaluating interventions…"):
@@ -119,8 +122,10 @@ def uploaded_logs(root):
              f'Verdict: **{"Numerical model checks passed" if result["kind"]=="DECIDE" else VERDICTS.get(result["kind"],result["kind"])}**.')
     st.caption(result['reason'])
     f = result['fix']
-    st.write("No action recommended." if not f else f'Change {LEVERS[f[0]].lower()} by {f[1]:+.2f} cooling-effort units. '
+    st.write("No model-directed change selected." if not f else f'Model candidate: {LEVERS[f[0]].lower()} {f[1]:+.2f} cooling-effort units. '
              f'Model risk {result["model_risk"]:.1%}; worst checked world {result["worst_checked_risk"]:.1%}.')
+    from app.explanation_view import operator_explanation
+    operator_explanation(result['operator_explanation'])
     st.warning("Predictions are uncalibrated for this upload. Model checks do not establish operational safety. "
                "No hidden-plant outcome, fix success or harm measurement is available for uploaded data.")
     st.caption(f'Original numerical verdict: {result["raw_model_kind"]}. '
