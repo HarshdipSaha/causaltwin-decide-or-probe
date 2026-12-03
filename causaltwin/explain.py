@@ -26,11 +26,13 @@ def verdict_card(case: dict) -> dict:
 def template_text(v: dict) -> str:
     if v["kind"] == "ABSTAIN":
         return ("No fix I can trust yet. The rack is likely to fail (about "
-                f'{v["failure_before"]:.0%} if nothing changes) and no setpoint change is safe in every plausible explanation.')
-    tag = "" if v["kind"] == "DECIDE" else " I could not verify this one in every explanation, so treat it as a best guess."
+                f'{v["failure_before"]:.0%} if nothing changes) and no candidate passed the model checks.')
+    tag = (" Model checks use weighted risk across all worlds and worst-risk/no-harm checks for worlds with at least 5% weight "
+           "(all worlds if none reaches that cutoff). This is not a safety guarantee."
+           if v["kind"] == "DECIDE" else " This did not pass the model checks; treat it as an uncertain best guess.")
     probe = f' I ran {len(v["probes"])} short test(s) first.' if v["probes"] else ""
     return (f'{v["fix"]}. Failure risk goes from about {v["failure_before"]:.0%} to about {v["failure_after_model"]:.0%} '
-            f'(worst plausible explanation: {v["worst_world"]:.0%}).{probe}{tag}')
+            f'(worst checked explanation: {v["worst_world"]:.0%}).{probe}{tag}')
 
 
 def _numbers(text):

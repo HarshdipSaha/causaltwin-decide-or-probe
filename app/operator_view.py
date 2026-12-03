@@ -1,0 +1,161 @@
+"""Lightweight views: saved numerical evidence only; no model libraries or keys."""
+import json
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+NAMES = {"oracle": "Oracle (hidden plant)", "correlational": "Predict then optimise",
+         "single_random": "Random single graph", "single_map": "Best-supported single graph (MAP)",
+         "zero_probe_robust": "Robust decisions · no probes", "dop": "Decide-or-Probe",
+         "single_map_probes": "Single graph + random probes", "random_probes_robust": "Robust + random probes",
+         "dop_note_jev": "Decide-or-Probe + Jev notes", "dop_note_true": "Decide-or-Probe + true note target",
+         "zero_note_none": "Robust · no notes"}
+VERDICTS = {"DECIDE": "Model-verified recommendation", "UNVERIFIED": "Uncertain best guess",
+            "BEST_GUESS": "Uncertain best guess", "ABSTAIN": "Abstain · no action recommended"}
+LEVERS = {"u_chw": "Chilled-water cooling", "u_pump": "Pump cooling", "u_air": "Air cooling"}
+
+
+def read(root, name):
+    path = root / name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def incident(root):
+    index = read(root, "corrected_demo/index.json")
+    if not index:
+        st.info("Corrected interactive examples are being prepared. Historical runs remain on the Scoreboard.")
+        return
+    st.caption("Prepared simulation replay · no API keys · outcomes are hidden until you reveal them")
+    label = st.selectbox("Choose an example", [x["label"] for x in index])
+    item = next(x for x in index if x["label"] == label)
+    case = read(root, f'corrected_demo/{item["seed"]}.json')
+    seed, rec = case["seed"], case["recommendation"]
+    st.caption(f"Seed {seed}. Examples were selected after evaluation to illustrate different outcomes; they are not a random sample.")
+
+    st.subheader("1 · Incident arrives")
+    rack = pd.DataFrame({"Rack inlet °C": np.array(case["timeline"]["rk"]) + 26,
+                         "Failure threshold °C": np.full(len(case["timeline"]["rk"]), 32)})
+    st.line_chart(rack, x_label="Minutes before decision (last 90)", y_label="Temperature °C", height=210)
+    st.write(f"{len(case['worlds'])} rival explanations fit the available logs. They can predict different effects from the same change.")
+
+    st.subheader("2 · Try a setpoint change")
+    f = rec.get("fix")
+    default_lv = f[0] if f else "u_chw"
+    default_pct = max(1, min(30, round(abs(f[1]) / 12 * 100))) if f else 10
+    c1, c2 = st.columns(2)
+    lv = c1.selectbox("Cooling lever", list(LEVERS), index=list(LEVERS).index(default_lv),
+                      format_func=LEVERS.get, key=f"lever_{seed}")
+    pct = c2.slider("Increase cooling effort (% of operating range)", 1, 30, default_pct, key=f"size_{seed}")
+    idx = next(i for i, a in enumerate(case["actions"]) if a["fix"] and a["fix"][0] == lv
+               and abs(a["fix"][1] - pct / 100 * 12) < 1e-8)
+    selected, baseline = case["actions"][idx], case["actions"][0]
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Predicted failure risk", f'{selected["risk"]:.1%}')
+    c2.metric("Worst checked world", f'{selected["worst"]:.1%}')
+    c3.metric("Intervention cost (illustrative)", f'{selected["fix"][2]:.2f}')
+    frame = pd.DataFrame({"No change": np.array(baseline["forecast"]["rk"]) + 26,
+                          "Your change": np.array(selected["forecast"]["rk"]) + 26,
+                          "Failure threshold": np.full(30, 32)}, index=range(1, 31))
+    st.line_chart(frame, x_label="Minutes after decision", y_label="Expected rack inlet °C", height=230)
+    st.caption("Weighted mean model trajectories. Failure risk concerns any threshold crossing in a simulated future; a mean trajectory is not a risk bound.")
+    with st.expander("Downstream sensor predictions"):
+        st.line_chart(pd.DataFrame({v: selected["forecast"][v] for v in ["s_chw", "s_pump", "s_air"]},
+                                  index=range(1, 31)), x_label="Minutes after decision", y_label="Deviation from nominal")
+    world_rows = [{"World": w["name"], "Weight": w["weight"], "Worst-case checked": w["checked"],
+                   "No-change risk": baseline["world_risks"][i], "Your-change risk": selected["world_risks"][i],
+                   "Lever directions": ", ".join(w["links"])} for i, w in enumerate(case["worlds"])]
+    with st.expander("Why the explanations disagree"):
+        st.dataframe(pd.DataFrame(world_rows).round(3), hide_index=True, width="stretch")
+
+    st.subheader("3 · Review the engine's recommendation")
+    report = read(root, "corrected_summary.json")
+    cal = (report or {}).get("calibration", {}).get("zero_probe_robust", {}).get("DECIDE")
+    if cal:
+        st.warning("Risk estimates were overconfident on the corrected benchmark. "
+                   f'Across {cal["n"]} DECIDE outputs, average predicted risk was '
+                   f'{cal["bins"][0]["predicted"]:.1%} versus {cal["bins"][0]["true"]:.1%} hidden-plant risk. '
+                   "Operator review remains necessary.")
+    title = VERDICTS.get(rec["kind"], rec["kind"])
+    if rec["kind"] == "DECIDE":
+        st.success(title)
+    elif rec["kind"] == "ABSTAIN":
+        st.error(title)
+    else:
+        st.warning(title + " · requires operator review")
+    if f:
+        st.write(f'Increase {LEVERS[f[0]].lower()} by {abs(f[1]):.2f} effort units. '
+                 f'Model risk: {rec["p_model_after"]:.1%}; worst checked world: {rec["p_worst"]:.1%}.')
+    st.caption("DECIDE passes model checks for the final action: weighted risk ≤2%; worst risk ≤5% and no increase above 5 percentage points "
+               "in worlds weighted at least 5% (all worlds if none meets that cutoff). All worlds enter weighted risk. "
+               "These checks do not guarantee safety in the real plant. UNVERIFIED is a best guess; ABSTAIN proposes no fix.")
+
+    st.subheader("4 · Reveal the simulated outcome")
+    if st.checkbox("Reveal hidden-plant outcome", key=f"reveal_{seed}_{idx}"):
+        st.write(f'**Your trial:** true simulated failure risk {selected["true_risk"]:.1%}; '
+                 f'{"success" if selected["success"] else "target missed"}; '
+                 f'{"made it worse" if selected["harm"] else "no measured harm"}.')
+        st.write(f'**Engine recommendation:** true simulated failure risk {rec["p_fail"]:.1%}; '
+                 f'{"success" if rec["success"] else "target missed"}. '
+                 f'**Doing nothing:** {rec["p_nothing"]:.1%}.')
+        st.caption("Success = risk ≤15%. Harm = more than 5 percentage points worse than doing nothing. Outcomes use hidden-plant Monte Carlo estimates.")
+        with st.expander("All methods on this incident"):
+            rows = [{"Method": NAMES.get(r["policy"], r["policy"]), "Verdict": r["kind"],
+                     "Fix": str(r["fix"]), "True risk": r["p_fail"], "Success": r["success"],
+                     "Harm": r["harm"], "Fix cost": r["fix_cost"]} for r in case["policies"]]
+            st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    st.caption(f'Evaluation commit: {case["evaluation_commit"][:12]}. Prepared replay; interactive controls select precomputed interventions.')
+
+
+def scoreboard(root):
+    rounds = {"Corrected · seeds 300–399": "corrected_summary.json",
+              "Historical · seeds 200–299 (pre-fix)": "historical_200-299_summary.json",
+              "Historical · seeds 0–99 (pre-fix)": "historical_0-99_summary.json"}
+    available = {k: v for k, v in rounds.items() if (root / v).exists()}
+    if not available:
+        st.info("Benchmark summaries are being prepared.")
+        return
+    label = st.selectbox("Benchmark round", list(available))
+    report = read(root, available[label])
+    counts = report["counts"]
+    st.write(f'{counts["eligible"]} oracle-feasible incidents from {counts["seeds"]} seeds · '
+             f'{counts["skipped"]} without dangerous incidents · {counts["oracle_infeasible"]} without an oracle fix · '
+             f'{counts["errors"]} policy errors')
+    st.caption("Simulated plant, paired seeds and noise. Results below condition on an oracle fix existing. Raw files retain excluded incidents. Different rounds use different seeds and cannot isolate the effect of the fix.")
+    if label.startswith("Historical"):
+        st.warning("Historical pre-fix behavior: margin increases were not revalidated. Model risk fields may refer to the smaller action. These results are preserved for transparency.")
+    rows = []
+    for p, r in report["summary"].items():
+        rows.append({"Method": NAMES.get(p, p), "n": r["n"], "Success": r["success"], "Harm": r["harm"],
+                     "True risk": r["p_fail"], "Fix cost": r["fix_cost"], "Total cost": r["total_cost"],
+                     "Verified coverage": r["verified_coverage"], "Verified success": r["verified_success"],
+                     "Best guesses": r["best_guess_n"], "Errors": r["errors"],
+                     "Abstentions": r["abstain_n"], "Action coverage": r["action_coverage"]})
+    st.dataframe(pd.DataFrame(rows).round(3), hide_index=True, width="stretch")
+    st.caption("Verified coverage counts causal DECIDE outputs, not real-world safety. Single-graph checks use only the selected graph. "
+               "Oracle and predict-then-optimise have no comparable causal verification status. Best guesses are included in overall success. Costs are illustrative units.")
+    st.subheader("Does the observed difference hold up?")
+    comparisons = [{"Comparison": k, "Difference": v["mean"], "95% interval": f'[{v["lo"]:+.3f}, {v["hi"]:+.3f}]',
+                    "Excludes zero": v["lo"] > 0 or v["hi"] < 0} for k, v in report["paired"].items()]
+    st.dataframe(pd.DataFrame(comparisons), hide_index=True, width="stretch")
+    st.caption("Paired percentile bootstrap, 2,000 resamples. An interval including zero does not establish superiority. Lower observed harm can still be reported as a descriptive result.")
+    with st.expander("Model calibration and measured performance"):
+        if label.startswith("Historical"):
+            st.write("Historical calibration is omitted because model estimates may be stale.")
+        else:
+            cal = [{"Method": NAMES.get(p, p), "Verdict": k, "n": c["n"], "Mean absolute risk error": c["mae"],
+                    "Bias (predicted − true)": c["bias_predicted_minus_true"]}
+                   for p, kinds in report["calibration"].items() for k, c in kinds.items()]
+            st.dataframe(pd.DataFrame(cal).round(3), hide_index=True, width="stretch")
+            bins = [{"Method": NAMES.get(p, p), "Verdict": k, **b}
+                    for p, kinds in report["calibration"].items() for k, c in kinds.items() for b in c["bins"]]
+            st.dataframe(pd.DataFrame(bins).round(3), hide_index=True, width="stretch")
+            st.caption("Model versus estimated hidden-plant risk, split by verdict. Failed probes are excluded from conditional final-risk calibration, retained in outcome scoring. Negative bias means overconfidence.")
+        perf = [{"Method": NAMES.get(p, p), **v} for p, v in report["performance"].items()]
+        if perf:
+            st.dataframe(pd.DataFrame(perf).round(3), hide_index=True, width="stretch")
+            st.write(f'Preparation median: {report["preparation_median_s"]:.2f} s. '
+                     f'Largest worker lifetime peak RSS: {report["worker_peak_rss_mb"]:.0f} MB.')
+        st.caption("Recommendation timing excludes discovery and hidden-plant scoring; probe execution is included. Six concurrent workers affect latency. "
+                   "RSS includes discovery/scoring and can span multiple seeds; it is not per-policy memory. Oracle and correlational recommendation timings were not instrumented.")
