@@ -1,0 +1,136 @@
+{
+  "status": "completed",
+  "dataset": "NASA C-MAPSS FD001 simulated turbofan degradation",
+  "evidence_scope": "External simulator predictive validation, not field measurements or counterfactual intervention evidence",
+  "run_at_utc": "2026-12-03T10:06:59.629245+00:00",
+  "protocol": "docs/cmapss-protocol.md",
+  "protocol_sha256": "19d0070402488c27989e76c3e6c56c7c251f1166953efef115ab1750ca0e9412",
+  "implementation_sha256": "97172ef5de59bf97bf538b9bd8f20f6ad71c209a77489fb4fbf9d3ae510d1588",
+  "source_urls": {
+    "nasa_catalog": "https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data",
+    "nasa_pcoe": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
+    "nasa_download": "https://data.nasa.gov/docs/legacy/CMAPSSData.zip?download=1",
+    "nasa_linked_phm_download": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip"
+  },
+  "dataset_sha256": {
+    "CMAPSSData.zip": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f",
+    "train_FD001.txt": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+    "test_FD001.txt": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+    "RUL_FD001.txt": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca",
+    "readme.txt": "4f5270554b775c67e73aff383c5436fd329d6e4cc3d3a116913276fae511269b"
+  },
+  "versions": {
+    "python": "3.12.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.9.1"
+  },
+  "configuration": {
+    "horizon_cycles": 30,
+    "history_window_cycles": 5,
+    "early_reference_cycles": 20,
+    "ridge_alpha": 1.0,
+    "logistic_C": 1.0,
+    "class_weight": "balanced",
+    "threshold": 0.5,
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "random_state": 0,
+    "test_tuning": false
+  },
+  "samples": {
+    "train_engines": 100,
+    "test_engines": 100,
+    "train_cycles": 20631,
+    "test_cycles": 13096,
+    "train_endpoints": 18731,
+    "test_endpoints": 100,
+    "early_reference_rows": 2000,
+    "train_class_counts": {
+      "0": 15631,
+      "1": 3100
+    },
+    "test_class_counts": {
+      "0": 75,
+      "1": 25
+    },
+    "train_positive_prevalence": 0.16550104105493565,
+    "test_positive_prevalence": 0.25,
+    "engine_overlap": 0
+  },
+  "boundaries": [
+    "NASA simulation, not field measurements",
+    "Prediction only; no intervention outcomes",
+    "One operating condition and HPC degradation only",
+    "Early-life training reference is not verified healthy",
+    "Observational ridge relationships are not identified causal mechanisms",
+    "100 independent test endpoints; correlated training endpoints and unequal engine weights",
+    "All training endpoints differ in distribution from official truncated test endpoints",
+    "Balanced class weights can distort probability calibration",
+    "No hyperparameter or threshold tuning on test"
+  ],
+  "warnings": [],
+  "models": {
+    "age_only": {
+      "feature_count": 1,
+      "n": 100,
+      "class_counts": {
+        "0": 75,
+        "1": 25
+      },
+      "positive_prevalence": 0.25,
+      "auroc": 0.7973333333333333,
+      "balanced_accuracy": 0.7066666666666667,
+      "brier_score": 0.18265846430771793,
+      "threshold": 0.5,
+      "confusion": {
+        "tn": 55,
+        "fp": 20,
+        "fn": 8,
+        "tp": 17
+      }
+    },
+    "raw_sensor": {
+      "feature_count": 25,
+      "n": 100,
+      "class_counts": {
+        "0": 75,
+        "1": 25
+      },
+      "positive_prevalence": 0.25,
+      "auroc": 0.9808,
+      "balanced_accuracy": 0.8933333333333333,
+      "brier_score": 0.05384361621926818,
+      "threshold": 0.5,
+      "confusion": {
+        "tn": 71,
+        "fp": 4,
+        "fn": 4,
+        "tp": 21
+      }
+    },
+    "mechanism_residual": {
+      "feature_count": 25,
+      "n": 100,
+      "class_counts": {
+        "0": 75,
+        "1": 25
+      },
+      "positive_prevalence": 0.25,
+      "auroc": 0.9802666666666666,
+      "balanced_accuracy": 0.8933333333333333,
+      "brier_score": 0.05366690927584255,
+      "threshold": 0.5,
+      "confusion": {
+        "tn": 71,
+        "fp": 4,
+        "fn": 4,
+        "tp": 21
+      }
+    }
+  },
+  "predictions": {
+    "file": "results\\cmapss_external_predictions.csv",
+    "sha256": "69520843939a5309f3e80bc7b3dee8849407e125a2046907f2c1de1100b38dd9"
+  }
+}

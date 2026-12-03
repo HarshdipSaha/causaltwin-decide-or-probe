@@ -1,0 +1,39 @@
+{
+  "commit": "7d0d0faa1124acd7e9d9589f468bf30262aea4ed",
+  "started_utc": "2026-12-03T10:06:34.574862+00:00",
+  "cfg": {
+    "max_w": 0.02,
+    "max_worst": 0.05,
+    "M": 64,
+    "net": true,
+    "temper": 0.05,
+    "ar_lik": false,
+    "probe_temper": 1.0,
+    "min_evsi": 0.3,
+    "margin": 0.25
+  },
+  "model_version": "cooling-positive-ordered-v2",
+  "command": [
+    "H:\\augsepthacks\\PAID SPEC HACK\\.venv\\Scripts\\python.exe",
+    "-u",
+    "-m",
+    "causaltwin.bench",
+    "--seeds",
+    "500-699",
+    "--jobs",
+    "4",
+    "--policies",
+    "oracle,correlational,single_random,single_map,single_map_probes,zero_probe_robust,random_probes_robust,dop,matched_map_probes",
+    "--out",
+    "H:\\augsepthacks\\PAID SPEC HACK\\results\\confirmation_500-699.json"
+  ],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "tigramite": "5.2.10.1",
+    "psutil": "7.2.2"
+  }
+}
