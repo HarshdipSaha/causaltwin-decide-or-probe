@@ -16,7 +16,7 @@ PCTS = np.arange(1, 31)           # fix step grid: 1..30 % of range
 L_FAIL = 30.0                     # cost units per unit failure probability
 LOGC = -0.5 * np.log(2 * np.pi)
 CFG = {"max_w": 0.02, "max_worst": 0.05, "M": 64, "net": True, "temper": 0.05,
-       "ar_lik": False, "probe_temper": 1.0, "min_evsi": 0.3, "margin": 0.0}   # frozen after dev grid on seeds 1000-1031 (docs/spec.md §5)
+       "ar_lik": False, "probe_temper": 1.0, "min_evsi": 0.3, "margin": 0.25}   # margin chosen on dev seeds 1032-1099   # frozen after dev grid on seeds 1000-1031 (docs/spec.md §5)
 
 
 # ---------------------------------------------------------------------------------------- structure

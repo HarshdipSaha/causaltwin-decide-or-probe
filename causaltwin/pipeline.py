@@ -161,10 +161,13 @@ def robust_policy(prep, seed, name="dop", probes_mode="evsi", pi=None, weights0=
     rng = np.random.default_rng(seed + 4242)
     trace = []
     dec = None
+    p_model_nothing = None
     for k in range(max_probes + 1):
         h_rem = HORIZON - elapsed
         P = pfail_matrix(worlds, A[-TAU:], CANDS, h_rem, seed=seed)
         dec = decide(worlds, W, P, CANDS)
+        if p_model_nothing is None:
+            p_model_nothing = float(W @ P[:, 0])
         trace.append({"weights": W.round(3).tolist(), "decision": dec.kind})
         if dec.kind == "DECIDE" or k == max_probes:
             break
@@ -190,7 +193,8 @@ def robust_policy(prep, seed, name="dop", probes_mode="evsi", pi=None, weights0=
     fix = dec.fix if dec else None
     return _result(prep, name, seed, fix, dec.kind if dec else "NONE", hist, elapsed, probes, failed, pcost,
                    {"k_ok": dec.k_ok if dec else 0, "n_worlds": len(worlds), "p_worst": dec.p_worst if dec else 1.0,
-                    "w_max": float(W.max()), "trace": trace})
+                    "w_max": float(W.max()), "trace": trace, "p_model_nothing": p_model_nothing,
+                    "p_model_after": float(dec.p_weighted) if dec else None})
 
 
 def single_policy(prep, seed, name="single_random", probes=0):
