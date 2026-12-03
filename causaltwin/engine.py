@@ -46,26 +46,8 @@ def oracle_graph(p):
 
 def discover(df, alpha=0.01, tau_max=TAU):
     """PCMCI+ (tigramite, ParCorr). Returns (directed, undirected, lag_edges) over logged variables."""
-    import tigramite.data_processing as pp
-    from tigramite.independence_tests.parcorr import ParCorr
-    from tigramite.pcmci import PCMCI
-    data = df[NODES].values.astype(float)
-    pcmci = PCMCI(dataframe=pp.DataFrame(data, var_names=NODES), cond_ind_test=ParCorr(significance="analytic"), verbosity=0)
-    res = pcmci.run_pcmciplus(tau_min=0, tau_max=tau_max, pc_alpha=alpha)
-    g = res["graph"]
-    directed, undirected, lag = set(), set(), set()
-    n = len(NODES)
-    for i in range(n):
-        for j in range(n):
-            for tau in range(tau_max + 1):
-                s = g[i, j, tau]
-                if tau > 0 and s in ("-->", "-?>"):
-                    lag.add(((NODES[i], tau), (NODES[j], 0)))
-                elif tau == 0 and i != j:
-                    if s == "-->":
-                        directed.add(((NODES[i], 0), (NODES[j], 0)))
-                    elif s in ("o-o", "x-x"):
-                        undirected.add(frozenset(((NODES[i], 0), (NODES[j], 0))))
+    from .discovery import discover_numeric
+    directed, undirected, lag = discover_numeric(df[NODES], alpha=alpha, tau_max=tau_max)
     for nm in NODES:
         lag.add(((nm, 1), (nm, 0)))
     directed, undirected = with_background(directed, undirected)

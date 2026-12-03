@@ -1,0 +1,701 @@
+{
+  "protocol": "docs\\discovery-scaling-protocol.md",
+  "protocol_sha256": "b7c1dd242de49fee244d3b3ac032e69898eb530227ddc70543fb009f9932d884",
+  "started_at_utc": "2026-12-03T09:56:51.828350+00:00",
+  "status": "complete",
+  "settings": {
+    "sensor_counts": [
+      9,
+      25,
+      50,
+      100
+    ],
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "retained_rows": 1500,
+    "burn_in_rows": 300,
+    "self_coefficient": 0.5,
+    "ring_cross_coefficient": 0.3,
+    "noise": "independent standard normal",
+    "initialization": "zeros",
+    "rng": "numpy.default_rng",
+    "tau_min": 0,
+    "tau_max": 1,
+    "pc_alpha": 0.01,
+    "algorithm": "PCMCI+",
+    "conditional_independence": "ParCorr analytic",
+    "injected_edges": false,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1"
+    },
+    "replicate_wall_timeout_seconds": 180,
+    "rss_poll_interval_seconds": 0.05,
+    "memory_cap_bytes": null,
+    "parallel_replicates": 1,
+    "run_pcmciplus_effective_options": {
+      "selected_links": null,
+      "link_assumptions": null,
+      "tau_min": 0,
+      "tau_max": 1,
+      "pc_alpha": 0.01,
+      "contemp_collider_rule": "majority",
+      "conflict_resolution": true,
+      "reset_lagged_links": false,
+      "max_conds_dim": null,
+      "max_combinations": 1,
+      "max_conds_py": null,
+      "max_conds_px": null,
+      "max_conds_px_lagged": null,
+      "fdr_method": "none"
+    }
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "logical_cpu_count": 12,
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "tigramite": "5.2.10.1",
+      "psutil": "7.2.2"
+    }
+  },
+  "scheduling_note": "Sequential discovery children scheduled before parent six-worker intervention benchmark; host utilization sampled, exclusive CPU access not guaranteed.",
+  "scope": "Synthetic fully observed stationary linear VAR only; no field-data accuracy or whole-application 100-sensor support claim.",
+  "replicates": [
+    {
+      "sensor_count": 9,
+      "seed": 11,
+      "worker_wall_seconds": 2.484358199988492,
+      "sampled_peak_rss_bytes": 4329472,
+      "host_cpu_percent_mean": 18.53061224489796,
+      "host_cpu_percent_max": 38.9,
+      "peak_rss_method": "max of sampled RSS and child OS high-water RSS",
+      "exit_code": 0,
+      "status": "ok",
+      "discovery_seconds": 1.3917664000036893,
+      "worker_peak_rss_bytes": 144502784,
+      "worker_peak_method": "Windows peak working set",
+      "cross_lag1": {
+        "true_positive": 9,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "self_lag1": {
+        "true_positive": 9,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "contemporaneous_directed_edges": 0,
+      "contemporaneous_undirected_adjacencies": 1,
+      "contemporaneous_false_adjacencies": 1,
+      "peak_rss_bytes": 144502784,
+      "peak_rss_is_lower_bound": false
+    },
+    {
+      "sensor_count": 9,
+      "seed": 23,
+      "worker_wall_seconds": 2.387973199991393,
+      "sampled_peak_rss_bytes": 4399104,
+      "host_cpu_percent_mean": 20.948936170212757,
+      "host_cpu_percent_max": 54.9,
+      "peak_rss_method": "max of sampled RSS and child OS high-water RSS",
+      "exit_code": 0,
+      "status": "ok",
+      "discovery_seconds": 1.3083290999929886,
+      "worker_peak_rss_bytes": 145313792,
+      "worker_peak_method": "Windows peak working set",
+      "cross_lag1": {
+        "true_positive": 9,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "self_lag1": {
+        "true_positive": 9,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "contemporaneous_directed_edges": 0,
+      "contemporaneous_undirected_adjacencies": 0,
+      "contemporaneous_false_adjacencies": 0,
+      "peak_rss_bytes": 145313792,
+      "peak_rss_is_lower_bound": false
+    },
+    {
+      "sensor_count": 9,
+      "seed": 37,
+      "worker_wall_seconds": 2.3900111999973888,
+      "sampled_peak_rss_bytes": 4395008,
+      "host_cpu_percent_mean": 16.27446808510638,
+      "host_cpu_percent_max": 42.9,
+      "peak_rss_method": "max of sampled RSS and child OS high-water RSS",
+      "exit_code": 0,
+      "status": "ok",
+      "discovery_seconds": 1.3101490999979433,
+      "worker_peak_rss_bytes": 144936960,
+      "worker_peak_method": "Windows peak working set",
+      "cross_lag1": {
+        "true_positive": 9,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "self_lag1": {
+        "true_positive": 9,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "contemporaneous_directed_edges": 0,
+      "contemporaneous_undirected_adjacencies": 0,
+      "contemporaneous_false_adjacencies": 0,
+      "peak_rss_bytes": 144936960,
+      "peak_rss_is_lower_bound": false
+    },
+    {
+      "sensor_count": 25,
+      "seed": 11,
+      "worker_wall_seconds": 3.4473087999940617,
+      "sampled_peak_rss_bytes": 4325376,
+      "host_cpu_percent_mean": 21.232352941176476,
+      "host_cpu_percent_max": 69.0,
+      "peak_rss_method": "max of sampled RSS and child OS high-water RSS",
+      "exit_code": 0,
+      "status": "ok",
+      "discovery_seconds": 2.345456799987005,
+      "worker_peak_rss_bytes": 147218432,
+      "worker_peak_method": "Windows peak working set",
+      "cross_lag1": {
+        "true_positive": 25,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "self_lag1": {
+        "true_positive": 25,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "contemporaneous_directed_edges": 0,
+      "contemporaneous_undirected_adjacencies": 3,
+      "contemporaneous_false_adjacencies": 3,
+      "peak_rss_bytes": 147218432,
+      "peak_rss_is_lower_bound": false
+    },
+    {
+      "sensor_count": 25,
+      "seed": 23,
+      "worker_wall_seconds": 3.39065539999865,
+      "sampled_peak_rss_bytes": 4395008,
+      "host_cpu_percent_mean": 18.238805970149254,
+      "host_cpu_percent_max": 81.6,
+      "peak_rss_method": "max of sampled RSS and child OS high-water RSS",
+      "exit_code": 0,
+      "status": "ok",
+      "discovery_seconds": 2.2397694000101183,
+      "worker_peak_rss_bytes": 147505152,
+      "worker_peak_method": "Windows peak working set",
+      "cross_lag1": {
+        "true_positive": 25,
+        "false_positive": 1,
+        "false_negative": 0,
+        "precision": 0.9615384615384616,
+        "recall": 1.0
+      },
+      "self_lag1": {
+        "true_positive": 25,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "contemporaneous_directed_edges": 0,
+      "contemporaneous_undirected_adjacencies": 4,
+      "contemporaneous_false_adjacencies": 4,
+      "peak_rss_bytes": 147505152,
+      "peak_rss_is_lower_bound": false
+    },
+    {
+      "sensor_count": 25,
+      "seed": 37,
+      "worker_wall_seconds": 3.342646200006129,
+      "sampled_peak_rss_bytes": 4632576,
+      "host_cpu_percent_mean": 16.665151515151514,
+      "host_cpu_percent_max": 66.7,
+      "peak_rss_method": "max of sampled RSS and child OS high-water RSS",
+      "exit_code": 0,
+      "status": "ok",
+      "discovery_seconds": 2.2418668000027537,
+      "worker_peak_rss_bytes": 147767296,
+      "worker_peak_method": "Windows peak working set",
+      "cross_lag1": {
+        "true_positive": 25,
+        "false_positive": 3,
+        "false_negative": 0,
+        "precision": 0.8928571428571429,
+        "recall": 1.0
+      },
+      "self_lag1": {
+        "true_positive": 25,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "contemporaneous_directed_edges": 0,
+      "contemporaneous_undirected_adjacencies": 2,
+      "contemporaneous_false_adjacencies": 2,
+      "peak_rss_bytes": 147767296,
+      "peak_rss_is_lower_bound": false
+    },
+    {
+      "sensor_count": 50,
+      "seed": 11,
+      "worker_wall_seconds": 7.0858088999957545,
+      "sampled_peak_rss_bytes": 4399104,
+      "host_cpu_percent_mean": 22.22571428571429,
+      "host_cpu_percent_max": 78.9,
+      "peak_rss_method": "max of sampled RSS and child OS high-water RSS",
+      "exit_code": 0,
+      "status": "ok",
+      "discovery_seconds": 5.962325200001942,
+      "worker_peak_rss_bytes": 154775552,
+      "worker_peak_method": "Windows peak working set",
+      "cross_lag1": {
+        "true_positive": 50,
+        "false_positive": 4,
+        "false_negative": 0,
+        "precision": 0.9259259259259259,
+        "recall": 1.0
+      },
+      "self_lag1": {
+        "true_positive": 50,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "contemporaneous_directed_edges": 2,
+      "contemporaneous_undirected_adjacencies": 14,
+      "contemporaneous_false_adjacencies": 16,
+      "peak_rss_bytes": 154775552,
+      "peak_rss_is_lower_bound": false
+    },
+    {
+      "sensor_count": 50,
+      "seed": 23,
+      "worker_wall_seconds": 6.774773800003459,
+      "sampled_peak_rss_bytes": 4325376,
+      "host_cpu_percent_mean": 19.974626865671638,
+      "host_cpu_percent_max": 73.5,
+      "peak_rss_method": "max of sampled RSS and child OS high-water RSS",
+      "exit_code": 0,
+      "status": "ok",
+      "discovery_seconds": 5.702150700002676,
+      "worker_peak_rss_bytes": 155332608,
+      "worker_peak_method": "Windows peak working set",
+      "cross_lag1": {
+        "true_positive": 50,
+        "false_positive": 6,
+        "false_negative": 0,
+        "precision": 0.8928571428571429,
+        "recall": 1.0
+      },
+      "self_lag1": {
+        "true_positive": 50,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "contemporaneous_directed_edges": 1,
+      "contemporaneous_undirected_adjacencies": 13,
+      "contemporaneous_false_adjacencies": 14,
+      "peak_rss_bytes": 155332608,
+      "peak_rss_is_lower_bound": false
+    },
+    {
+      "sensor_count": 50,
+      "seed": 37,
+      "worker_wall_seconds": 6.4716780000017025,
+      "sampled_peak_rss_bytes": 4329472,
+      "host_cpu_percent_mean": 18.176562500000003,
+      "host_cpu_percent_max": 58.3,
+      "peak_rss_method": "max of sampled RSS and child OS high-water RSS",
+      "exit_code": 0,
+      "status": "ok",
+      "discovery_seconds": 5.368658299994422,
+      "worker_peak_rss_bytes": 154542080,
+      "worker_peak_method": "Windows peak working set",
+      "cross_lag1": {
+        "true_positive": 50,
+        "false_positive": 2,
+        "false_negative": 0,
+        "precision": 0.9615384615384616,
+        "recall": 1.0
+      },
+      "self_lag1": {
+        "true_positive": 50,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "contemporaneous_directed_edges": 1,
+      "contemporaneous_undirected_adjacencies": 11,
+      "contemporaneous_false_adjacencies": 12,
+      "peak_rss_bytes": 154542080,
+      "peak_rss_is_lower_bound": false
+    },
+    {
+      "sensor_count": 100,
+      "seed": 11,
+      "worker_wall_seconds": 21.997657400002936,
+      "sampled_peak_rss_bytes": 4325376,
+      "host_cpu_percent_mean": 20.567816091954022,
+      "host_cpu_percent_max": 91.7,
+      "peak_rss_method": "max of sampled RSS and child OS high-water RSS",
+      "exit_code": 0,
+      "status": "ok",
+      "discovery_seconds": 20.931445399997756,
+      "worker_peak_rss_bytes": 181788672,
+      "worker_peak_method": "Windows peak working set",
+      "cross_lag1": {
+        "true_positive": 100,
+        "false_positive": 14,
+        "false_negative": 0,
+        "precision": 0.8771929824561403,
+        "recall": 1.0
+      },
+      "self_lag1": {
+        "true_positive": 100,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "contemporaneous_directed_edges": 8,
+      "contemporaneous_undirected_adjacencies": 35,
+      "contemporaneous_false_adjacencies": 43,
+      "peak_rss_bytes": 181788672,
+      "peak_rss_is_lower_bound": false
+    },
+    {
+      "sensor_count": 100,
+      "seed": 23,
+      "worker_wall_seconds": 22.46108660000027,
+      "sampled_peak_rss_bytes": 4435968,
+      "host_cpu_percent_mean": 18.97117117117117,
+      "host_cpu_percent_max": 100.0,
+      "peak_rss_method": "max of sampled RSS and child OS high-water RSS",
+      "exit_code": 0,
+      "status": "ok",
+      "discovery_seconds": 21.373215400002664,
+      "worker_peak_rss_bytes": 181682176,
+      "worker_peak_method": "Windows peak working set",
+      "cross_lag1": {
+        "true_positive": 100,
+        "false_positive": 15,
+        "false_negative": 0,
+        "precision": 0.8695652173913043,
+        "recall": 1.0
+      },
+      "self_lag1": {
+        "true_positive": 100,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "contemporaneous_directed_edges": 8,
+      "contemporaneous_undirected_adjacencies": 35,
+      "contemporaneous_false_adjacencies": 43,
+      "peak_rss_bytes": 181682176,
+      "peak_rss_is_lower_bound": false
+    },
+    {
+      "sensor_count": 100,
+      "seed": 37,
+      "worker_wall_seconds": 24.11292610000237,
+      "sampled_peak_rss_bytes": 4325376,
+      "host_cpu_percent_mean": 26.19936974789916,
+      "host_cpu_percent_max": 100.0,
+      "peak_rss_method": "max of sampled RSS and child OS high-water RSS",
+      "exit_code": 0,
+      "status": "ok",
+      "discovery_seconds": 22.933239999998477,
+      "worker_peak_rss_bytes": 181833728,
+      "worker_peak_method": "Windows peak working set",
+      "cross_lag1": {
+        "true_positive": 100,
+        "false_positive": 18,
+        "false_negative": 0,
+        "precision": 0.847457627118644,
+        "recall": 1.0
+      },
+      "self_lag1": {
+        "true_positive": 100,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "contemporaneous_directed_edges": 6,
+      "contemporaneous_undirected_adjacencies": 41,
+      "contemporaneous_false_adjacencies": 47,
+      "peak_rss_bytes": 181833728,
+      "peak_rss_is_lower_bound": false
+    }
+  ],
+  "summaries": [
+    {
+      "sensor_count": 9,
+      "planned_replicates": 3,
+      "attempted_replicates": 3,
+      "completed_replicates": 3,
+      "timeouts": 0,
+      "errors": 0,
+      "discovery_seconds": {
+        "mean": 1.3367481999982072,
+        "min": 1.3083290999929886,
+        "max": 1.3917664000036893,
+        "defined_replicates": 3
+      },
+      "worker_wall_seconds": {
+        "mean": 2.4207808666590913,
+        "min": 2.387973199991393,
+        "max": 2.484358199988492,
+        "defined_replicates": 3
+      },
+      "peak_rss_bytes": {
+        "mean": 144917845.33333334,
+        "min": 144502784,
+        "max": 145313792,
+        "defined_replicates": 3
+      },
+      "contemporaneous_false_adjacencies": {
+        "mean": 0.3333333333333333,
+        "min": 0,
+        "max": 1,
+        "defined_replicates": 3
+      },
+      "cross_lag1.precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      },
+      "cross_lag1.recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      },
+      "self_lag1.precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      },
+      "self_lag1.recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      }
+    },
+    {
+      "sensor_count": 25,
+      "planned_replicates": 3,
+      "attempted_replicates": 3,
+      "completed_replicates": 3,
+      "timeouts": 0,
+      "errors": 0,
+      "discovery_seconds": {
+        "mean": 2.2756976666666255,
+        "min": 2.2397694000101183,
+        "max": 2.345456799987005,
+        "defined_replicates": 3
+      },
+      "worker_wall_seconds": {
+        "mean": 3.3935367999996138,
+        "min": 3.342646200006129,
+        "max": 3.4473087999940617,
+        "defined_replicates": 3
+      },
+      "peak_rss_bytes": {
+        "mean": 147496960.0,
+        "min": 147218432,
+        "max": 147767296,
+        "defined_replicates": 3
+      },
+      "contemporaneous_false_adjacencies": {
+        "mean": 3.0,
+        "min": 2,
+        "max": 4,
+        "defined_replicates": 3
+      },
+      "cross_lag1.precision": {
+        "mean": 0.9514652014652015,
+        "min": 0.8928571428571429,
+        "max": 1.0,
+        "defined_replicates": 3
+      },
+      "cross_lag1.recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      },
+      "self_lag1.precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      },
+      "self_lag1.recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      }
+    },
+    {
+      "sensor_count": 50,
+      "planned_replicates": 3,
+      "attempted_replicates": 3,
+      "completed_replicates": 3,
+      "timeouts": 0,
+      "errors": 0,
+      "discovery_seconds": {
+        "mean": 5.67771139999968,
+        "min": 5.368658299994422,
+        "max": 5.962325200001942,
+        "defined_replicates": 3
+      },
+      "worker_wall_seconds": {
+        "mean": 6.777420233333639,
+        "min": 6.4716780000017025,
+        "max": 7.0858088999957545,
+        "defined_replicates": 3
+      },
+      "peak_rss_bytes": {
+        "mean": 154883413.33333334,
+        "min": 154542080,
+        "max": 155332608,
+        "defined_replicates": 3
+      },
+      "contemporaneous_false_adjacencies": {
+        "mean": 14.0,
+        "min": 12,
+        "max": 16,
+        "defined_replicates": 3
+      },
+      "cross_lag1.precision": {
+        "mean": 0.9267738434405102,
+        "min": 0.8928571428571429,
+        "max": 0.9615384615384616,
+        "defined_replicates": 3
+      },
+      "cross_lag1.recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      },
+      "self_lag1.precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      },
+      "self_lag1.recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      }
+    },
+    {
+      "sensor_count": 100,
+      "planned_replicates": 3,
+      "attempted_replicates": 3,
+      "completed_replicates": 3,
+      "timeouts": 0,
+      "errors": 0,
+      "discovery_seconds": {
+        "mean": 21.745966933332966,
+        "min": 20.931445399997756,
+        "max": 22.933239999998477,
+        "defined_replicates": 3
+      },
+      "worker_wall_seconds": {
+        "mean": 22.857223366668524,
+        "min": 21.997657400002936,
+        "max": 24.11292610000237,
+        "defined_replicates": 3
+      },
+      "peak_rss_bytes": {
+        "mean": 181768192.0,
+        "min": 181682176,
+        "max": 181833728,
+        "defined_replicates": 3
+      },
+      "contemporaneous_false_adjacencies": {
+        "mean": 44.333333333333336,
+        "min": 43,
+        "max": 47,
+        "defined_replicates": 3
+      },
+      "cross_lag1.precision": {
+        "mean": 0.8647386089886963,
+        "min": 0.847457627118644,
+        "max": 0.8771929824561403,
+        "defined_replicates": 3
+      },
+      "cross_lag1.recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      },
+      "self_lag1.precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      },
+      "self_lag1.recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "defined_replicates": 3
+      }
+    }
+  ],
+  "finished_at_utc": "2026-12-03T09:58:38.233437+00:00",
+  "reporting_note": "Installed PCMCI+ default options expanded in metadata after execution; protocol, algorithm options, data, and outcomes unchanged."
+}

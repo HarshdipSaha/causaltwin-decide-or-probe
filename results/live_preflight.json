@@ -1,0 +1,33 @@
+{
+  "groq": {
+    "status": "ok",
+    "model": "openai/gpt-oss-120b",
+    "elapsed_s": 1.421
+  },
+  "jev": {
+    "status": "ok",
+    "model": "jev-1.13.0",
+    "answer": {
+      "done": {
+        "type": "noul",
+        "noul": 0.8
+      }
+    },
+    "elapsed_s": 0.556
+  },
+  "stats": {
+    "jev_calls": 1,
+    "jev_in": 302,
+    "jev_out": 20,
+    "jev_ms": [
+      443.03131103515625
+    ],
+    "groq_calls": 1,
+    "groq_in": 104,
+    "groq_out": 18,
+    "groq_ms": [
+      971.548318862915
+    ],
+    "cache_hits": 0
+  }
+}

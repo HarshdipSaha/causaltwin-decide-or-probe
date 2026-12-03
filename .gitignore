@@ -38,3 +38,5 @@ scripts_smoke*.py
 scripts_feas.py
 deck/demo/raw/
 node_modules/
+data/real/cmapss/
+results/live_cache/

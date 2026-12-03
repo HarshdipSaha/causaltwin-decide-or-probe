@@ -199,7 +199,34 @@ def robust_policy(prep, seed, name="dop", probes_mode="evsi", pi=None, weights0=
                    {"k_ok": dec.k_ok if dec else 0, "n_worlds": len(worlds), "p_worst": dec.p_worst if dec else 1.0,
                     "w_max": float(W.max()), "trace": trace, "p_model_nothing": p_model_nothing,
                     "p_model_after": float(dec.p_weighted) if dec else None,
+                    "applied_probes": [list(p) for p in probes],
                     "recommendation_s": perf_counter() - started})
+
+
+def matched_probe_map(prep, seed, source):
+    """Analysis control: MAP final decision after exactly the source policy's experiments.
+
+    Uses the same full world family, measured paths, noise indices, elapsed time and probe
+    cost. This is not an independent probe planner and has no comparable standalone latency.
+    """
+    worlds=prep.worlds
+    W=np.array([w.weight for w in worlds])
+    A=prep.A.copy(); hist=plant_state(prep.sc)
+    used=[]; elapsed=0; failed=False; pcost=0.
+    for k,p in enumerate(source['applied_probes']):
+        pr=(p[0],float(p[1]),int(p[2]))
+        rows,hist,failed=run_probe_on_plant(prep.sc,hist,pr,seed,k)
+        W=apply_posterior(worlds,W,A,rows,pr[0])
+        A=np.vstack([A,rows]); elapsed+=pr[2]; used.append(pr); pcost+=_probe_cost(pr)
+        if failed: break
+    wi=int(np.argmax(W))
+    P=pfail_matrix([worlds[wi]],A[-TAU:],CANDS,HORIZON-elapsed,seed=seed)
+    dec=decide([worlds[wi]],np.array([1.]),P,CANDS)
+    return _result(prep,'matched_map_probes',seed,dec.fix,dec.kind,hist,elapsed,used,failed,pcost,
+        {'p_model_nothing':float(P[0,0]),'p_model_after':float(dec.p_weighted),'p_worst':float(dec.p_worst),
+         'selected_world':worlds[wi].name,'matched_source_policy':source['policy'],
+         'applied_probes':[list(p) for p in used],
+         'runtime_scope':'Shares source probe planner; standalone recommendation latency not reported.'})
 
 
 def single_policy(prep, seed, name="single_random", probes=0, cands=None):

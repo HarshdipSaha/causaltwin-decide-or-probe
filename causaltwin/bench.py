@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .pipeline import (correlational_policy, oracle_policy, prepare_cached, robust_policy, single_policy)
+from .pipeline import (correlational_policy, matched_probe_map, oracle_policy, prepare_cached, robust_policy, single_policy)
 from .plant import make_scenario
 
 POLICIES = ["oracle", "correlational", "single_random", "single_map", "single_map_probes", "dop", "random_probes_robust",
@@ -65,6 +65,12 @@ def run_seed(seed, policies=POLICIES, use_oracle=False, cfg=None):
         from .engine import fix_candidates
         return robust_policy(prep, seed, "legacy_robust", "none", cands=fix_candidates(None, sign_both=True))
     fns.update({"legacy_single_map": legacy_map, "legacy_robust": legacy_robust})
+    def matched():
+        source=next((r for r in out['rows'] if r.get('policy')=='dop' and 'error' not in r),None)
+        if source is None:
+            source=robust_policy(prep,seed,'dop','evsi')
+        return matched_probe_map(prep,seed,source)
+    fns['matched_map_probes']=matched
     for rd in ("keyword", "groq", "jev", "true", "jev_wrong25", "jev_wrong50"):
         fns[f"dop_note_{rd}"] = (lambda rd=rd: robust_policy(prep, seed, f"dop_note_{rd}", "evsi", pi=notes_ctx["pis"][rd]))
     fns["zero_note_true"] = lambda: robust_policy(prep, seed, "zero_note_true", "none", pi=notes_ctx["pis"]["true"])
@@ -121,7 +127,9 @@ def summarise(results, policies=POLICIES + NOTE_POLICIES):
     return summ
 
 
-def paired_ci(results, a, b, key, n_boot=2000, seed=0):
+def paired_ci(results, a, b, key, n_boot=2000, seed=0, confidence=.95):
+    if not 0 < confidence < 1:
+        raise ValueError('confidence must lie between zero and one')
     rows = {}
     for res in results:
         if res.get("skipped") or not res.get("oracle_feasible"):
@@ -134,7 +142,8 @@ def paired_ci(results, a, b, key, n_boot=2000, seed=0):
         return None
     rng = np.random.default_rng(seed)
     bs = [v[rng.integers(0, len(v), len(v))].mean() for _ in range(n_boot)]
-    return {"mean": float(v.mean()), "lo": float(np.percentile(bs, 2.5)), "hi": float(np.percentile(bs, 97.5)), "n": len(v)}
+    tail=(1-confidence)*50
+    return {"mean": float(v.mean()), "lo": float(np.percentile(bs, tail)), "hi": float(np.percentile(bs, 100-tail)), "n": len(v)}
 
 
 def main():

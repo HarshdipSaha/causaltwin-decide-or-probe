@@ -38,8 +38,11 @@ def build_report(results):
     paired = {}
     for a, b in [("zero_probe_robust", "single_random"), ("zero_probe_robust", "single_map"),
                  ("zero_probe_robust", "legacy_robust"), ("single_map", "legacy_single_map"),
-                 ("dop", "zero_probe_robust"), ("dop_note_jev", "dop")]:
-        for metric in ("success", "harm", "p_fail", "fix_cost"):
+                 ("dop", "zero_probe_robust"), ("dop", "single_map"),
+                 ("dop", "random_probes_robust"), ("dop", "single_map_probes"),
+                 ("dop", "matched_map_probes"), ("dop_note_jev", "dop"),
+                 ("dop_note_groq", "dop"), ("dop_note_keyword", "dop"), ("dop_note_true", "dop")]:
+        for metric in ("success", "harm", "p_fail", "fix_cost", "total_cost", "probe_min"):
             ci = paired_ci(results, a, b, metric)
             if ci:
                 paired[f"{a} - {b} [{metric}]"] = ci
