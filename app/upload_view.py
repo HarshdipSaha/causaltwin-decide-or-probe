@@ -9,6 +9,7 @@ import streamlit as st
 
 from app.operator_view import LEVERS, VERDICTS
 from causaltwin.observed import MAX_ROWS, validate_logs
+from causaltwin.readiness import ANALYSIS_VERSION
 
 
 def uploaded_logs(root):
@@ -51,7 +52,7 @@ def uploaded_logs(root):
     if frame['rk'].iloc[-1] > 6:
         st.warning("The last measured rack temperature already exceeds 32°C. A future-risk forecast cannot undo an existing threshold breach.")
     confirmed = st.checkbox("These logs use the cooling topology, one-minute cadence and units described above.")
-    digest = hashlib.sha256(raw).hexdigest()
+    digest = hashlib.sha256(raw + ANALYSIS_VERSION.encode()).hexdigest()
     if st.button("Discover and analyse these logs", type="primary", disabled=not confirmed):
         from causaltwin.observed import analyse_logs
         try:
@@ -68,20 +69,57 @@ def uploaded_logs(root):
     if not saved or saved['digest'] != digest:
         return
     result = saved['result']
+    st.subheader("Check the twin before trusting the change")
+    ready = result['readiness']
+    if ready['status']=='CHECKED':
+        st.info("Observed forecast checks passed · causal validity remains unverified")
+    else:
+        label={'OUT_OF_SUPPORT':'Outside observed operating range','LIMITED':'Evidence limited'}.get(ready['status'],ready['status'])
+        st.warning(f'Readiness: {label}. {ready["reason"]}')
+    st.caption(f'{result["training_rows"]} rows used for fitting; {result["withheld_rows"]} later rows reserved for forecast checks. '
+               'The model is not refitted on the reserved rows. Passing these checks is not an intervention-safety certificate.')
+    audit=result['audit']
+    if audit['available']:
+        c1,c2,c3=st.columns(3)
+        c1.metric("Held-out rack MAE",f'{audit["mae"]:.2f} °C')
+        c2.metric("Persistence baseline MAE",f'{audit["persistence_mae"]:.2f} °C')
+        c3.metric("Observed band coverage",f'{audit["empirical_pointwise_coverage"]:.0%}')
+        st.caption(f'{audit["windows"]} nonoverlapping {audit["horizon"]}-minute windows. Nominal pointwise bands: 90%. '
+                   'Heuristic review rule: at least 80% observed coverage and MAE no worse than persistence. '
+                   'Temporal dependence prevents treating these observations as independent certification trials.')
+        with st.expander("Inspect held-out forecasts and model limitations"):
+            series=audit['series']
+            st.line_chart(pd.DataFrame({label:np.array(series[key])+26 for label,key in
+                [('Observed','observed'),('Predicted mean','mean'),('Model lower band','lower'),('Model upper band','upper')]},
+                index=series['row']),x_label='Held-out row',y_label='Rack inlet °C')
+            st.write(audit['limitation'])
+    else:
+        st.caption('Forecast audit unavailable: '+audit['reason'])
+    support=result['support']
+    if support['context_outside_range']:
+        st.write('Current signals outside observed training ranges: '+', '.join(support['context_outside_range']))
+    st.caption(support['limitation'])
     st.write(f'{len(result["worlds"])} worlds fitted in {result["elapsed_s"]:.2f} s. '
-             f'Verdict: **{VERDICTS.get(result["kind"],result["kind"])}**.')
+             f'Verdict: **{"Numerical model checks passed" if result["kind"]=="DECIDE" else VERDICTS.get(result["kind"],result["kind"])}**.')
     st.caption(result['reason'])
     f = result['fix']
     st.write("No action recommended." if not f else f'Change {LEVERS[f[0]].lower()} by {f[1]:+.2f} cooling-effort units. '
              f'Model risk {result["model_risk"]:.1%}; worst checked world {result["worst_checked_risk"]:.1%}.')
     st.warning("Predictions are uncalibrated for this upload. Model checks do not establish operational safety. "
                "No hidden-plant outcome, fix success or harm measurement is available for uploaded data.")
+    st.caption(f'Original numerical verdict: {result["raw_model_kind"]}. '
+               f'{result["simulation_paths_per_world"]} simulated paths per world; Monte Carlo point estimates are not confidence guarantees.')
     c1,c2 = st.columns(2)
     lv = c1.selectbox("Trial lever",list(LEVERS),format_func=LEVERS.get)
     pct = c2.slider("Trial cooling increase (% of operating range)",1,30,10)
     trial = next(a for a in result['actions'] if a['fix'] and a['fix'][0]==lv and abs(a['fix'][1]-pct/100*12)<1e-8)
     baseline=result['actions'][0]
     st.write(f'Trial predicted risk: **{trial["risk"]:.1%}**; no-change model risk: **{baseline["risk"]:.1%}**.')
+    lo,hi=support['ranges'][lv]
+    command=float(frame.iloc[-1][lv]+trial['fix'][1])
+    if not lo <= command <= hi:
+        st.warning(f'Trial requires extrapolation: absolute {lv} setting {command:+.2f}, '
+                   f'observed training range [{lo:+.2f}, {hi:+.2f}]. Its predicted effect lacks observed range support.')
     st.line_chart(pd.DataFrame({'No change':np.array(baseline['forecast']['rk'])+26,
                                 'Trial change':np.array(trial['forecast']['rk'])+26,
                                 'Threshold':np.full(30,32)},index=range(1,31)),

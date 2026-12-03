@@ -50,8 +50,12 @@ def analyse_logs(frame):
                          fix_candidates, forced_for, rollout_world)
     from .pipeline import discover_stable
     from .plant import HORIZON, IDX, LEVERS
+    from .readiness import ANALYSIS_VERSION, audit_plan, forecast_audit, readiness, support_check
     started = perf_counter()
     frame = validate_logs(frame)
+    plan = audit_plan(frame)
+    train_end = plan['train_end']
+    training = frame.iloc[:train_end]
     A = frame[NODES].to_numpy(float)
     dep = frame['ev_deploy'].to_numpy(float) if 'ev_deploy' in frame else np.zeros(len(frame))
     tm = None
@@ -59,11 +63,12 @@ def analyse_logs(frame):
         tm = int(np.flatnonzero(frame['ev_maint'].to_numpy() == 1)[0])
         if tm < 200 or len(frame) - tm < 200:
             raise ValueError("Need at least 200 rows before and after maintenance to fit both regimes.")
-    pre = np.arange(TAU, tm) if tm is not None else np.arange(TAU, len(A))
-    post = np.arange(tm + 10, len(A)) if tm is not None else pre
-    d, u, lag = discover_stable(frame)
+    pre = np.arange(TAU, tm) if tm is not None else np.arange(TAU, train_end)
+    post = np.arange(tm + 10, train_end) if tm is not None else pre
+    d, u, lag = discover_stable(training)
     worlds = build_worlds(d, u, lag, A, dep, pre, post, seed=0)
     weights = np.array([w.weight for w in worlds])
+    audit = forecast_audit(worlds, weights, A, plan, M=CFG['M'])
     cands = fix_candidates(None)
     forced = forced_for(cands, {lv: A[-1, IDX[lv]] for lv in LEVERS})
     risks, weighted_forecasts = [], np.zeros((len(cands)+1, HORIZON, 4))
@@ -82,6 +87,12 @@ def analyse_logs(frame):
         dec = Decision('ABSTAIN',None,float(weights @ P[:,0]),float(P[checked,0].max()),
                        int((P[:,0] <= .15).sum()),len(worlds),0.0,[])
         reason = 'The no-change baseline already passes the model thresholds; no intervention is justified.'
+    support = support_check(training.iloc[post],frame.iloc[-1],dec.fix)
+    checked_readiness = readiness(audit,support)
+    raw_kind = dec.kind
+    if dec.kind == 'DECIDE' and checked_readiness['status'] != 'CHECKED':
+        dec.kind = 'UNVERIFIED'
+    reason += ' ' + checked_readiness['reason']
     actions = [{'fix': list(c) if c else None, 'risk': float(weights @ P[:,j]),
                 'worst': float(P[checked,j].max()), 'world_risks': P[:,j].tolist(),
                 'forecast': {v: weighted_forecasts[j,:,i].tolist() for i,v in enumerate(variables)}}
@@ -90,5 +101,8 @@ def analyse_logs(frame):
             'actions': actions, 'kind': dec.kind, 'fix': dec.fix,
             'model_risk': dec.p_weighted, 'worst_checked_risk': dec.p_worst, 'reason': reason,
             'maintenance_row': tm, 'elapsed_s': perf_counter()-started,
+            'raw_model_kind': raw_kind, 'training_rows': train_end, 'withheld_rows': len(frame)-train_end,
+            'analysis_version': ANALYSIS_VERSION, 'audit': audit, 'support': support,
+            'readiness': checked_readiness, 'simulation_paths_per_world': CFG['M'],
             'data_source': 'uploaded observations', 'ground_truth_available': False,
             'cfg': dict(CFG), 'min_world_weight': MIN_WORLD_WEIGHT}

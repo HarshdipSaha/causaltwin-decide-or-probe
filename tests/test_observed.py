@@ -58,3 +58,31 @@ def test_constant_maintenance_regime_is_rejected_before_fitting():
     frame.loc[200:,NODES] = 8.0
     with pytest.raises(ValueError,match='regime'):
         validate_logs(frame)
+
+
+def test_heldout_changes_do_not_enter_discovery_or_model_fitting(monkeypatch):
+    from causaltwin import pipeline, observed
+    from causaltwin.readiness import audit_plan
+    source=logs(900)
+    end=audit_plan(source)['train_end']
+    seen=[]
+    def discovery(df):
+        seen.append(df[NODES].to_numpy().copy())
+        return set(),set(),{((n,1),(n,0)) for n in NODES}
+    monkeypatch.setattr(pipeline,'discover_stable',discovery)
+    from causaltwin import engine
+    original=engine.fit_world
+    def prefix_only(w,A,dep,pre,post):
+        assert max(pre.max(),post.max()) < end
+        return original(w,A,dep,pre,post)
+    monkeypatch.setattr(engine,'fit_world',prefix_only)
+    a=observed.analyse_logs(source)
+    changed=source.copy()
+    changed.loc[end:,NODES]+=100
+    b=observed.analyse_logs(changed)
+    assert len(seen[0])==end
+    np.testing.assert_array_equal(seen[0],seen[1])
+    assert a['training_rows']==b['training_rows']==end
+    assert b['readiness']['status']=='OUT_OF_SUPPORT'
+    assert b['audit']['empirical_pointwise_coverage'] < .8
+    assert b['kind'] != 'DECIDE'
