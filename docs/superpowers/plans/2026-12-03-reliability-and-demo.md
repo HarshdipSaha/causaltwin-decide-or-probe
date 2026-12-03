@@ -32,3 +32,14 @@ and claim no conformal or causal validity guarantee.
    simulated example CSV and live computation. No real operator-review claim or fabricated audio.
 8. Update README/deck, run checks, review, and push separate commits. No new synthetic seeds
    are needed for this upload-only change; benchmark outcomes remain exactly as published.
+
+Completed: research note with 2024?2026 primary sources; chronological audit and final-action
+support warning shipped at 626ab80; cloud rolling-module contract fixed at 942541d.
+53 tests pass, including leakage, mixture weighting, short/maintenance records, post-margin
+support and downgrade behavior. Playwright passed the actual CSV upload, malformed input,
+JSON export and 390px layout on both local and public app. Fixed diagnostic results preserve
+0.73?C MAE vs 0.89?C persistence, 85.3% nominal-band coverage; +8?C shift drops coverage to
+1.7%. These are synthetic checks, not intervention outcome improvements. The actual public
+walkthrough is 84.4 seconds, silent/captioned, and its MP4 frames were inspected. All frozen
+benchmark raw files and engine policy code remain unchanged. Real operator feedback and
+submission portal/hosting preparation remain external tasks.

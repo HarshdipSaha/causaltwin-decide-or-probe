@@ -22,6 +22,34 @@ Thermal coefficient bounds were tested and **rejected** after a validation regre
 development batches and all variants remain in `results/dev_signed_*.json`. We did not add
 datasets just to increase a count, or claim that another team's simulator is comparable.
 
+### New: check the twin before trusting the change
+
+Live uploads now reserve later time blocks **before** graph discovery and model fitting.
+The readiness panel reports held-out forecast MAE against persistence, observed coverage of
+nominal 90% model bands, and proposed settings/current context outside training ranges.
+Failed or unavailable audits and unsupported settings prevent a numerical DECIDE verdict
+from being displayed as model-verified. The original numerical verdict is retained in JSON.
+The model is not refitted on the reserved rows. A short record returns audit unavailable.
+
+These are heuristic observational model-criticism checks, **not causal certification or
+conformal guarantees**. They are motivated by [Causal Falsification of Digital Twins,
+JMLR 2026](https://jmlr.org/papers/v27/24-1752.html) and work on nonstationary time-series
+uncertainty. [Primary-source research and boundaries](docs/research-2026-12-03-reliability.md).
+The frozen intervention benchmark is unchanged; this feature does not claim higher fix success.
+
+
+## Fixed synthetic readiness checks
+
+Declared criteria were not tuned on these results. All cases use the downloadable simulated development log, not field intervention data.
+
+| Input | Forecast MAE | Persistence MAE | Band coverage | Readiness |
+|---|---|---|---|---|
+| example_simulated_csv | 0.73°C | 0.89°C | 85.3% | OUT_OF_SUPPORT |
+| same_csv_with_8C_heldout_shift | 5.54°C | 1.26°C | 1.7% | OUT_OF_SUPPORT |
+| short_400_row_prefix | n/a | n/a | n/a | LIMITED |
+
+Passing the forecast check does not override missing support. The nominal bands are model-dependent and the 80% review threshold is a declared heuristic. Full evidence: `results/readiness_checks.json`.
+
 ## Fresh frozen evaluation: cooling controls v2, seeds 400–499
 
 Frozen commit `08b44e3bc886`; model `cooling-positive-ordered-v2`. 100 seeds,
@@ -87,6 +115,11 @@ python deck/build_deck.py
 The one-shot runner refuses to overwrite its manifest or raw results. Exact versions and command
 are in `results/signed_manifest.json`. Reproduction is not a new unseen evaluation.
 Earlier artifacts remain unchanged. Rebuild earlier methods only from their recorded commits.
+
+
+## Recorded walkthrough
+
+[Watch or download the captioned walkthrough](deck/demo/CausalTwin_Walkthrough.mp4) (84 seconds). Recorded from the public app; silent with visible captions. Replay and example CSV are simulated, while CSV analysis runs live. [Transcript](deck/demo/walkthrough.md). Confirm the portal accepts the chosen hosting URL before submission.
 
 ## Remaining limits
 

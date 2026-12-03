@@ -36,3 +36,5 @@ deck/_render.ps1
 nohup.out
 scripts_smoke*.py
 scripts_feas.py
+deck/demo/raw/
+node_modules/

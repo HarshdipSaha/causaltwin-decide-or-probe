@@ -59,6 +59,21 @@ Thermal coefficient bounds were tested and **rejected** after a validation regre
 development batches and all variants remain in `results/dev_signed_*.json`. We did not add
 datasets just to increase a count, or claim that another team's simulator is comparable.
 
+### New: check the twin before trusting the change
+
+Live uploads now reserve later time blocks **before** graph discovery and model fitting.
+The readiness panel reports held-out forecast MAE against persistence, observed coverage of
+nominal 90% model bands, and proposed settings/current context outside training ranges.
+Failed or unavailable audits and unsupported settings prevent a numerical DECIDE verdict
+from being displayed as model-verified. The original numerical verdict is retained in JSON.
+The model is not refitted on the reserved rows. A short record returns audit unavailable.
+
+These are heuristic observational model-criticism checks, **not causal certification or
+conformal guarantees**. They are motivated by [Causal Falsification of Digital Twins,
+JMLR 2026](https://jmlr.org/papers/v27/24-1752.html) and work on nonstationary time-series
+uncertainty. [Primary-source research and boundaries](docs/research-2026-12-03-reliability.md).
+The frozen intervention benchmark is unchanged; this feature does not claim higher fix success.
+
 ## Fresh frozen evaluation: cooling controls v2, seeds 400–499
 
 Frozen commit `{manifest['commit'][:12]}`; model `{manifest['model_version']}`. {counts['seeds']} seeds,
@@ -137,6 +152,25 @@ performance claims for the v2 engine. Older rounds remain separately selectable 
     old=(ROOT/'README.md').read_text(encoding='utf-8')
     old=old[old.index('## What the engine checks'):]
     old=old.replace('python scripts/build_corrected_demo.py','python scripts/build_current_demo.py')
+    checks=load('readiness_checks.json') if (ROOT/'results/readiness_checks.json').exists() else None
+    if checks:
+        evidence=['\n## Fixed synthetic readiness checks\n',
+                  'Declared criteria were not tuned on these results. All cases use the downloadable simulated development log, not field intervention data.\n',
+                  '| Input | Forecast MAE | Persistence MAE | Band coverage | Readiness |',
+                  '|---|---|---|---|---|']
+        for case in checks['cases']:
+            a=case['audit']
+            mae=f'{a["mae"]:.2f}°C' if a['available'] else 'n/a'
+            base=f'{a["persistence_mae"]:.2f}°C' if a['available'] else 'n/a'
+            cov=f'{a["empirical_pointwise_coverage"]:.1%}' if a['available'] else 'n/a'
+            evidence.append(f'| {case["case"]} | {mae} | {base} | {cov} | {case["readiness"]["status"]} |')
+        evidence.append('\nPassing the forecast check does not override missing support. The nominal bands are model-dependent and the 80% review threshold is a declared heuristic. Full evidence: `results/readiness_checks.json`.\n')
+        current=current.replace('## Fresh frozen evaluation:', '\n'.join(evidence)+'\n## Fresh frozen evaluation:',1)
+    video=ROOT/'deck/demo/CausalTwin_Walkthrough.mp4'
+    if video.exists():
+        recording=json.loads((ROOT/'deck/demo/recording.json').read_text(encoding='utf-8'))
+        video_text=f'\n## Recorded walkthrough\n\n[Watch or download the captioned walkthrough](deck/demo/CausalTwin_Walkthrough.mp4) ({recording["scenes"][-1]["end"]:.0f} seconds). Recorded from the public app; silent with visible captions. Replay and example CSV are simulated, while CSV analysis runs live. [Transcript](deck/demo/walkthrough.md). Confirm the portal accepts the chosen hosting URL before submission.\n\n'
+        current=current.replace('## Remaining limits',video_text+'## Remaining limits',1)
     (ROOT/'README.md').write_text(current+old,encoding='utf-8')
     olddeck=(ROOT/'deck/content.md').read_text(encoding='utf-8')
     chunks=re.split(r'(?=## Slide \d+ \|)',olddeck)
@@ -187,6 +221,27 @@ performance claims for the v2 engine. Older rounds remain separately selectable 
     slide('Analyse supplied cooling logs in the cloud',['Validate the documented nine-sensor schema, cadence and units',
           'Discover graphs, fit rival worlds, predict interventions','No hidden simulator or external model API','Show no action when the baseline already passes checks',
           '1,906-row example is simulated; field outcomes are unknown'])
+    slide('Check the twin before trusting the change',[
+          'Hold out later blocks before discovery, coefficients, residuals and weights',
+          'Compare forecast MAE with persistence and inspect empirical model-band coverage',
+          'Flag context and final settings outside observed training ranges',
+          'Failed or unavailable checks downgrade numerical DECIDE to uncertain',
+          'Observational checks cannot certify intervention validity'],notes='Inspired by JMLR 2026 causal falsification and recent time-series uncertainty research. This is a heuristic audit, not either paper’s formal algorithm or guarantee. Benchmark methods/results unchanged.')
+    if checks:
+        base,shift,short=checks['cases']
+        slide('Fixed synthetic checks: warnings earn their place',[
+              f'Example: forecast MAE {base["audit"]["mae"]:.2f}°C vs persistence {base["audit"]["persistence_mae"]:.2f}°C',
+              f'Nominal 90% model bands: observed coverage {base["audit"]["empirical_pointwise_coverage"]:.1%}',
+              f'Injected +8°C shift: coverage {shift["audit"]["empirical_pointwise_coverage"]:.1%}; audit fails',
+              'Example action still lacks training-range support; no automatic green light',
+              '400-row record: insufficient held-out evidence'],notes='All examples are synthetic development-log fixtures; not a causal benchmark or real field trial. Criteria fixed before measurement. Source: results/readiness_checks.json.')
+    if video.exists():
+        slide('Recorded public-app walkthrough',[
+              f'{recording["scenes"][-1]["end"]:.0f}-second silent captioned browser recording',
+              'Simulated incident, counterexample, frozen scoreboard, live CSV analysis',
+              'Held-out audit, unsupported settings and downloadable evidence',
+              'Video: deck/demo/CausalTwin_Walkthrough.mp4',
+              'No fabricated voice, user review or intervention outcome'])
     slide('Limits and honest engineering',['Thermal coefficient bounds rejected after a development regression',
           'Risk estimates remain imperfect; no field safety claim','Operator feedback and field intervention trial still pending',
           'No sensor-scaling study or official competition ranking claimed'])

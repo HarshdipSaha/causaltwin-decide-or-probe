@@ -12,6 +12,8 @@ Tasks:
 3. Explain the difference between DECIDE, UNVERIFIED and ABSTAIN in their own words.
 4. State whether they would act, ask for evidence, or escalate, and why.
 5. Reveal the outcome. Identify where the model was wrong or overconfident.
+6. In Analyse logs, distinguish held-out forecast performance from support for a proposed
+   intervention. Explain why good forecast coverage can coexist with an out-of-range warning.
 
 Record time to understand the recommendation, task completion, misunderstandings,
 unprompted questions, and one requested change. Separate observations from interpretation.

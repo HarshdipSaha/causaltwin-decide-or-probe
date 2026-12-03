@@ -1,0 +1,17 @@
+{
+  "date_utc": "2026-12-03T09:35:24.110610+00:00",
+  "browser": "Chromium through the Playwright skill executor",
+  "target": "https://causaltwin-decide-or-probe.streamlit.app/",
+  "analysis_version": "chronological-readiness-v1",
+  "flows_passed": [
+    "five tabs without Streamlit exceptions",
+    "malformed CSV rejection",
+    "actual upload of example_cooling.csv",
+    "live discovery and chronological audit",
+    "JSON download with audit and no claimed field truth",
+    "390px mobile view without page overflow"
+  ],
+  "input_type": "public simulated development CSV, not private user data",
+  "local_check": "same flows passed at localhost:8510",
+  "raw_causal_benchmark_changed": false
+}

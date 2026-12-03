@@ -1,5 +1,11 @@
 # CausalTwin reliability research — 3 December 2026
 
+Implementation update: chronological forecast criticism and the marginal support gate below are
+now implemented in `causaltwin/readiness.py` and `causaltwin/observed.py`. The descriptions of
+"current local evidence" below refer to the pre-change research snapshot. The intervention
+benchmark remains unchanged. The implementation claims empirical diagnostics only, not any
+paper's formal guarantee. See `results/readiness_checks.json` for the fixed synthetic checks.
+
 Scope: four primary research sources from 2024–2026, a read-only public-repository check, and two feasible additions for this checkout. No external code was copied or executed, no benchmark was run, and the recommendations below are proposals rather than measured improvements.
 
 ## Current local evidence

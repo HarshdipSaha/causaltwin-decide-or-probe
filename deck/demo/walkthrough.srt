@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:05,061
+CausalTwin: decisions under uncertainty — simulated replay, then live CSV analysis
+
+2
+00:00:05,061 --> 00:00:10,136
+Try a cooling change: predictions update across rival explanations
+
+3
+00:00:10,136 --> 00:00:17,075
+Numerical checks are not a safety guarantee. Calibration limitations remain visible.
+
+4
+00:00:17,075 --> 00:00:23,184
+Reveal the simulated outcome only after reviewing the prediction
+
+5
+00:00:23,184 --> 00:00:30,246
+A disclosed failure case: the model can pass its own checks and still be wrong
+
+6
+00:00:30,246 --> 00:00:36,355
+Frozen paired evaluation: outcomes, cost and recommendation coverage; historical rounds preserved
+
+7
+00:00:36,355 --> 00:00:42,411
+Live computation from a supplied CSV. This downloadable example is explicitly simulated.
+
+8
+00:00:42,411 --> 00:00:54,096
+Running discovery and forecasts now, with later observations reserved before fitting
+
+9
+00:00:54,096 --> 00:01:01,282
+1,546 training rows; 360 held-out rows. Forecast checks and operating-range warnings are separate.
+
+10
+00:01:01,282 --> 00:01:08,357
+Observed forecast coverage can expose problems; it cannot certify an intervention effect
+
+11
+00:01:08,357 --> 00:01:14,409
+Unsupported trial settings are flagged rather than silently presented as trustworthy
+
+12
+00:01:14,409 --> 00:01:19,424
+Download the numerical verdict, held-out audit and support evidence as JSON
+
+13
+00:01:19,424 --> 00:01:24,430
+CausalTwin — live inputs, explicit uncertainty, reproducible evidence. No field-safety claim.

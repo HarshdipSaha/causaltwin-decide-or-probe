@@ -86,3 +86,28 @@ def test_heldout_changes_do_not_enter_discovery_or_model_fitting(monkeypatch):
     assert b['readiness']['status']=='OUT_OF_SUPPORT'
     assert b['audit']['empirical_pointwise_coverage'] < .8
     assert b['kind'] != 'DECIDE'
+
+
+@pytest.mark.parametrize('at_range_edge',[False,True])
+def test_numerical_decide_is_downgraded_when_readiness_lacks_evidence(monkeypatch,at_range_edge):
+    from causaltwin import engine,pipeline,observed
+    from causaltwin.plant import IDX
+    source=logs(400)
+    if at_range_edge:
+        for lv in ['u_chw','u_pump','u_air']:
+            source.loc[399,lv]=source[lv].max()
+    monkeypatch.setattr(pipeline,'discover_stable',lambda df:(set(),set(),{((n,1),(n,0)) for n in NODES}))
+    def predicted_paths(w,last,H,forced=None,M=64,seed=0,n_cand=1):
+        paths=np.zeros((n_cand,M,H,len(NODES)))
+        paths[0,:,:,IDX['rk']]=7 # numerical model considers doing nothing risky
+        return paths
+    monkeypatch.setattr(engine,'rollout_world',predicted_paths)
+    out=observed.analyse_logs(source)
+    assert out['raw_model_kind']=='DECIDE'
+    assert out['kind']=='UNVERIFIED'
+    if at_range_edge:
+        assert out['readiness']['status']=='OUT_OF_SUPPORT'
+        assert out['support']['absolute_command']==pytest.approx(source.iloc[-1][out['fix'][0]]+out['fix'][1])
+        assert not out['support']['command_within_range']
+    else:
+        assert out['readiness']['status']=='LIMITED'

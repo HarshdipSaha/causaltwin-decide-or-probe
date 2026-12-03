@@ -128,14 +128,38 @@ NOTES:
 - 1,906-row example is simulated; field outcomes are unknown
 NOTES:
 
-## Slide 17 | bullets | Limits and honest engineering
+## Slide 17 | bullets | Check the twin before trusting the change
+- Hold out later blocks before discovery, coefficients, residuals and weights
+- Compare forecast MAE with persistence and inspect empirical model-band coverage
+- Flag context and final settings outside observed training ranges
+- Failed or unavailable checks downgrade numerical DECIDE to uncertain
+- Observational checks cannot certify intervention validity
+NOTES: Inspired by JMLR 2026 causal falsification and recent time-series uncertainty research. This is a heuristic audit, not either paper’s formal algorithm or guarantee. Benchmark methods/results unchanged.
+
+## Slide 18 | bullets | Fixed synthetic checks: warnings earn their place
+- Example: forecast MAE 0.73°C vs persistence 0.89°C
+- Nominal 90% model bands: observed coverage 85.3%
+- Injected +8°C shift: coverage 1.7%; audit fails
+- Example action still lacks training-range support; no automatic green light
+- 400-row record: insufficient held-out evidence
+NOTES: All examples are synthetic development-log fixtures; not a causal benchmark or real field trial. Criteria fixed before measurement. Source: results/readiness_checks.json.
+
+## Slide 19 | bullets | Recorded public-app walkthrough
+- 84-second silent captioned browser recording
+- Simulated incident, counterexample, frozen scoreboard, live CSV analysis
+- Held-out audit, unsupported settings and downloadable evidence
+- Video: deck/demo/CausalTwin_Walkthrough.mp4
+- No fabricated voice, user review or intervention outcome
+NOTES:
+
+## Slide 20 | bullets | Limits and honest engineering
 - Thermal coefficient bounds rejected after a development regression
 - Risk estimates remain imperfect; no field safety claim
 - Operator feedback and field intervention trial still pending
 - No sensor-scaling study or official competition ranking claimed
 NOTES:
 
-## Slide 18 | bullets | Reproduce and inspect
+## Slide 21 | bullets | Reproduce and inspect
 - Demo: causaltwin-decide-or-probe.streamlit.app
 - Repo: github.com/HarshdipSaha/causaltwin-decide-or-probe
 - python -m pytest -q

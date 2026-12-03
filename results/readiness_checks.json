@@ -1,0 +1,111 @@
+{
+  "analysis_version": "chronological-readiness-v1",
+  "commit": "626ab80d773945634e5c4e3ae046e3388202eecb",
+  "source": "data/example_cooling.csv",
+  "source_sha256": "d4e8e1c4ad4d5437db6a794c117852353d3729dd9beb4b0e2c863a58b536ca0e",
+  "data_type": "synthetic development-log checks, not new causal benchmark evidence",
+  "criteria_tuned_on_results": false,
+  "cases": [
+    {
+      "case": "example_simulated_csv",
+      "rows": 1906,
+      "training_rows": 1546,
+      "withheld_rows": 360,
+      "readiness": {
+        "status": "OUT_OF_SUPPORT",
+        "reason": "Current context or proposed absolute lever setting lies outside observed training ranges."
+      },
+      "raw_model_kind": "UNVERIFIED",
+      "final_kind": "UNVERIFIED",
+      "context_outside_range": [
+        "load",
+        "u_chw",
+        "u_pump",
+        "u_air",
+        "s_chw",
+        "s_pump",
+        "s_air",
+        "fn"
+      ],
+      "command_within_range": false,
+      "audit": {
+        "available": true,
+        "status": "CHECKED",
+        "train_rows": 1546,
+        "windows": 12,
+        "horizon": 30,
+        "observations": 360,
+        "mae": 0.7274686390007787,
+        "persistence_mae": 0.8862878944444443,
+        "nominal_pointwise_coverage": 0.9,
+        "empirical_pointwise_coverage": 0.8527777777777777,
+        "mean_band_width": 2.8235159393385985,
+        "criteria": "Heuristic: coverage >=80% and MAE no worse than last-value persistence.",
+        "limitation": "Temporally dependent observational forecasts; no calibrated hypothesis test, conformal guarantee or intervention validation."
+      },
+      "elapsed_s": 9.820687300001737
+    },
+    {
+      "case": "same_csv_with_8C_heldout_shift",
+      "rows": 1906,
+      "training_rows": 1546,
+      "withheld_rows": 360,
+      "readiness": {
+        "status": "OUT_OF_SUPPORT",
+        "reason": "Current context or proposed absolute lever setting lies outside observed training ranges."
+      },
+      "raw_model_kind": "ABSTAIN",
+      "final_kind": "ABSTAIN",
+      "context_outside_range": [
+        "load",
+        "u_chw",
+        "u_pump",
+        "u_air",
+        "s_chw",
+        "s_pump",
+        "s_air",
+        "fn",
+        "rk"
+      ],
+      "command_within_range": true,
+      "audit": {
+        "available": true,
+        "status": "LIMITED",
+        "train_rows": 1546,
+        "windows": 12,
+        "horizon": 30,
+        "observations": 360,
+        "mae": 5.544129261222889,
+        "persistence_mae": 1.2580435,
+        "nominal_pointwise_coverage": 0.9,
+        "empirical_pointwise_coverage": 0.016666666666666666,
+        "mean_band_width": 2.8235165520938663,
+        "criteria": "Heuristic: coverage >=80% and MAE no worse than last-value persistence.",
+        "limitation": "Temporally dependent observational forecasts; no calibrated hypothesis test, conformal guarantee or intervention validation."
+      },
+      "elapsed_s": 11.298190900008194
+    },
+    {
+      "case": "short_400_row_prefix",
+      "rows": 400,
+      "training_rows": 400,
+      "withheld_rows": 0,
+      "readiness": {
+        "status": "LIMITED",
+        "reason": "Insufficient observations for 400 training rows and four held-out windows."
+      },
+      "raw_model_kind": "ABSTAIN",
+      "final_kind": "ABSTAIN",
+      "context_outside_range": [],
+      "command_within_range": true,
+      "audit": {
+        "available": false,
+        "status": "UNAVAILABLE",
+        "reason": "Insufficient observations for 400 training rows and four held-out windows.",
+        "windows": 0
+      },
+      "elapsed_s": 7.513120100004016
+    }
+  ],
+  "claim_boundary": "Forecast criticism and marginal support checks cannot establish causal validity or real intervention safety."
+}
