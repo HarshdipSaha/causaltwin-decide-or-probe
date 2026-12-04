@@ -5,6 +5,38 @@ SNH'26 · AI · SNH-AI-01 · Harshdip Saha
 **[Open the app](https://causaltwin-decide-or-probe.streamlit.app/)** · [Live-input guide](docs/live-input.md) ·
 [Frozen v2 protocol](docs/signed-evaluation-protocol.md) · [Operator review](docs/operator-review.md)
 
+## Independent test of the next reading
+
+The **Act, observe, correct** tab includes a matched test on Farama’s
+Gymnasium CartPole. Each pair starts from the same state, applies the same
+opening push and has the same two follow-up choices. Only the reading arm
+receives the pole’s angular velocity at the checkpoint. Both then use the
+same full-state recovery controller. The protocol also compares a blind
+controller that uses the true simulator and the hidden-rate prior, a policy
+given the pre-push rate and a shuffled-reading control.
+
+On **1,024 frozen stressed starts**, failure fell from **662/1,024 (64.6%)**
+to **501/1,024 (48.9%)** with the checkpoint reading. That is **15.7 percentage
+points lower** (paired 95% interval, 13.5–18.0 points lower), with **161 rescues
+and zero worsened outcomes**. The informed blind policy failed on 673 starts.
+For seed **80002**, both policies open left. The blind controller then chooses
+right and fails at step 8. The reading controller chooses left and balances
+through step 60.
+
+The shorter four-step hold also showed a reduction, from 296 failures to 86.
+Under default starts with the eight-step hold, neither force direction recovered
+any episode. The older rate matched the new rate on failure in both stressed
+cohorts. This experiment supports the value of restoring a missing rate
+measurement in the declared task. It leaves the value of measurement timing
+and transfer to physical cooling systems open.
+
+Replay the first rescue directly with the pinned simulator:
+`python scripts/replay_checkpoint_intervention.py`. Add `--seed` to select
+another frozen case. Install the optional simulator with
+`pip install -r requirements-external.txt`. See the [protocol](docs/checkpoint-reading-protocol.md),
+[source freeze](results/checkpoint_reading_freeze.json), and
+[paired outcomes](results/checkpoint_reading_fresh.json).
+
 ## Commissioned Decide-or-Probe
 
 This separate controller learns how actuators respond from randomized
