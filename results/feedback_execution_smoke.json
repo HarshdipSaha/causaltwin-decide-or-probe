@@ -1,0 +1,917 @@
+[
+  {
+    "seed": 41000,
+    "stratum": "low_ambiguity",
+    "rows": [
+      {
+        "policy": "guarded",
+        "seed": 41000,
+        "version": "act-observe-correct-evaluation-v1",
+        "horizon": 30,
+        "elapsed": 2,
+        "initial_fix": [
+          "u_pump",
+          2.88,
+          1.44
+        ],
+        "final_fix": [
+          "u_pump",
+          2.88,
+          1.44
+        ],
+        "original_base": {
+          "u_chw": -0.05044021008532077,
+          "u_pump": -0.19250964388908526,
+          "u_air": -0.06688338446203784
+        },
+        "initial_forced_absolute": {
+          "u_pump": 2.6874903561109145
+        },
+        "final_forced_absolute": {
+          "u_pump": 2.6874903561109145
+        },
+        "changed": false,
+        "kind": "KEEP_INCUMBENT",
+        "failed_prefix": false,
+        "p_fail": 0.0,
+        "realized_failure": false,
+        "empirical_continuation_mc_upper": 0.04572970233076244,
+        "initial_cost": 1.44,
+        "final_cost": 1.44,
+        "prefix_cost": 0.096,
+        "continuation_cost": 1.344,
+        "total_cost": 1.4400000000000002,
+        "action_coverage": true,
+        "final_action_coverage": true,
+        "model_risk": 0.0,
+        "model_absolute_risk_limited": true,
+        "model_guard_passed": false,
+        "model_risk_difference_upper": 0.02609930065814396,
+        "correction": {
+          "version": "act-observe-correct-v1",
+          "fix": [
+            "u_pump",
+            2.88,
+            1.44
+          ],
+          "selected_fix": [
+            "u_pump",
+            2.88,
+            1.44
+          ],
+          "candidate_fix": [
+            "u_chw",
+            0.96,
+            0.8
+          ],
+          "incumbent_fix": [
+            "u_pump",
+            2.88,
+            1.44
+          ],
+          "changed": false,
+          "kind": "KEEP_INCUMBENT",
+          "model_risk": 0.0,
+          "incumbent_model_risk": 0.0,
+          "candidate_model_risk": 0.003971639021518143,
+          "model_risk_difference_upper": 0.02609930065814396,
+          "model_utility_gain_lower": -0.18564568641098544,
+          "model_guard_passed": false,
+          "world_point_no_harm": true,
+          "model_absolute_risk_limited": true,
+          "validation_samples": 1024,
+          "posterior": [
+            0.10294010384340796,
+            0.10222007711919956,
+            0.10155815001737693,
+            0.10084604331940603,
+            0.09895086713170977,
+            0.0982633725695477,
+            0.09762057245561769,
+            0.09694067485578177,
+            0.03336712399738942,
+            0.03325297115695211,
+            0.03352075703661932,
+            0.03356092846241438,
+            0.0334791790172888,
+            0.0334791790172888
+          ],
+          "absolute_commands": {
+            "u_pump": 2.6874903561109145
+          },
+          "reason": "Retained the exact incumbent; no sufficiently supported correction.",
+          "confidence_scope": "Selected-pair fitted-mixture Monte Carlo bound only; no model-error, causal, whole-policy or field safety guarantee.",
+          "backup_status": "MODEL_RISK_WITHIN_TARGET"
+        },
+        "transcript": [
+          {
+            "forced_absolute": {
+              "u_pump": 2.6874903561109145
+            },
+            "duration": 2,
+            "observations": [
+              [
+                2.8086448215483504,
+                -0.07438414713489469,
+                2.6874903561109145,
+                -0.11077879947823244,
+                1.41076854946244,
+                1.4543139370655096,
+                0.7006990856415807,
+                1.667535655043492,
+                4.170383790279062
+              ],
+              [
+                2.318592251872194,
+                -0.0474954408241749,
+                2.6874903561109145,
+                -0.1325363582158224,
+                1.2213246011180665,
+                -1.9308120910937085,
+                0.8491981990030602,
+                1.1397047943903744,
+                4.308977756691483
+              ]
+            ],
+            "prefix_failed": false,
+            "execution_seed": 4100123701
+          }
+        ],
+        "execution_and_scoring_s": 0.34646140001132153,
+        "uncertainty_scope": "Model guard is relative to a fitted-world mixture; empirical continuation MC bound is conditional on this observed prefix. Neither is a field-safety guarantee.",
+        "branch": 0,
+        "harm": false,
+        "success": true
+      },
+      {
+        "policy": "unguarded",
+        "seed": 41000,
+        "version": "act-observe-correct-evaluation-v1",
+        "horizon": 30,
+        "elapsed": 2,
+        "initial_fix": [
+          "u_pump",
+          2.88,
+          1.44
+        ],
+        "final_fix": [
+          "u_chw",
+          0.96,
+          0.8
+        ],
+        "original_base": {
+          "u_chw": -0.05044021008532077,
+          "u_pump": -0.19250964388908526,
+          "u_air": -0.06688338446203784
+        },
+        "initial_forced_absolute": {
+          "u_pump": 2.6874903561109145
+        },
+        "final_forced_absolute": {
+          "u_chw": 0.9095597899146792
+        },
+        "changed": true,
+        "kind": "UNGUARDED",
+        "failed_prefix": false,
+        "p_fail": 0.140625,
+        "realized_failure": false,
+        "empirical_continuation_mc_upper": 0.23256644607030164,
+        "initial_cost": 1.44,
+        "final_cost": 0.8,
+        "prefix_cost": 0.096,
+        "continuation_cost": 0.7466666666666667,
+        "total_cost": 0.8426666666666667,
+        "action_coverage": true,
+        "final_action_coverage": true,
+        "model_risk": 0.003971639021518143,
+        "model_absolute_risk_limited": true,
+        "model_guard_passed": false,
+        "model_risk_difference_upper": 0.02609930065814396,
+        "correction": {
+          "version": "act-observe-correct-v1",
+          "fix": [
+            "u_chw",
+            0.96,
+            0.8
+          ],
+          "selected_fix": [
+            "u_chw",
+            0.96,
+            0.8
+          ],
+          "candidate_fix": [
+            "u_chw",
+            0.96,
+            0.8
+          ],
+          "incumbent_fix": [
+            "u_pump",
+            2.88,
+            1.44
+          ],
+          "changed": true,
+          "kind": "UNGUARDED",
+          "model_risk": 0.003971639021518143,
+          "incumbent_model_risk": 0.0,
+          "candidate_model_risk": 0.003971639021518143,
+          "model_risk_difference_upper": 0.02609930065814396,
+          "model_utility_gain_lower": -0.18564568641098544,
+          "model_guard_passed": false,
+          "world_point_no_harm": true,
+          "model_absolute_risk_limited": true,
+          "validation_samples": 1024,
+          "posterior": [
+            0.10294010384340796,
+            0.10222007711919956,
+            0.10155815001737693,
+            0.10084604331940603,
+            0.09895086713170977,
+            0.0982633725695477,
+            0.09762057245561769,
+            0.09694067485578177,
+            0.03336712399738942,
+            0.03325297115695211,
+            0.03352075703661932,
+            0.03356092846241438,
+            0.0334791790172888,
+            0.0334791790172888
+          ],
+          "absolute_commands": {
+            "u_chw": 0.9095597899146792
+          },
+          "reason": "Unfiltered checkpoint model choice, provided as an ablation.",
+          "confidence_scope": "Selected-pair fitted-mixture Monte Carlo bound only; no model-error, causal, whole-policy or field safety guarantee.",
+          "backup_status": "MODEL_RISK_WITHIN_TARGET"
+        },
+        "transcript": [
+          {
+            "forced_absolute": {
+              "u_pump": 2.6874903561109145
+            },
+            "duration": 2,
+            "observations": [
+              [
+                2.8086448215483504,
+                -0.07438414713489469,
+                2.6874903561109145,
+                -0.11077879947823244,
+                1.41076854946244,
+                1.4543139370655096,
+                0.7006990856415807,
+                1.667535655043492,
+                4.170383790279062
+              ],
+              [
+                2.318592251872194,
+                -0.0474954408241749,
+                2.6874903561109145,
+                -0.1325363582158224,
+                1.2213246011180665,
+                -1.9308120910937085,
+                0.8491981990030602,
+                1.1397047943903744,
+                4.308977756691483
+              ]
+            ],
+            "prefix_failed": false,
+            "execution_seed": 4100123701
+          }
+        ],
+        "execution_and_scoring_s": 0.3768092999816872,
+        "uncertainty_scope": "Model guard is relative to a fitted-world mixture; empirical continuation MC bound is conditional on this observed prefix. Neither is a field-safety guarantee.",
+        "branch": 0,
+        "harm": false,
+        "success": true
+      },
+      {
+        "policy": "robust_immediate",
+        "seed": 41000,
+        "version": "act-observe-correct-evaluation-v1",
+        "horizon": 30,
+        "elapsed": 2,
+        "initial_fix": [
+          "u_pump",
+          2.88,
+          1.44
+        ],
+        "final_fix": [
+          "u_pump",
+          2.88,
+          1.44
+        ],
+        "original_base": {
+          "u_chw": -0.05044021008532077,
+          "u_pump": -0.19250964388908526,
+          "u_air": -0.06688338446203784
+        },
+        "initial_forced_absolute": {
+          "u_pump": 2.6874903561109145
+        },
+        "final_forced_absolute": {
+          "u_pump": 2.6874903561109145
+        },
+        "changed": false,
+        "kind": "CONTINUE_INCUMBENT",
+        "failed_prefix": false,
+        "p_fail": 0.0,
+        "realized_failure": false,
+        "empirical_continuation_mc_upper": 0.04572970233076244,
+        "initial_cost": 1.44,
+        "final_cost": 1.44,
+        "prefix_cost": 0.096,
+        "continuation_cost": 1.344,
+        "total_cost": 1.4400000000000002,
+        "action_coverage": true,
+        "final_action_coverage": true,
+        "model_risk": null,
+        "model_absolute_risk_limited": null,
+        "model_guard_passed": null,
+        "model_risk_difference_upper": null,
+        "correction": {},
+        "transcript": [
+          {
+            "forced_absolute": {
+              "u_pump": 2.6874903561109145
+            },
+            "duration": 2,
+            "observations": [
+              [
+                2.8086448215483504,
+                -0.07438414713489469,
+                2.6874903561109145,
+                -0.11077879947823244,
+                1.41076854946244,
+                1.4543139370655096,
+                0.7006990856415807,
+                1.667535655043492,
+                4.170383790279062
+              ],
+              [
+                2.318592251872194,
+                -0.0474954408241749,
+                2.6874903561109145,
+                -0.1325363582158224,
+                1.2213246011180665,
+                -1.9308120910937085,
+                0.8491981990030602,
+                1.1397047943903744,
+                4.308977756691483
+              ]
+            ],
+            "prefix_failed": false,
+            "execution_seed": 4100123701
+          }
+        ],
+        "execution_and_scoring_s": 0.004033899982459843,
+        "uncertainty_scope": "Model guard is relative to a fitted-world mixture; empirical continuation MC bound is conditional on this observed prefix. Neither is a field-safety guarantee.",
+        "branch": 0,
+        "harm": false,
+        "success": true
+      },
+      {
+        "policy": "engineering_pd",
+        "seed": 41000,
+        "version": "act-observe-correct-evaluation-v1",
+        "horizon": 30,
+        "elapsed": 2,
+        "initial_fix": [
+          "u_chw",
+          3.3600000000000003,
+          2.8000000000000003
+        ],
+        "final_fix": [
+          "u_chw",
+          3.5999999999999996,
+          3.0
+        ],
+        "original_base": {
+          "u_chw": -0.05044021008532077,
+          "u_pump": -0.19250964388908526,
+          "u_air": -0.06688338446203784
+        },
+        "initial_forced_absolute": {
+          "u_chw": 3.3095597899146796
+        },
+        "final_forced_absolute": {
+          "u_chw": 3.549559789914679
+        },
+        "changed": true,
+        "kind": "ENGINEERING_CORRECTION",
+        "failed_prefix": false,
+        "p_fail": 0.109375,
+        "realized_failure": false,
+        "empirical_continuation_mc_upper": 0.1956403996025778,
+        "initial_cost": 2.8000000000000003,
+        "final_cost": 3.0,
+        "prefix_cost": 0.18666666666666668,
+        "continuation_cost": 2.8,
+        "total_cost": 2.9866666666666664,
+        "action_coverage": true,
+        "final_action_coverage": true,
+        "model_risk": null,
+        "model_absolute_risk_limited": null,
+        "model_guard_passed": null,
+        "model_risk_difference_upper": null,
+        "correction": {},
+        "transcript": [
+          {
+            "forced_absolute": {
+              "u_chw": 3.3095597899146796
+            },
+            "duration": 2,
+            "observations": [
+              [
+                2.8086448215483504,
+                3.3095597899146796,
+                -0.18803969417790628,
+                -0.11077879947823244,
+                1.41076854946244,
+                1.4543139370655096,
+                0.7006990856415807,
+                1.667535655043492,
+                4.170383790279062
+              ],
+              [
+                2.318592251872194,
+                3.3095597899146796,
+                -0.13841987845858417,
+                -0.1325363582158224,
+                -3.946731948474945,
+                1.308383805433825,
+                0.8491981990030602,
+                1.1397047943903744,
+                4.308977756691483
+              ]
+            ],
+            "prefix_failed": false,
+            "execution_seed": 4100123701
+          }
+        ],
+        "execution_and_scoring_s": 0.0039061999996192753,
+        "uncertainty_scope": "Model guard is relative to a fitted-world mixture; empirical continuation MC bound is conditional on this observed prefix. Neither is a field-safety guarantee.",
+        "branch": 0,
+        "harm": false,
+        "success": true
+      },
+      {
+        "policy": "guarded",
+        "seed": 41000,
+        "version": "act-observe-correct-evaluation-v1",
+        "horizon": 30,
+        "elapsed": 2,
+        "initial_fix": [
+          "u_pump",
+          2.88,
+          1.44
+        ],
+        "final_fix": [
+          "u_pump",
+          2.88,
+          1.44
+        ],
+        "original_base": {
+          "u_chw": -0.05044021008532077,
+          "u_pump": -0.19250964388908526,
+          "u_air": -0.06688338446203784
+        },
+        "initial_forced_absolute": {
+          "u_pump": 2.6874903561109145
+        },
+        "final_forced_absolute": {
+          "u_pump": 2.6874903561109145
+        },
+        "changed": false,
+        "kind": "KEEP_INCUMBENT",
+        "failed_prefix": false,
+        "p_fail": 0.0,
+        "realized_failure": false,
+        "empirical_continuation_mc_upper": 0.04572970233076244,
+        "initial_cost": 1.44,
+        "final_cost": 1.44,
+        "prefix_cost": 0.096,
+        "continuation_cost": 1.344,
+        "total_cost": 1.4400000000000002,
+        "action_coverage": true,
+        "final_action_coverage": true,
+        "model_risk": 0.0,
+        "model_absolute_risk_limited": true,
+        "model_guard_passed": false,
+        "model_risk_difference_upper": 0.01682773292850932,
+        "correction": {
+          "version": "act-observe-correct-v1",
+          "fix": [
+            "u_pump",
+            2.88,
+            1.44
+          ],
+          "selected_fix": [
+            "u_pump",
+            2.88,
+            1.44
+          ],
+          "candidate_fix": [
+            "u_pump",
+            2.04,
+            1.02
+          ],
+          "incumbent_fix": [
+            "u_pump",
+            2.88,
+            1.44
+          ],
+          "changed": false,
+          "kind": "KEEP_INCUMBENT",
+          "model_risk": 0.0,
+          "incumbent_model_risk": 0.0,
+          "candidate_model_risk": 0.0,
+          "model_risk_difference_upper": 0.01682773292850932,
+          "model_utility_gain_lower": -0.11283198785527965,
+          "model_guard_passed": false,
+          "world_point_no_harm": true,
+          "model_absolute_risk_limited": true,
+          "validation_samples": 1024,
+          "posterior": [
+            0.10209435218266123,
+            0.10247589222920127,
+            0.10041545697144089,
+            0.10079018776784579,
+            0.0993073385080748,
+            0.09968108238018371,
+            0.09767463030920384,
+            0.09804171224096528,
+            0.03331746336911491,
+            0.03343289126207145,
+            0.03318857337193052,
+            0.03317218848931661,
+            0.033204115458994925,
+            0.033204115458994925
+          ],
+          "absolute_commands": {
+            "u_pump": 2.6874903561109145
+          },
+          "reason": "Retained the exact incumbent; no sufficiently supported correction.",
+          "confidence_scope": "Selected-pair fitted-mixture Monte Carlo bound only; no model-error, causal, whole-policy or field safety guarantee.",
+          "backup_status": "MODEL_RISK_WITHIN_TARGET"
+        },
+        "transcript": [
+          {
+            "forced_absolute": {
+              "u_pump": 2.6874903561109145
+            },
+            "duration": 2,
+            "observations": [
+              [
+                2.650899109812557,
+                -0.03398739928077278,
+                2.6874903561109145,
+                0.15700707488191165,
+                1.3664569668406856,
+                1.1502865741907315,
+                0.6363441333323836,
+                1.5559359129309436,
+                4.273002695494797
+              ],
+              [
+                2.765710233928583,
+                0.01104160694377634,
+                2.6874903561109145,
+                0.15161705845662193,
+                0.9281249240900544,
+                -2.0895363907904057,
+                1.1532667379716706,
+                1.6443661262106835,
+                4.511266974028132
+              ]
+            ],
+            "prefix_failed": false,
+            "execution_seed": 4100124710
+          }
+        ],
+        "execution_and_scoring_s": 0.3369032999908086,
+        "uncertainty_scope": "Model guard is relative to a fitted-world mixture; empirical continuation MC bound is conditional on this observed prefix. Neither is a field-safety guarantee.",
+        "branch": 1,
+        "harm": false,
+        "success": true
+      },
+      {
+        "policy": "unguarded",
+        "seed": 41000,
+        "version": "act-observe-correct-evaluation-v1",
+        "horizon": 30,
+        "elapsed": 2,
+        "initial_fix": [
+          "u_pump",
+          2.88,
+          1.44
+        ],
+        "final_fix": [
+          "u_pump",
+          2.04,
+          1.02
+        ],
+        "original_base": {
+          "u_chw": -0.05044021008532077,
+          "u_pump": -0.19250964388908526,
+          "u_air": -0.06688338446203784
+        },
+        "initial_forced_absolute": {
+          "u_pump": 2.6874903561109145
+        },
+        "final_forced_absolute": {
+          "u_pump": 1.8474903561109148
+        },
+        "changed": true,
+        "kind": "UNGUARDED",
+        "failed_prefix": false,
+        "p_fail": 0.015625,
+        "realized_failure": false,
+        "empirical_continuation_mc_upper": 0.07198975489470939,
+        "initial_cost": 1.44,
+        "final_cost": 1.02,
+        "prefix_cost": 0.096,
+        "continuation_cost": 0.9520000000000001,
+        "total_cost": 1.048,
+        "action_coverage": true,
+        "final_action_coverage": true,
+        "model_risk": 0.0,
+        "model_absolute_risk_limited": true,
+        "model_guard_passed": false,
+        "model_risk_difference_upper": 0.01682773292850932,
+        "correction": {
+          "version": "act-observe-correct-v1",
+          "fix": [
+            "u_pump",
+            2.04,
+            1.02
+          ],
+          "selected_fix": [
+            "u_pump",
+            2.04,
+            1.02
+          ],
+          "candidate_fix": [
+            "u_pump",
+            2.04,
+            1.02
+          ],
+          "incumbent_fix": [
+            "u_pump",
+            2.88,
+            1.44
+          ],
+          "changed": true,
+          "kind": "UNGUARDED",
+          "model_risk": 0.0,
+          "incumbent_model_risk": 0.0,
+          "candidate_model_risk": 0.0,
+          "model_risk_difference_upper": 0.01682773292850932,
+          "model_utility_gain_lower": -0.11283198785527965,
+          "model_guard_passed": false,
+          "world_point_no_harm": true,
+          "model_absolute_risk_limited": true,
+          "validation_samples": 1024,
+          "posterior": [
+            0.10209435218266123,
+            0.10247589222920127,
+            0.10041545697144089,
+            0.10079018776784579,
+            0.0993073385080748,
+            0.09968108238018371,
+            0.09767463030920384,
+            0.09804171224096528,
+            0.03331746336911491,
+            0.03343289126207145,
+            0.03318857337193052,
+            0.03317218848931661,
+            0.033204115458994925,
+            0.033204115458994925
+          ],
+          "absolute_commands": {
+            "u_pump": 1.8474903561109148
+          },
+          "reason": "Unfiltered checkpoint model choice, provided as an ablation.",
+          "confidence_scope": "Selected-pair fitted-mixture Monte Carlo bound only; no model-error, causal, whole-policy or field safety guarantee.",
+          "backup_status": "MODEL_RISK_WITHIN_TARGET"
+        },
+        "transcript": [
+          {
+            "forced_absolute": {
+              "u_pump": 2.6874903561109145
+            },
+            "duration": 2,
+            "observations": [
+              [
+                2.650899109812557,
+                -0.03398739928077278,
+                2.6874903561109145,
+                0.15700707488191165,
+                1.3664569668406856,
+                1.1502865741907315,
+                0.6363441333323836,
+                1.5559359129309436,
+                4.273002695494797
+              ],
+              [
+                2.765710233928583,
+                0.01104160694377634,
+                2.6874903561109145,
+                0.15161705845662193,
+                0.9281249240900544,
+                -2.0895363907904057,
+                1.1532667379716706,
+                1.6443661262106835,
+                4.511266974028132
+              ]
+            ],
+            "prefix_failed": false,
+            "execution_seed": 4100124710
+          }
+        ],
+        "execution_and_scoring_s": 0.3393131000048015,
+        "uncertainty_scope": "Model guard is relative to a fitted-world mixture; empirical continuation MC bound is conditional on this observed prefix. Neither is a field-safety guarantee.",
+        "branch": 1,
+        "harm": false,
+        "success": true
+      },
+      {
+        "policy": "robust_immediate",
+        "seed": 41000,
+        "version": "act-observe-correct-evaluation-v1",
+        "horizon": 30,
+        "elapsed": 2,
+        "initial_fix": [
+          "u_pump",
+          2.88,
+          1.44
+        ],
+        "final_fix": [
+          "u_pump",
+          2.88,
+          1.44
+        ],
+        "original_base": {
+          "u_chw": -0.05044021008532077,
+          "u_pump": -0.19250964388908526,
+          "u_air": -0.06688338446203784
+        },
+        "initial_forced_absolute": {
+          "u_pump": 2.6874903561109145
+        },
+        "final_forced_absolute": {
+          "u_pump": 2.6874903561109145
+        },
+        "changed": false,
+        "kind": "CONTINUE_INCUMBENT",
+        "failed_prefix": false,
+        "p_fail": 0.0,
+        "realized_failure": false,
+        "empirical_continuation_mc_upper": 0.04572970233076244,
+        "initial_cost": 1.44,
+        "final_cost": 1.44,
+        "prefix_cost": 0.096,
+        "continuation_cost": 1.344,
+        "total_cost": 1.4400000000000002,
+        "action_coverage": true,
+        "final_action_coverage": true,
+        "model_risk": null,
+        "model_absolute_risk_limited": null,
+        "model_guard_passed": null,
+        "model_risk_difference_upper": null,
+        "correction": {},
+        "transcript": [
+          {
+            "forced_absolute": {
+              "u_pump": 2.6874903561109145
+            },
+            "duration": 2,
+            "observations": [
+              [
+                2.650899109812557,
+                -0.03398739928077278,
+                2.6874903561109145,
+                0.15700707488191165,
+                1.3664569668406856,
+                1.1502865741907315,
+                0.6363441333323836,
+                1.5559359129309436,
+                4.273002695494797
+              ],
+              [
+                2.765710233928583,
+                0.01104160694377634,
+                2.6874903561109145,
+                0.15161705845662193,
+                0.9281249240900544,
+                -2.0895363907904057,
+                1.1532667379716706,
+                1.6443661262106835,
+                4.511266974028132
+              ]
+            ],
+            "prefix_failed": false,
+            "execution_seed": 4100124710
+          }
+        ],
+        "execution_and_scoring_s": 0.004115599993383512,
+        "uncertainty_scope": "Model guard is relative to a fitted-world mixture; empirical continuation MC bound is conditional on this observed prefix. Neither is a field-safety guarantee.",
+        "branch": 1,
+        "harm": false,
+        "success": true
+      },
+      {
+        "policy": "engineering_pd",
+        "seed": 41000,
+        "version": "act-observe-correct-evaluation-v1",
+        "horizon": 30,
+        "elapsed": 2,
+        "initial_fix": [
+          "u_chw",
+          3.3600000000000003,
+          2.8000000000000003
+        ],
+        "final_fix": [
+          "u_chw",
+          3.5999999999999996,
+          3.0
+        ],
+        "original_base": {
+          "u_chw": -0.05044021008532077,
+          "u_pump": -0.19250964388908526,
+          "u_air": -0.06688338446203784
+        },
+        "initial_forced_absolute": {
+          "u_chw": 3.3095597899146796
+        },
+        "final_forced_absolute": {
+          "u_chw": 3.549559789914679
+        },
+        "changed": true,
+        "kind": "ENGINEERING_CORRECTION",
+        "failed_prefix": false,
+        "p_fail": 0.21875,
+        "realized_failure": false,
+        "empirical_continuation_mc_upper": 0.3206478840945853,
+        "initial_cost": 2.8000000000000003,
+        "final_cost": 3.0,
+        "prefix_cost": 0.18666666666666668,
+        "continuation_cost": 2.8,
+        "total_cost": 2.9866666666666664,
+        "action_coverage": true,
+        "final_action_coverage": true,
+        "model_risk": null,
+        "model_absolute_risk_limited": null,
+        "model_guard_passed": null,
+        "model_risk_difference_upper": null,
+        "correction": {},
+        "transcript": [
+          {
+            "forced_absolute": {
+              "u_chw": 3.3095597899146796
+            },
+            "duration": 2,
+            "observations": [
+              [
+                2.650899109812557,
+                3.3095597899146796,
+                -0.14764294632378439,
+                0.15700707488191165,
+                1.3664569668406856,
+                1.1502865741907315,
+                0.6363441333323836,
+                1.5559359129309436,
+                4.273002695494797
+              ],
+              [
+                2.765710233928583,
+                3.3095597899146796,
+                -0.07988283069063294,
+                0.15161705845662193,
+                -4.173817437901426,
+                1.1021176779356812,
+                1.1532667379716706,
+                1.6443661262106835,
+                4.511266974028132
+              ]
+            ],
+            "prefix_failed": false,
+            "execution_seed": 4100124710
+          }
+        ],
+        "execution_and_scoring_s": 0.004837599990423769,
+        "uncertainty_scope": "Model guard is relative to a fitted-world mixture; empirical continuation MC bound is conditional on this observed prefix. Neither is a field-safety guarantee.",
+        "branch": 1,
+        "harm": false,
+        "success": false
+      }
+    ],
+    "requested_branches": 2,
+    "horizon": 30,
+    "shared_initial_planning_s": 0.30335679999552667,
+    "p_nothing": 0.609375,
+    "oracle_grid_min_risk": 0.0,
+    "oracle_recoverable": true,
+    "n_worlds": 14,
+    "preparation_s": 3.3460236999962945,
+    "total_s": 4.762580299982801
+  }
+]

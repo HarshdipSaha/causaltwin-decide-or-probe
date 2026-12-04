@@ -1,0 +1,2667 @@
+{
+  "mode": "development_only",
+  "start_seed": 41000,
+  "requested_incidents": 16,
+  "branches": 2,
+  "score_samples": 64,
+  "objective": "30 * incident-average whole-episode failure risk + duration-weighted cost",
+  "generator_exclusions": [
+    41003,
+    41014
+  ],
+  "selected": {
+    "lever": "u_air",
+    "kp": 1.2,
+    "kd": 0.0,
+    "target": 0.0
+  },
+  "selected_objective": 11.8869921875,
+  "configurations": [
+    {
+      "config": {
+        "lever": "u_chw",
+        "kp": 0.4,
+        "kd": 0.0,
+        "target": 0.0
+      },
+      "objective": 14.399075520833334,
+      "mean_risk": 0.43994140625,
+      "mean_cost": 1.2008333333333334,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.3125,
+          "cost": 1.44
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.1640625,
+          "cost": 1.52
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.6328125,
+          "cost": 0.7066666666666668
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.1400000000000001
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0390625,
+          "cost": 1.2933333333333334
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.6015625,
+          "cost": 1.3466666666666667
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8828125,
+          "cost": 1.38
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.7400000000000002
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0078125,
+          "cost": 1.3733333333333333
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.5859375,
+          "cost": 1.8400000000000003
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.9765625,
+          "cost": 1.02
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 1.3866666666666667
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.015625,
+          "cost": 1.3266666666666667
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8125,
+          "cost": 1.7000000000000002
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_chw",
+        "kp": 0.4,
+        "kd": 0.5,
+        "target": 0.0
+      },
+      "objective": 14.226328125,
+      "mean_risk": 0.4287109375,
+      "mean_cost": 1.3650000000000002,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.3046875,
+          "cost": 1.5466666666666669
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.140625,
+          "cost": 1.7866666666666668
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.6328125,
+          "cost": 0.6533333333333335
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.2533333333333334
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.015625,
+          "cost": 1.4133333333333336
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.59375,
+          "cost": 1.4333333333333333
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.875,
+          "cost": 1.56
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.8400000000000003
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.6333333333333333
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.515625,
+          "cost": 2.3200000000000003
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.96875,
+          "cost": 1.2999999999999998
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 1.586666666666667
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.4933333333333334
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8046875,
+          "cost": 2.02
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_chw",
+        "kp": 0.4,
+        "kd": 1.0,
+        "target": 0.0
+      },
+      "objective": 14.226861979166667,
+      "mean_risk": 0.42333984375,
+      "mean_cost": 1.5266666666666668,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.2890625,
+          "cost": 1.706666666666667
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.125,
+          "cost": 2.0533333333333337
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.6328125,
+          "cost": 0.6400000000000001
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.3600000000000003
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.4933333333333334
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.5859375,
+          "cost": 1.4733333333333334
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8671875,
+          "cost": 1.7400000000000002
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.9400000000000002
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.8400000000000003
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.4921875,
+          "cost": 2.7999999999999994
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.96875,
+          "cost": 1.6
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 1.7400000000000002
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.7000000000000002
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8046875,
+          "cost": 2.3400000000000003
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_chw",
+        "kp": 0.8,
+        "kd": 0.0,
+        "target": 0.0
+      },
+      "objective": 14.1398828125,
+      "mean_risk": 0.39599609375,
+      "mean_cost": 2.26,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.1640625,
+          "cost": 2.9266666666666663
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.09375,
+          "cost": 2.7666666666666666
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.609375,
+          "cost": 1.366666666666667
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.2800000000000002
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.58
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.4765625,
+          "cost": 2.7466666666666666
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8125,
+          "cost": 2.7199999999999998
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.7466666666666666
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.421875,
+          "cost": 2.94
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.96875,
+          "cost": 1.72
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 2.8200000000000003
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.606666666666667
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.78125,
+          "cost": 2.94
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_chw",
+        "kp": 0.8,
+        "kd": 0.5,
+        "target": 0.0
+      },
+      "objective": 14.1521875,
+      "mean_risk": 0.39453125,
+      "mean_cost": 2.31625,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.1640625,
+          "cost": 2.9866666666666664
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.09375,
+          "cost": 2.8466666666666667
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.609375,
+          "cost": 1.3200000000000003
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.3933333333333335
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.66
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.4765625,
+          "cost": 2.7666666666666666
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.796875,
+          "cost": 2.86
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.8200000000000003
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.4140625,
+          "cost": 2.953333333333333
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.96875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 2.8333333333333335
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.8200000000000003
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.78125,
+          "cost": 3.0
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_chw",
+        "kp": 0.8,
+        "kd": 1.0,
+        "target": 0.0
+      },
+      "objective": 14.139908854166666,
+      "mean_risk": 0.39306640625,
+      "mean_cost": 2.347916666666667,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.1640625,
+          "cost": 3.0
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.09375,
+          "cost": 2.906666666666667
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.6171875,
+          "cost": 1.226666666666667
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.5
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.8133333333333335
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.46875,
+          "cost": 2.7666666666666666
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.7890625,
+          "cost": 2.88
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.933333333333333
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.40625,
+          "cost": 2.96
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.96875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.8933333333333335
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.8866666666666667
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.78125,
+          "cost": 3.0
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_chw",
+        "kp": 1.2,
+        "kd": 0.0,
+        "target": 0.0
+      },
+      "objective": 14.1373046875,
+      "mean_risk": 0.38916015625,
+      "mean_cost": 2.4625,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.1640625,
+          "cost": 3.0
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.09375,
+          "cost": 3.0
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.609375,
+          "cost": 1.6
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.46875,
+          "cost": 3.0
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.7578125,
+          "cost": 3.0
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.3828125,
+          "cost": 3.0
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.96875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.78125,
+          "cost": 3.0
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_chw",
+        "kp": 1.2,
+        "kd": 0.5,
+        "target": 0.0
+      },
+      "objective": 14.1373046875,
+      "mean_risk": 0.38916015625,
+      "mean_cost": 2.4625,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.1640625,
+          "cost": 3.0
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.09375,
+          "cost": 3.0
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.609375,
+          "cost": 1.6
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.46875,
+          "cost": 3.0
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.7578125,
+          "cost": 3.0
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.3828125,
+          "cost": 3.0
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.96875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.78125,
+          "cost": 3.0
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_chw",
+        "kp": 1.2,
+        "kd": 1.0,
+        "target": 0.0
+      },
+      "objective": 14.1373046875,
+      "mean_risk": 0.38916015625,
+      "mean_cost": 2.4625,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.1640625,
+          "cost": 3.0
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.09375,
+          "cost": 3.0
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.609375,
+          "cost": 1.6
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.46875,
+          "cost": 3.0
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.7578125,
+          "cost": 3.0
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.3828125,
+          "cost": 3.0
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.96875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 3.0
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.78125,
+          "cost": 3.0
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_pump",
+        "kp": 0.4,
+        "kd": 0.0,
+        "target": 0.0
+      },
+      "objective": 17.4050703125,
+      "mean_risk": 0.55615234375,
+      "mean_cost": 0.7205,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0390625,
+          "cost": 0.8640000000000001
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0625,
+          "cost": 0.9120000000000001
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5234375,
+          "cost": 0.42400000000000004
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.359375,
+          "cost": 0.6840000000000002
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0078125,
+          "cost": 0.776
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.2890625,
+          "cost": 0.808
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.921875,
+          "cost": 0.8280000000000001
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.609375,
+          "cost": 1.044
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.375,
+          "cost": 0.8240000000000001
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.8515625,
+          "cost": 1.104
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.890625,
+          "cost": 0.612
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.59375,
+          "cost": 0.8320000000000001
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.796875,
+          "cost": 0.796
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.578125,
+          "cost": 1.02
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_pump",
+        "kp": 0.4,
+        "kd": 0.5,
+        "target": 0.0
+      },
+      "objective": 16.8736875,
+      "mean_risk": 0.53515625,
+      "mean_cost": 0.8190000000000001,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.03125,
+          "cost": 0.928
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.03125,
+          "cost": 1.072
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.515625,
+          "cost": 0.3919999999999999
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.3515625,
+          "cost": 0.7520000000000001
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0078125,
+          "cost": 0.8480000000000001
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.28125,
+          "cost": 0.86
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.9140625,
+          "cost": 0.936
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.59375,
+          "cost": 1.104
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.2734375,
+          "cost": 0.9800000000000002
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.84375,
+          "cost": 1.3920000000000001
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.859375,
+          "cost": 0.7799999999999999
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.546875,
+          "cost": 0.9520000000000002
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.796875,
+          "cost": 0.8960000000000001
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.515625,
+          "cost": 1.2120000000000002
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_pump",
+        "kp": 0.4,
+        "kd": 1.0,
+        "target": 0.0
+      },
+      "objective": 16.5165859375,
+      "mean_risk": 0.52001953125,
+      "mean_cost": 0.916,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.015625,
+          "cost": 1.0240000000000002
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.03125,
+          "cost": 1.232
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.515625,
+          "cost": 0.38400000000000006
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.34375,
+          "cost": 0.8160000000000001
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 0.896
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.2421875,
+          "cost": 0.8839999999999999
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.9140625,
+          "cost": 1.044
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.59375,
+          "cost": 1.1640000000000001
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.2265625,
+          "cost": 1.104
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.828125,
+          "cost": 1.6799999999999997
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8203125,
+          "cost": 0.96
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.515625,
+          "cost": 1.044
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.7734375,
+          "cost": 1.02
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.5,
+          "cost": 1.4040000000000001
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_pump",
+        "kp": 0.8,
+        "kd": 0.0,
+        "target": 0.0
+      },
+      "objective": 15.2573671875,
+      "mean_risk": 0.46337890625,
+      "mean_cost": 1.356,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.7559999999999998
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0234375,
+          "cost": 1.6600000000000001
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5078125,
+          "cost": 0.8200000000000001
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.28125,
+          "cost": 1.3680000000000003
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.548
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.109375,
+          "cost": 1.648
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8984375,
+          "cost": 1.6320000000000001
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.3984375,
+          "cost": 1.8
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.1015625,
+          "cost": 1.6480000000000001
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.8203125,
+          "cost": 1.764
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8125,
+          "cost": 1.032
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.3359375,
+          "cost": 1.6920000000000002
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.71875,
+          "cost": 1.564
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.40625,
+          "cost": 1.7639999999999998
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_pump",
+        "kp": 0.8,
+        "kd": 0.5,
+        "target": 0.0
+      },
+      "objective": 15.1153359375,
+      "mean_risk": 0.45751953125,
+      "mean_cost": 1.38975,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.792
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0234375,
+          "cost": 1.7080000000000002
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5078125,
+          "cost": 0.7920000000000001
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.265625,
+          "cost": 1.4360000000000004
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.596
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.109375,
+          "cost": 1.66
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8984375,
+          "cost": 1.716
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.3984375,
+          "cost": 1.8
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.078125,
+          "cost": 1.6920000000000002
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.8125,
+          "cost": 1.772
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.796875,
+          "cost": 1.0799999999999998
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.3359375,
+          "cost": 1.7000000000000002
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.703125,
+          "cost": 1.6920000000000002
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.390625,
+          "cost": 1.7999999999999998
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_pump",
+        "kp": 0.8,
+        "kd": 1.0,
+        "target": 0.0
+      },
+      "objective": 15.090390625,
+      "mean_risk": 0.4560546875,
+      "mean_cost": 1.40875,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.8
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0234375,
+          "cost": 1.7440000000000002
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5078125,
+          "cost": 0.736
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.265625,
+          "cost": 1.5000000000000002
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.688
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.109375,
+          "cost": 1.6600000000000001
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8984375,
+          "cost": 1.728
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.3984375,
+          "cost": 1.8
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0546875,
+          "cost": 1.7599999999999998
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.8125,
+          "cost": 1.776
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.796875,
+          "cost": 1.0799999999999998
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.3359375,
+          "cost": 1.7360000000000002
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.703125,
+          "cost": 1.7320000000000002
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.390625,
+          "cost": 1.7999999999999998
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_pump",
+        "kp": 1.2,
+        "kd": 0.0,
+        "target": 0.0
+      },
+      "objective": 14.9101171875,
+      "mean_risk": 0.44775390625,
+      "mean_cost": 1.4775,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.8
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0234375,
+          "cost": 1.8
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5078125,
+          "cost": 0.9600000000000001
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.234375,
+          "cost": 1.8
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.8
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.078125,
+          "cost": 1.8
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.890625,
+          "cost": 1.7999999999999998
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.3984375,
+          "cost": 1.8
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0546875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.8046875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.796875,
+          "cost": 1.0799999999999998
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.296875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.6875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.390625,
+          "cost": 1.7999999999999998
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_pump",
+        "kp": 1.2,
+        "kd": 0.5,
+        "target": 0.0
+      },
+      "objective": 14.9101171875,
+      "mean_risk": 0.44775390625,
+      "mean_cost": 1.4775,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.8
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0234375,
+          "cost": 1.8
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5078125,
+          "cost": 0.9600000000000001
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.234375,
+          "cost": 1.8
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.8
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.078125,
+          "cost": 1.8
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.890625,
+          "cost": 1.7999999999999998
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.3984375,
+          "cost": 1.8
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0546875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.8046875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.796875,
+          "cost": 1.0799999999999998
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.296875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.6875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.390625,
+          "cost": 1.7999999999999998
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_pump",
+        "kp": 1.2,
+        "kd": 1.0,
+        "target": 0.0
+      },
+      "objective": 14.9101171875,
+      "mean_risk": 0.44775390625,
+      "mean_cost": 1.4775,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.8
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0234375,
+          "cost": 1.8
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5078125,
+          "cost": 0.9600000000000001
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.234375,
+          "cost": 1.8
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.8
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.078125,
+          "cost": 1.8
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.890625,
+          "cost": 1.7999999999999998
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.3984375,
+          "cost": 1.8
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.0546875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.8046875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.796875,
+          "cost": 1.0799999999999998
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.296875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.6875,
+          "cost": 1.8
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.390625,
+          "cost": 1.7999999999999998
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_air",
+        "kp": 0.4,
+        "kd": 0.0,
+        "target": 0.0
+      },
+      "objective": 13.177463541666667,
+      "mean_risk": 0.4072265625,
+      "mean_cost": 0.9606666666666668,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.015625,
+          "cost": 1.1520000000000001
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.2160000000000002
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.53125,
+          "cost": 0.5653333333333334
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 0.9120000000000001
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.859375,
+          "cost": 1.0346666666666666
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.0,
+          "cost": 1.0773333333333335
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.4609375,
+          "cost": 1.104
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.1015625,
+          "cost": 1.3920000000000001
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.4375,
+          "cost": 1.0986666666666667
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.2890625,
+          "cost": 1.4720000000000004
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.890625,
+          "cost": 0.8160000000000001
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.1015625,
+          "cost": 1.1093333333333333
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.015625,
+          "cost": 1.0613333333333335
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8046875,
+          "cost": 1.36
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_air",
+        "kp": 0.4,
+        "kd": 0.5,
+        "target": 0.0
+      },
+      "objective": 12.781453125,
+      "mean_risk": 0.3896484375,
+      "mean_cost": 1.092,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.2373333333333334
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.4293333333333336
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.53125,
+          "cost": 0.5226666666666667
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 1.0026666666666668
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.8359375,
+          "cost": 1.130666666666667
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.0,
+          "cost": 1.1466666666666667
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.4375,
+          "cost": 1.248
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.1015625,
+          "cost": 1.4720000000000002
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.375,
+          "cost": 1.3066666666666669
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.234375,
+          "cost": 1.8560000000000005
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.859375,
+          "cost": 1.04
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0390625,
+          "cost": 1.2693333333333336
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0078125,
+          "cost": 1.194666666666667
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8046875,
+          "cost": 1.6160000000000003
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_air",
+        "kp": 0.4,
+        "kd": 1.0,
+        "target": 0.0
+      },
+      "objective": 12.617817708333334,
+      "mean_risk": 0.3798828125,
+      "mean_cost": 1.2213333333333336,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.3653333333333335
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.6426666666666667
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5390625,
+          "cost": 0.5120000000000001
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.088
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.8359375,
+          "cost": 1.194666666666667
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.0,
+          "cost": 1.1786666666666668
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.4140625,
+          "cost": 1.3920000000000003
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.1015625,
+          "cost": 1.5520000000000005
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.34375,
+          "cost": 1.4720000000000002
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.1953125,
+          "cost": 2.24
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8203125,
+          "cost": 1.28
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0234375,
+          "cost": 1.3920000000000001
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 1.3600000000000003
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8046875,
+          "cost": 1.8720000000000003
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_air",
+        "kp": 0.8,
+        "kd": 0.0,
+        "target": 0.0
+      },
+      "objective": 12.149796875,
+      "mean_risk": 0.3447265625,
+      "mean_cost": 1.808,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.341333333333333
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.2133333333333334
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5078125,
+          "cost": 1.0933333333333335
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.8240000000000003
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.7890625,
+          "cost": 2.064
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.0,
+          "cost": 2.1973333333333334
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.2109375,
+          "cost": 2.176
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.046875,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.2109375,
+          "cost": 2.1973333333333334
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.15625,
+          "cost": 2.3520000000000003
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.8125,
+          "cost": 1.376
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 2.2560000000000002
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.0853333333333337
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.7734375,
+          "cost": 2.352
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_air",
+        "kp": 0.8,
+        "kd": 0.5,
+        "target": 0.0
+      },
+      "objective": 12.0922578125,
+      "mean_risk": 0.34130859375,
+      "mean_cost": 1.8530000000000002,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.3893333333333335
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.2773333333333334
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5078125,
+          "cost": 1.0560000000000003
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 1.9146666666666672
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.7890625,
+          "cost": 2.128
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.0,
+          "cost": 2.2133333333333334
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.1953125,
+          "cost": 2.288
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.046875,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.2109375,
+          "cost": 2.2560000000000002
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.1328125,
+          "cost": 2.3626666666666667
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.796875,
+          "cost": 1.44
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 2.2666666666666666
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.2560000000000002
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.7734375,
+          "cost": 2.4
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_air",
+        "kp": 0.8,
+        "kd": 1.0,
+        "target": 0.0
+      },
+      "objective": 12.015052083333334,
+      "mean_risk": 0.337890625,
+      "mean_cost": 1.8783333333333334,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.325333333333334
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.515625,
+          "cost": 0.9813333333333334
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.0
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.765625,
+          "cost": 2.2506666666666666
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.0,
+          "cost": 2.213333333333334
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.1875,
+          "cost": 2.304
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.046875,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.1875,
+          "cost": 2.3466666666666667
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.125,
+          "cost": 2.3680000000000003
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.796875,
+          "cost": 1.44
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 2.314666666666667
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.309333333333334
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.7734375,
+          "cost": 2.4
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_air",
+        "kp": 1.2,
+        "kd": 0.0,
+        "target": 0.0
+      },
+      "objective": 11.8869921875,
+      "mean_risk": 0.33056640625,
+      "mean_cost": 1.9700000000000002,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5078125,
+          "cost": 1.2800000000000002
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.7578125,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.125,
+          "cost": 2.4
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.046875,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.1875,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.0859375,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.796875,
+          "cost": 1.44
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.7734375,
+          "cost": 2.4
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_air",
+        "kp": 1.2,
+        "kd": 0.5,
+        "target": 0.0
+      },
+      "objective": 11.8869921875,
+      "mean_risk": 0.33056640625,
+      "mean_cost": 1.9700000000000002,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5078125,
+          "cost": 1.2800000000000002
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.7578125,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.125,
+          "cost": 2.4
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.046875,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.1875,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.0859375,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.796875,
+          "cost": 1.44
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.7734375,
+          "cost": 2.4
+        }
+      ]
+    },
+    {
+      "config": {
+        "lever": "u_air",
+        "kp": 1.2,
+        "kd": 1.0,
+        "target": 0.0
+      },
+      "objective": 11.8869921875,
+      "mean_risk": 0.33056640625,
+      "mean_cost": 1.9700000000000002,
+      "errors": [],
+      "incidents": [
+        {
+          "seed": 41000,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41001,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41002,
+          "stratum": "latent_confounding",
+          "risk": 0.5078125,
+          "cost": 1.2800000000000002
+        },
+        {
+          "seed": 41004,
+          "stratum": "low_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41005,
+          "stratum": "high_ambiguity",
+          "risk": 0.7578125,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41006,
+          "stratum": "latent_confounding",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41007,
+          "stratum": "changed_short_deadline",
+          "risk": 0.125,
+          "cost": 2.4
+        },
+        {
+          "seed": 41008,
+          "stratum": "low_ambiguity",
+          "risk": 0.046875,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41009,
+          "stratum": "high_ambiguity",
+          "risk": 0.1875,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41010,
+          "stratum": "latent_confounding",
+          "risk": 0.0859375,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41011,
+          "stratum": "changed_short_deadline",
+          "risk": 0.796875,
+          "cost": 1.44
+        },
+        {
+          "seed": 41012,
+          "stratum": "low_ambiguity",
+          "risk": 0.0078125,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41013,
+          "stratum": "high_ambiguity",
+          "risk": 0.0,
+          "cost": 2.4000000000000004
+        },
+        {
+          "seed": 41015,
+          "stratum": "changed_short_deadline",
+          "risk": 0.7734375,
+          "cost": 2.4
+        }
+      ]
+    }
+  ]
+}
