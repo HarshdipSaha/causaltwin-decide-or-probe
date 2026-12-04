@@ -5,6 +5,33 @@ SNH'26 · AI · SNH-AI-01 · Harshdip Saha
 **[Open the app](https://causaltwin-decide-or-probe.streamlit.app/)** · [Live-input guide](docs/live-input.md) ·
 [Frozen v2 protocol](docs/signed-evaluation-protocol.md) · [Operator review](docs/operator-review.md)
 
+## Commissioned Decide-or-Probe
+
+This separate controller learns how actuators respond from randomized
+commissioning runs in the cooling simulator. It compares immediate action
+with a four-minute cooling pulse and either a fixed or temperature-dependent
+follow-up. The comparison charges for both stages and counts a threshold
+breach during the pulse as failure.
+
+On a frozen pilot with 48 attempts and 43 eligible incidents, mean simulator
+failure risk fell from **15.8%** with the observational immediate baseline to
+**10.6%** with commissioned immediate action and **9.0%** with the new selector.
+Mean absolute error in predicted failure risk was **13.8, 6.2 and 4.9 percentage
+points**, respectively. The selector resolved 35 of 43 incidents, compared with
+28 for the observational baseline and 35 for commissioned immediate action.
+
+The selector chose a staged plan in 19 incidents. One plan depended on the
+new reading. In the matched run that used the same first command and ignored
+the reading, mean failure risk was also **9.0%**. The experiment shows gains
+from commissioning and staged control in this simulator. A gain attributable
+to the new reading remains unproven. The baseline comparison changes both the
+data and the fitted model. The app's **Act, observe, correct** tab includes the
+frozen results and decision replay.
+
+[Protocol and inputs](docs/commissioned-dop.md) ·
+[Frozen configuration](results/commissioned_dop_freeze.json) ·
+[Results and incident replays](results/commissioned_dop_fresh.json)
+
 ## Which fitted mechanisms survive interventions?
 
 **Analyse logs** compares linear, quadratic and saturating equations on later

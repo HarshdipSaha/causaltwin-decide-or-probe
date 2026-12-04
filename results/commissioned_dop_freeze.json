@@ -1,0 +1,123 @@
+{
+  "sha256": {
+    "scripts/eval_commissioned_dop.py": "3fbde6ad90364e9552f79f50adda9a9b42db9e494c53387b5f1222ef33a039eb",
+    "causaltwin/commissioned_dop.py": "00ce17d76fe8ab9d90c03b8f9786c9123a04955dece4ce2a7dffef6c3d216b36",
+    "causaltwin/mechanism_evaluation.py": "23433b3e726e297820aef455a21a058ff501b90dbc2daf37658cc961f51012c9",
+    "causaltwin/mechanisms.py": "ed010694b4e6b4cbe11715b577990962ae440940931443dfd30dbc8ac14f080b",
+    "causaltwin/nonlinear.py": "bc404d64b39749979a0acc81534b76e76e7815e8d586db0b9ff98375aaa18a5e",
+    "causaltwin/plant.py": "c270b586737eb0a113b48a94027d394a37211a030db2debcee168e9245e8e068",
+    "causaltwin/reliability.py": "a30884b5032ed97c77b21015c3ea2f6f81802ef706433801b1f04da49dc6f7be",
+    "causaltwin/pipeline.py": "9c4ca01da885bcb03b231dbeb222fe912caad90ab57accd8f4f6c4b9ad0041e3",
+    "causaltwin/engine.py": "39cac569609400a9f9ac6a32926974f6970b5155a29bb3d160111ff4b7a6d46b",
+    "causaltwin/discovery.py": "640e06a5f49308bc1d2618b0d52fa1dc0cb36bfb8ccc6cc33d9a35697bb477be",
+    "causaltwin/graph.py": "77a8975d57aa02648ce7a1e4b84e7e8255766088f93eeedd4ee111e795a49e74",
+    "docs/commissioned-dop.md": "c58bd7d2de9b9f9e74eb704b1c3c76254719b3ef393097b2309d65ed4c9ae3c1"
+  },
+  "seeds": [
+    62000,
+    62047
+  ],
+  "samples_per_policy": 512,
+  "strata": [
+    "low_ambiguity",
+    "high_ambiguity",
+    "latent_confounding",
+    "changed_short_deadline"
+  ],
+  "candidate_grid": [
+    [
+      "u_chw",
+      0.6,
+      0.49999999999999994
+    ],
+    [
+      "u_chw",
+      1.2,
+      0.9999999999999999
+    ],
+    [
+      "u_chw",
+      1.8,
+      1.5
+    ],
+    [
+      "u_chw",
+      2.4,
+      1.9999999999999998
+    ],
+    [
+      "u_chw",
+      3.0,
+      2.5
+    ],
+    [
+      "u_chw",
+      3.6,
+      3.0
+    ],
+    [
+      "u_pump",
+      0.6,
+      0.29999999999999993
+    ],
+    [
+      "u_pump",
+      1.2,
+      0.5999999999999999
+    ],
+    [
+      "u_pump",
+      1.8,
+      0.8999999999999999
+    ],
+    [
+      "u_pump",
+      2.4,
+      1.1999999999999997
+    ],
+    [
+      "u_pump",
+      3.0,
+      1.5
+    ],
+    [
+      "u_pump",
+      3.6,
+      1.7999999999999998
+    ],
+    [
+      "u_air",
+      0.6,
+      0.39999999999999997
+    ],
+    [
+      "u_air",
+      1.2,
+      0.7999999999999999
+    ],
+    [
+      "u_air",
+      1.8,
+      1.2000000000000002
+    ],
+    [
+      "u_air",
+      2.4,
+      1.5999999999999999
+    ],
+    [
+      "u_air",
+      3.0,
+      2.0
+    ],
+    [
+      "u_air",
+      3.6,
+      2.4000000000000004
+    ]
+  ],
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "numpy": "2.5.5",
+  "commit": "0646c788b4631b294b170918242cb4ea31446a18",
+  "utc": "2026-12-04T13:01:49.830197+00:00"
+}

@@ -30,3 +30,31 @@ def test_prefix_failure_cannot_be_erased_by_a_corrective_action():
 
 def test_a_branch_uses_only_the_measured_temperature_and_fixed_threshold():
     assert choose_leaf(np.array([1., 2., 3.]), 2., 4, 7).tolist() == [4, 4, 7]
+
+
+def test_commissioning_history_cannot_include_a_later_mechanism_change():
+    from copy import deepcopy
+    from causaltwin.plant import make_scenario
+    from scripts.eval_commissioned_dop import collect_commissioning
+
+    scenario = make_scenario(61003, ambiguity=3, extra_conf=True)
+    shifted = deepcopy(scenario)
+    shifted.plant.maint_scale['chiller'] *= .5
+    shifted.plant.maint_scale['pump'] *= .7
+    panel, mask = collect_commissioning(scenario, 61003)
+    changed_panel, changed_mask = collect_commissioning(shifted, 61003)
+    np.testing.assert_array_equal(panel, changed_panel)
+    np.testing.assert_array_equal(mask, changed_mask)
+
+
+def test_same_prefix_and_followup_replay_reproduces_outcome_exactly():
+    from causaltwin.commissioned_dop import Policy
+    from causaltwin.plant import make_scenario
+    from scripts.eval_commissioned_dop import action_grid, execute
+
+    scenario = make_scenario(61003, ambiguity=3, extra_conf=True)
+    commands, costs = action_grid(scenario.hist[0, -1, :len(NODES)])
+    colder = execute(scenario, commands, costs, Policy(2, 2, 4, 2., 4), 10, 8)
+    fixed = execute(scenario, commands, costs, Policy(2, 4, 4, 2., 4), 10, 8)
+    assert colder['prefix_failure'] == fixed['prefix_failure']
+    assert fixed == execute(scenario, commands, costs, Policy(2, 4, 4, 2., 4), 10, 8)
