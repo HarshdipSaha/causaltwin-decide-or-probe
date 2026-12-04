@@ -1,0 +1,296 @@
+{
+  "requested_incidents": 80,
+  "generator_exclusions": 14,
+  "preparation_errors": 0,
+  "policies": {
+    "guarded": {
+      "attempted_incidents": 80,
+      "executed_incidents": 66,
+      "executed_branches": 264,
+      "errors": 0,
+      "operational_risk_error_as_failure": {
+        "mean": 0.36966796875,
+        "lo": 0.282431640625,
+        "hi": 0.4597495117187499,
+        "n_incidents": 80,
+        "confidence": 0.95,
+        "method": "Percentile bootstrap over incident means; branches stay clustered."
+      },
+      "success": 0.525,
+      "action_coverage": 0.825,
+      "final_action_coverage": 0.759375,
+      "empirical_risk_successful_executions": 0.23596117424242422,
+      "prefix_failure": 0.07954545454545454,
+      "realized_failure": 0.2159090909090909,
+      "changed": 0.03787878787878788,
+      "harm": 0.08333333333333333,
+      "total_cost": 1.0823737373737377,
+      "execution_and_scoring_s": 0.9634023761367038,
+      "model_guard_passed": 0.03914141414141414,
+      "model_absolute_risk_limited": 0.7954545454545454,
+      "conditional_model_minus_empirical": {
+        "mean": -0.09195683738234946,
+        "lo": -0.14150575379031496,
+        "hi": -0.04647976216999671,
+        "n_incidents": 66,
+        "confidence": 0.95,
+        "method": "Percentile bootstrap over incident means; branches stay clustered."
+      },
+      "calibration_incidents": 66,
+      "oracle_recoverable_n": 49,
+      "oracle_recoverable_risk": {
+        "mean": 0.14282525510204083,
+        "lo": 0.08660395408163267,
+        "hi": 0.20915497448979592,
+        "n_incidents": 49,
+        "confidence": 0.95,
+        "method": "Percentile bootstrap over incident means; branches stay clustered."
+      },
+      "missed_recoverable_rate": 0.25510204081632654
+    },
+    "unguarded": {
+      "attempted_incidents": 80,
+      "executed_incidents": 66,
+      "executed_branches": 264,
+      "errors": 0,
+      "operational_risk_error_as_failure": {
+        "mean": 0.388671875,
+        "lo": 0.30293945312500004,
+        "hi": 0.47471874999999997,
+        "n_incidents": 80,
+        "confidence": 0.95,
+        "method": "Percentile bootstrap over incident means; branches stay clustered."
+      },
+      "success": 0.478125,
+      "action_coverage": 0.825,
+      "final_action_coverage": 0.753125,
+      "empirical_risk_successful_executions": 0.25899621212121215,
+      "prefix_failure": 0.07954545454545454,
+      "realized_failure": 0.22348484848484848,
+      "changed": 0.8181818181818182,
+      "harm": 0.07575757575757576,
+      "total_cost": 0.6816363636363637,
+      "execution_and_scoring_s": 0.9656530856056744,
+      "model_guard_passed": 0.0,
+      "model_absolute_risk_limited": 0.7866161616161617,
+      "conditional_model_minus_empirical": {
+        "mean": -0.11070404543167785,
+        "lo": -0.15959712065992152,
+        "hi": -0.06341257443687608,
+        "n_incidents": 66,
+        "confidence": 0.95,
+        "method": "Percentile bootstrap over incident means; branches stay clustered."
+      },
+      "calibration_incidents": 66,
+      "oracle_recoverable_n": 49,
+      "oracle_recoverable_risk": {
+        "mean": 0.17257653061224487,
+        "lo": 0.11642219387755101,
+        "hi": 0.23402662627551024,
+        "n_incidents": 49,
+        "confidence": 0.95,
+        "method": "Percentile bootstrap over incident means; branches stay clustered."
+      },
+      "missed_recoverable_rate": 0.3163265306122449
+    },
+    "robust_immediate": {
+      "attempted_incidents": 80,
+      "executed_incidents": 66,
+      "executed_branches": 264,
+      "errors": 0,
+      "operational_risk_error_as_failure": {
+        "mean": 0.37136718750000003,
+        "lo": 0.2843618164062501,
+        "hi": 0.4610244140625,
+        "n_incidents": 80,
+        "confidence": 0.95,
+        "method": "Percentile bootstrap over incident means; branches stay clustered."
+      },
+      "success": 0.51875,
+      "action_coverage": 0.825,
+      "final_action_coverage": 0.759375,
+      "empirical_risk_successful_executions": 0.23802083333333332,
+      "prefix_failure": 0.07954545454545454,
+      "realized_failure": 0.21212121212121213,
+      "changed": 0.0,
+      "harm": 0.08712121212121213,
+      "total_cost": 1.0711414141414142,
+      "execution_and_scoring_s": 0.01172021742328952,
+      "model_guard_passed": null,
+      "model_absolute_risk_limited": null,
+      "conditional_model_minus_empirical": null,
+      "calibration_incidents": 0,
+      "oracle_recoverable_n": 49,
+      "oracle_recoverable_risk": {
+        "mean": 0.1465561224489796,
+        "lo": 0.09059311224489797,
+        "hi": 0.21192602040816325,
+        "n_incidents": 49,
+        "confidence": 0.95,
+        "method": "Percentile bootstrap over incident means; branches stay clustered."
+      },
+      "missed_recoverable_rate": 0.2653061224489796
+    },
+    "engineering_pd": {
+      "attempted_incidents": 80,
+      "executed_incidents": 66,
+      "executed_branches": 264,
+      "errors": 0,
+      "operational_risk_error_as_failure": {
+        "mean": 0.37203125000000004,
+        "lo": 0.28679150390625,
+        "hi": 0.457912109375,
+        "n_incidents": 80,
+        "confidence": 0.95,
+        "method": "Percentile bootstrap over incident means; branches stay clustered."
+      },
+      "success": 0.51875,
+      "action_coverage": 0.825,
+      "final_action_coverage": 0.759375,
+      "empirical_risk_successful_executions": 0.23882575757575755,
+      "prefix_failure": 0.07954545454545454,
+      "realized_failure": 0.23863636363636365,
+      "changed": 0.026515151515151516,
+      "harm": 0.07196969696969698,
+      "total_cost": 2.2148080808080812,
+      "execution_and_scoring_s": 0.012259959091986248,
+      "model_guard_passed": null,
+      "model_absolute_risk_limited": null,
+      "conditional_model_minus_empirical": null,
+      "calibration_incidents": 0,
+      "oracle_recoverable_n": 49,
+      "oracle_recoverable_risk": {
+        "mean": 0.15896045918367346,
+        "lo": 0.10242107780612245,
+        "hi": 0.225930325255102,
+        "n_incidents": 49,
+        "confidence": 0.95,
+        "method": "Percentile bootstrap over incident means; branches stay clustered."
+      },
+      "missed_recoverable_rate": 0.29081632653061223
+    }
+  },
+  "comparisons": {
+    "guarded_minus_robust_immediate": {
+      "mean": -0.0016992187499999998,
+      "lo": -0.005195312499999999,
+      "hi": 0.0012304687500000002,
+      "n_incidents": 80,
+      "confidence": 0.975,
+      "method": "Percentile bootstrap over incident means; branches stay clustered."
+    },
+    "guarded_minus_engineering_pd": {
+      "mean": -0.0023632812499999973,
+      "lo": -0.060961181640624994,
+      "hi": 0.050062500000000024,
+      "n_incidents": 80,
+      "confidence": 0.975,
+      "method": "Percentile bootstrap over incident means; branches stay clustered."
+    },
+    "guarded_minus_unguarded": {
+      "mean": -0.019003906249999997,
+      "lo": -0.033015624999999986,
+      "hi": -0.006796875000000001,
+      "n_incidents": 80,
+      "confidence": 0.95,
+      "method": "Percentile bootstrap over incident means; branches stay clustered."
+    }
+  },
+  "strata": {
+    "changed_short_deadline": {
+      "guarded": {
+        "n": 20,
+        "risk": 0.590546875
+      },
+      "unguarded": {
+        "n": 20,
+        "risk": 0.5771874999999999
+      },
+      "robust_immediate": {
+        "n": 20,
+        "risk": 0.5903125
+      },
+      "engineering_pd": {
+        "n": 20,
+        "risk": 0.5161718750000001
+      }
+    },
+    "high_ambiguity": {
+      "guarded": {
+        "n": 20,
+        "risk": 0.301328125
+      },
+      "unguarded": {
+        "n": 20,
+        "risk": 0.3203125
+      },
+      "robust_immediate": {
+        "n": 20,
+        "risk": 0.30140625
+      },
+      "engineering_pd": {
+        "n": 20,
+        "risk": 0.3275
+      }
+    },
+    "latent_confounding": {
+      "guarded": {
+        "n": 20,
+        "risk": 0.4417968749999999
+      },
+      "unguarded": {
+        "n": 20,
+        "risk": 0.45445312499999996
+      },
+      "robust_immediate": {
+        "n": 20,
+        "risk": 0.4417968749999999
+      },
+      "engineering_pd": {
+        "n": 20,
+        "risk": 0.3954687499999999
+      }
+    },
+    "low_ambiguity": {
+      "guarded": {
+        "n": 20,
+        "risk": 0.14499999999999996
+      },
+      "unguarded": {
+        "n": 20,
+        "risk": 0.202734375
+      },
+      "robust_immediate": {
+        "n": 20,
+        "risk": 0.151953125
+      },
+      "engineering_pd": {
+        "n": 20,
+        "risk": 0.24898437499999998
+      }
+    }
+  },
+  "denominator_note": "All requested incidents included. Unavailable/excluded/error branches count as risk1 and zero success/coverage by conservative convention, not as observed failures.",
+  "uncertainty_note": "Bootstrap resamples incident means, retaining their prefix branches as a cluster. Model-risk calibration is conditional on surviving prefixes; branch averaging estimates adaptive whole-episode risk.",
+  "mode": "fresh",
+  "status": "complete",
+  "source": "feedback_results.json",
+  "feedback_config": {
+    "observe_minutes": 2,
+    "screening_samples": 24,
+    "validation_samples": 1024,
+    "delta": 0.05,
+    "max_model_risk_increase": 0.01,
+    "min_utility_gain": 0.1,
+    "temperature": 0.1,
+    "log_bf_limit": 4.0,
+    "risk_bound": "bernstein"
+  },
+  "engineering_config": {
+    "lever": "u_air",
+    "kp": 1.2,
+    "kd": 0.0,
+    "target": 0.0
+  },
+  "completed_incidents": 80
+}

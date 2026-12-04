@@ -5,7 +5,62 @@ SNH'26 · AI · SNH-AI-01 · Harshdip Saha
 **[Open the app](https://causaltwin-decide-or-probe.streamlit.app/)** · [Live-input guide](docs/live-input.md) ·
 [Frozen v2 protocol](docs/signed-evaluation-protocol.md) · [Operator review](docs/operator-review.md)
 
-## New: complete-trajectory decisions and operator explanations
+## Research follow-up: act, observe, correct
+
+The **Act, observe, correct** tab adds a separate bounded-feedback experiment.
+Apply the robust cooling command immediately, observe up to two minutes, then
+compare one correction with continuing the **exact original absolute command**.
+All candidate increments remain anchored to the initial incident baseline.
+The independent paired validation concerns Monte Carlo error in a fitted mixture;
+it does not certify the causal model, future policy or field safety.
+
+The engineering comparator was tuned over 27 gain/lever configurations on separate
+development incidents. A second exact-discordance statistical guard was also tested
+on development data: it allowed changes but failed the preset risk/objective rule,
+so it was rejected. Both development runs are retained. The prospective experiment
+freezes the conservative Bernstein guard; neither alternative is promoted to live
+uploads by adding a replay tab. Human operator review remains pending.
+
+[Primary-source research](docs/research-next-controller.md) ·
+[Implemented method and limits](docs/feedback-method.md) ·
+[Development guard choice](docs/feedback-bound-selection.md) ·
+[Prospective protocol](docs/feedback-evaluation-protocol.md) ·
+[Frozen configuration](results/feedback_freeze.json).
+
+### Fresh feedback results · seeds 42000–42079
+
+80 requested incidents, 66 eligible generated incidents, 14 generator exclusions,
+four physical-prefix branches per method and incident, **0 preparation/policy errors**.
+The primary operational risk convention assigns exclusions risk1, not observed
+failures; all requested incidents remain in the denominator.
+
+| Policy | All-requested operational risk | Duration-weighted executed cost | Correction fraction |
+|---|---|---|---|
+| Guarded feedback | 0.3697 | 1.0824 | 10/264 (3.8%) |
+| Unguarded feedback | 0.3887 | 0.6816 | 81.8% |
+| Exact incumbent continuation | 0.3714 | 1.0711 | 0% |
+| Development-tuned engineering control | 0.3720 | 2.2148 | 2.7% |
+
+Guarded-minus-incumbent risk difference: **−0.00170 [−0.00520, +0.00123]**;
+guarded-minus-engineering: **−0.00236 [−0.06096, +0.05006]**, using paired incident
+97.5% intervals for the two primary comparisons. Neither establishes lower risk.
+The prespecified **secondary** guarded-minus-unguarded difference is
+**−0.01900 [−0.03302, −0.00680]** (pointwise95% interval). This supports the guard
+relative to unrestricted correction in this cohort, not field safety or a #1 ranking.
+Cost is illustrative effort; lower mean cost than engineering control is descriptive,
+not proof of risk noninferiority. No new controller is promoted to live uploads.
+
+[Raw episodes](results/feedback_results.json) ·
+[Summary, calibration, costs and strata](results/feedback_summary.json) ·
+[Readable results](results/feedback_results.md) ·
+[Run provenance](results/feedback_results.manifest.json).
+
+Reproduce at unchanged frozen source with a new output:
+`python scripts/eval_feedback.py --mode fresh --out results/reproduction/feedback.json`.
+The runner rejects changed frozen sources and existing outputs. Repeated seeds are
+reproduction, not fresh evidence.
+
+## Previous: complete-trajectory decisions and operator explanations
 
 The versioned **trajectory-selector-v1** compares acting immediately, probing, stabilizing
 while probing, and escalation over the **whole incident horizon**. It includes failures

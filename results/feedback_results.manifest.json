@@ -1,0 +1,145 @@
+{
+  "created_utc": "2026-12-04T03:42:11.558387+00:00",
+  "commit": "be8323437828b0dea6cf8396dc7b3c8bee0adaf5",
+  "source_sha256": {
+    "causaltwin/feedback.py": "003e1d6ce26f485ccb0d884bd7c03a02d597b9ade4b4103cefb62a9e7ac2ccea",
+    "causaltwin/feedback_evaluation.py": "4a482341db90d2d766ee7a6ea4d78125c6f460bcb67d37e76c4af58862e55ff8",
+    "causaltwin/trajectory.py": "df303cb7a025433e10e3eab5b805573115e89e810e3cbd006785de42e3c3b694",
+    "causaltwin/confidence.py": "a825cb5afc661b75297ffd83505a254747d74323adc064a7b748c008c71f7f20",
+    "causaltwin/engine.py": "39cac569609400a9f9ac6a32926974f6970b5155a29bb3d160111ff4b7a6d46b",
+    "causaltwin/plant.py": "c270b586737eb0a113b48a94027d394a37211a030db2debcee168e9245e8e068",
+    "causaltwin/pipeline.py": "9c4ca01da885bcb03b231dbeb222fe912caad90ab57accd8f4f6c4b9ad0041e3",
+    "causaltwin/discovery.py": "640e06a5f49308bc1d2618b0d52fa1dc0cb36bfb8ccc6cc33d9a35697bb477be",
+    "causaltwin/graph.py": "77a8975d57aa02648ce7a1e4b84e7e8255766088f93eeedd4ee111e795a49e74",
+    "causaltwin/reliability.py": "a30884b5032ed97c77b21015c3ea2f6f81802ef706433801b1f04da49dc6f7be",
+    "causaltwin/reliability_report.py": "74eb2e4e23c7e01327f3ee1d025859b31acea57b5f412088ca79cb19fad7b20c",
+    "scripts/eval_feedback.py": "1aefd4944d533585d10fdc65f7d7da9fc8c28dc639fe93d6d375cccc6f9b23d2",
+    "docs/feedback-evaluation-protocol.md": "e2b2c1c5b2d0e50762c907f6e87e3b7bcb8658a50d6ca7cf809fc1f70339f3ab",
+    "requirements.txt": "02aae96d77b4cc793c6d86e78b2dfcd2cb7b794377a02652ce967a3689c8a49a"
+  },
+  "source_hash_convention": "SHA256 with physical CRLF/CR normalized to LF; no files modified.",
+  "feedback_config": {
+    "observe_minutes": 2,
+    "screening_samples": 24,
+    "validation_samples": 1024,
+    "delta": 0.05,
+    "max_model_risk_increase": 0.01,
+    "min_utility_gain": 0.1,
+    "temperature": 0.1,
+    "log_bf_limit": 4.0,
+    "risk_bound": "bernstein"
+  },
+  "engineering_config": {
+    "lever": "u_air",
+    "kp": 1.2,
+    "kd": 0.0,
+    "target": 0.0
+  },
+  "legacy_cfg": {
+    "max_w": 0.02,
+    "max_worst": 0.05,
+    "M": 64,
+    "net": true,
+    "temper": 0.05,
+    "ar_lik": false,
+    "probe_temper": 1.0,
+    "min_evsi": 0.3,
+    "margin": 0.25
+  },
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "joblib": "1.6.0",
+    "tigramite": "5.2.10.1"
+  },
+  "policies": [
+    "guarded",
+    "unguarded",
+    "robust_immediate",
+    "engineering_pd"
+  ],
+  "protocol": "docs/feedback-evaluation-protocol.md",
+  "frozen_manifest": {
+    "created_utc": "2026-12-04T03:42:04.788767+00:00",
+    "commit": "19a57d7244ea428ac53d66dd256369709f11f331",
+    "source_sha256": {
+      "causaltwin/feedback.py": "003e1d6ce26f485ccb0d884bd7c03a02d597b9ade4b4103cefb62a9e7ac2ccea",
+      "causaltwin/feedback_evaluation.py": "4a482341db90d2d766ee7a6ea4d78125c6f460bcb67d37e76c4af58862e55ff8",
+      "causaltwin/trajectory.py": "df303cb7a025433e10e3eab5b805573115e89e810e3cbd006785de42e3c3b694",
+      "causaltwin/confidence.py": "a825cb5afc661b75297ffd83505a254747d74323adc064a7b748c008c71f7f20",
+      "causaltwin/engine.py": "39cac569609400a9f9ac6a32926974f6970b5155a29bb3d160111ff4b7a6d46b",
+      "causaltwin/plant.py": "c270b586737eb0a113b48a94027d394a37211a030db2debcee168e9245e8e068",
+      "causaltwin/pipeline.py": "9c4ca01da885bcb03b231dbeb222fe912caad90ab57accd8f4f6c4b9ad0041e3",
+      "causaltwin/discovery.py": "640e06a5f49308bc1d2618b0d52fa1dc0cb36bfb8ccc6cc33d9a35697bb477be",
+      "causaltwin/graph.py": "77a8975d57aa02648ce7a1e4b84e7e8255766088f93eeedd4ee111e795a49e74",
+      "causaltwin/reliability.py": "a30884b5032ed97c77b21015c3ea2f6f81802ef706433801b1f04da49dc6f7be",
+      "causaltwin/reliability_report.py": "74eb2e4e23c7e01327f3ee1d025859b31acea57b5f412088ca79cb19fad7b20c",
+      "scripts/eval_feedback.py": "1aefd4944d533585d10fdc65f7d7da9fc8c28dc639fe93d6d375cccc6f9b23d2",
+      "docs/feedback-evaluation-protocol.md": "e2b2c1c5b2d0e50762c907f6e87e3b7bcb8658a50d6ca7cf809fc1f70339f3ab",
+      "requirements.txt": "02aae96d77b4cc793c6d86e78b2dfcd2cb7b794377a02652ce967a3689c8a49a"
+    },
+    "source_hash_convention": "SHA256 with physical CRLF/CR normalized to LF; no files modified.",
+    "feedback_config": {
+      "observe_minutes": 2,
+      "screening_samples": 24,
+      "validation_samples": 1024,
+      "delta": 0.05,
+      "max_model_risk_increase": 0.01,
+      "min_utility_gain": 0.1,
+      "temperature": 0.1,
+      "log_bf_limit": 4.0,
+      "risk_bound": "bernstein"
+    },
+    "engineering_config": {
+      "lever": "u_air",
+      "kp": 1.2,
+      "kd": 0.0,
+      "target": 0.0
+    },
+    "legacy_cfg": {
+      "max_w": 0.02,
+      "max_worst": 0.05,
+      "M": 64,
+      "net": true,
+      "temper": 0.05,
+      "ar_lik": false,
+      "probe_temper": 1.0,
+      "min_evsi": 0.3,
+      "margin": 0.25
+    },
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "joblib": "1.6.0",
+      "tigramite": "5.2.10.1"
+    },
+    "policies": [
+      "guarded",
+      "unguarded",
+      "robust_immediate",
+      "engineering_pd"
+    ],
+    "protocol": "docs/feedback-evaluation-protocol.md",
+    "count": 80,
+    "start_seed": 42000,
+    "branches": 4,
+    "score_samples": 160,
+    "jobs": 4,
+    "bootstrap_samples": 2000,
+    "status": "Frozen before fresh execution.",
+    "engineering_selection_source": "results\\feedback_engineering_tuning_final.json",
+    "engineering_selection_sha256": "08719704a8f637a71e3be4b3ff0280fbaa7f11d3a181b073f26231bc414baa6f"
+  },
+  "status": "Execution started; completion recorded in summary.",
+  "count": 80,
+  "start_seed": 42000,
+  "branches": 4,
+  "score_samples": 160,
+  "jobs": 4
+}

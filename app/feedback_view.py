@@ -115,15 +115,19 @@ def feedback_evidence(root):
         st.info('Feedback incident replays pending: no saved incident results are available yet.')
         return
     available = [record for record in records if any(row.get('policy') == 'guarded' and 'error' not in row for row in record.get('rows', []))]
+    available.sort(key=lambda record: not any(row.get('policy')=='guarded' and row.get('changed')
+                                             and 'error' not in row for row in record.get('rows',[])))
     st.caption(f'{len(available)} of {len(records)} requested incidents have guarded branches available for replay. '
                'Replay availability is not success; errors and exclusions stay in the summary denominator.')
     if not available:
         st.info('No guarded branch is available for replay; retain the reported exclusions/errors.')
         return
     labels = {f"Seed {record['seed']} · {record['stratum'].replace('_', ' ')}": record for record in available}
+    st.caption('Example ordering prioritizes recorded corrections after evaluation; it is not a random sample. All available incidents remain selectable.')
     record = labels[st.selectbox('Feedback incident', list(labels))]
     branches = [row for row in record['rows'] if row.get('policy') == 'guarded' and 'error' not in row]
-    selected = st.selectbox('Feedback observation branch', list(range(len(branches))),
+    default_branch=next((i for i,row in enumerate(branches) if row.get('changed')),0)
+    selected = st.selectbox('Feedback observation branch', list(range(len(branches))), index=default_branch,
                             format_func=lambda i: f"Branch {branches[i].get('branch', i)}", key=f"feedback_branch_{record['seed']}")
     row = branches[selected]
     explanation = model_explanation(record, row)

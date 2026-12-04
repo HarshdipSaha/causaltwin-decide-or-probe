@@ -1,0 +1,95 @@
+{
+  "schema_version": "feedback-operator-review-v1",
+  "policy_version": "act-observe-correct-v1",
+  "seed": 42000,
+  "branch": 0,
+  "horizon_minutes": 30,
+  "elapsed_minutes": 2,
+  "original_base": {
+    "u_chw": 0.11259626270006196,
+    "u_pump": 0.05375394998161713,
+    "u_air": 0.035916332937832585
+  },
+  "initial_fix": [
+    "u_pump",
+    0.8400000000000001,
+    0.42000000000000004
+  ],
+  "final_fix": [
+    "u_pump",
+    1.56,
+    0.78
+  ],
+  "initial_forced_absolute": {
+    "u_pump": 0.8937539499816172
+  },
+  "final_forced_absolute": {
+    "u_pump": 1.6137539499816171
+  },
+  "correction": {
+    "kind": "MODEL_GUARDED",
+    "candidate_fix": [
+      "u_pump",
+      1.56,
+      0.78
+    ],
+    "incumbent_fix": [
+      "u_pump",
+      0.8400000000000001,
+      0.42000000000000004
+    ],
+    "selected_fix": [
+      "u_pump",
+      1.56,
+      0.78
+    ],
+    "changed": true,
+    "model_risk": 0.033403302627878814,
+    "incumbent_model_risk": 0.11123043560326701,
+    "candidate_model_risk": 0.033403302627878814,
+    "model_risk_difference_upper": -0.03859562744450591,
+    "model_utility_gain_lower": 0.8218688233351772,
+    "model_guard_passed": true,
+    "world_point_no_harm": true,
+    "validation_samples": 1024,
+    "risk_bound_method": "bernstein",
+    "discordance_counts": null,
+    "reason": "Correction passed a conditional fitted-mixture MC comparison.",
+    "confidence_scope": "Selected-pair fitted-mixture Monte Carlo bound only; no model-error, causal, whole-policy or field safety guarantee.",
+    "backup_status": "MODEL_RISK_WITHIN_TARGET"
+  },
+  "execution_authorized": false,
+  "forecast_readiness": "NOT_EVALUATED",
+  "empirical_intervention_safety": "NOT_ESTABLISHED",
+  "assumptions": [
+    "Documented cooling topology and one-minute sensor cadence apply; temperatures are deviations from nominal, with rack nominal 26\u00b0C and failure threshold 32\u00b0C.",
+    "Positive effort means more cooling. The original one-lever menu and site-specific absolute command limits apply.",
+    "All commands are original-base plus the selected increment. Retaining the incumbent means holding its exact absolute command, not releasing it or adding another increment.",
+    "The initial command is active for up to two observed minutes, stopping sooner at a failure or deadline; the 30-minute episode includes that time and 28 minutes remain at this checkpoint.",
+    "The fitted world family, current regime and modeled disturbances may miss mechanisms shared by every world.",
+    "The paired selected-candidate comparison concerns Monte Carlo error conditional on the fitted mixture. It does not bound model error, whole-policy risk or field safety.",
+    "A relative guard approval can coexist with high absolute modeled risk. Retaining the incumbent does not establish a safe backup."
+  ],
+  "evidence_that_would_change_recommendation": [
+    "Current-regime logs of commands and achieved sensor/actuator responses, plus independent intervention-risk calibration, could invalidate the predicted correction or incumbent effect.",
+    "Independent model-error or mechanism evidence could require a new model family; more simulation samples or posterior agreement cannot repair a missing mechanism.",
+    "Verified absolute limits, actuator direction/latency, remaining deadline and an approved site rollback/escalation procedure are required before any operator-authorized change."
+  ],
+  "monitoring": {
+    "cadence_minutes": 1,
+    "remaining_minutes": 28,
+    "instruction": "Inspect rack/local sensors, load and achieved actuator settings at each one-minute sample; follow faster site monitoring if required. Reassess at every change without waiting for the horizon."
+  },
+  "escalation": {
+    "owner": "Responsible site operator / facilities incident lead; site contact required.",
+    "triggers": [
+      "Measured rack inlet exceeds 32\u00b0C or a stricter site alarm is reached.",
+      "Temperature worsens, response is absent/reversed, observations contradict the model, data is stale or no reviewed action fits the deadline."
+    ],
+    "instruction": "Notify the responsible operator and follow the site incident/stabilization procedure immediately. Use a preapproved rollback only when safe; the app supplies no universally safe fallback setpoint."
+  },
+  "operator_review": {
+    "status": "PENDING_REAL_HUMAN_REVIEW",
+    "feedback_recorded": false
+  }
+}
