@@ -5,6 +5,37 @@ SNH'26 · AI · SNH-AI-01 · Harshdip Saha
 **[Open the app](https://causaltwin-decide-or-probe.streamlit.app/)** · [Live-input guide](docs/live-input.md) ·
 [Frozen v2 protocol](docs/signed-evaluation-protocol.md) · [Operator review](docs/operator-review.md)
 
+## Which fitted mechanisms survive interventions?
+
+**Analyse logs** compares linear, quadratic and saturating equations on later
+observations. Family selection uses an inner chronological split. The app shows
+per-signal one-step error and recursive rack forecast error on the independent
+suffix. Action recommendations continue to use the existing linear controller.
+
+On the physical Causal Chamber light tunnel, quadratic equations improved
+reference tuning error but lost to the linear baseline on all six held-out RGB
+intervention experiments. Across 6,000 measurements, mean experiment RMSE was
+6,494 for quadratic and 1,459 for linear. Mean absolute error in the predicted
+shift from reference was 5,857 and 413, respectively, in recorded `ir_1` units.
+Each experiment changed the range of one randomized control beyond the reference
+range. The acquisition protocol measures immediately after setting the controls,
+so these results describe the recorded response under that protocol.
+
+The frozen cooling pilot attempted 40 incidents. Five missed the generator's
+eligibility rule and all 35 eligible incidents completed. Mean simulator risk
+was 23.26% with linear mechanisms, 33.21% after selecting nonlinear mechanisms,
+and 23.87% when the planner kept both families and used the higher predicted
+risk. The three policies resolved 21, 15 and 20 incidents, respectively, and
+each caused one harmful outcome relative to no change. The pilot evaluated
+immediate actions with a shared 18-command grid. It supports keeping the live
+controller linear and using the new mechanism comparison as a diagnostic.
+
+[Cooling pilot freeze](results/nonlinear_freeze.json) ·
+[Cooling pilot results](results/nonlinear_fresh_retained.summary.json) ·
+[Hardware protocol](docs/external-light-tunnel-protocol.md) ·
+[Per-experiment results](results/light_tunnel_results.json) ·
+[Related repositories and design choices](docs/research-nonlinear-related-repos.md)
+
 ## Research follow-up: act, observe, correct
 
 The **Act, observe, correct** tab adds a separate bounded-feedback experiment.

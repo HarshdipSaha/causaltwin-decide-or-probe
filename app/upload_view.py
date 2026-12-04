@@ -10,6 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from app.operator_view import LEVERS, VERDICTS
+from causaltwin.nonlinear import VERSION as MECHANISM_AUDIT_VERSION
 from causaltwin.observed import MAX_ROWS, validate_logs
 from causaltwin.operator import EXPLANATION_VERSION
 from causaltwin.readiness import ANALYSIS_VERSION
@@ -21,11 +22,13 @@ def analyse_current_logs(frame):
     from causaltwin import observed
     with _ANALYSIS_MODULE_LOCK:
         if (getattr(observed,'ANALYSIS_VERSION',None) != ANALYSIS_VERSION
-                or getattr(observed, 'EXPLANATION_VERSION', None) != EXPLANATION_VERSION):
+                or getattr(observed, 'EXPLANATION_VERSION', None) != EXPLANATION_VERSION
+                or getattr(observed, 'MECHANISM_AUDIT_VERSION', None) != MECHANISM_AUDIT_VERSION):
             observed=importlib.reload(observed)
         analyse=observed.analyse_logs
     result=analyse(frame)
-    required={'analysis_version','audit','support','readiness','training_rows','withheld_rows','raw_model_kind','operator_explanation'}
+    required={'analysis_version','audit','support','readiness','training_rows','withheld_rows',
+              'raw_model_kind','operator_explanation','mechanism_audit'}
     if result.get('analysis_version') != ANALYSIS_VERSION or not required.issubset(result):
         raise ValueError('The live analysis module is still updating. Reload the app and analyse again.')
     return result
@@ -72,7 +75,8 @@ def uploaded_logs(root):
     if frame['rk'].iloc[-1] > 6:
         st.warning("The last measured rack temperature already exceeds 32°C. A future-risk forecast cannot undo an existing threshold breach.")
     confirmed = st.checkbox("These logs use the cooling topology, one-minute cadence and units described above.")
-    digest = hashlib.sha256(raw + ANALYSIS_VERSION.encode() + EXPLANATION_VERSION.encode()).hexdigest()
+    digest = hashlib.sha256(raw + ANALYSIS_VERSION.encode() + EXPLANATION_VERSION.encode()
+                            + MECHANISM_AUDIT_VERSION.encode()).hexdigest()
     if st.button("Discover and analyse these logs", type="primary", disabled=not confirmed):
         try:
             with st.spinner("Discovering graph extensions, fitting worlds and evaluating interventions…"):

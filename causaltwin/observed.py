@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from .plant import NODES
+from .nonlinear import VERSION as MECHANISM_AUDIT_VERSION, audit_mechanisms
 from .operator import EXPLANATION_VERSION, explain_incident
 from .readiness import ANALYSIS_VERSION
 
@@ -114,14 +115,13 @@ def analyse_logs(frame):
     # Graph discovery, inner mechanism selection and refitting use the prefix;
     # the audit suffix is never used to pick a family or graph.
     if plan['available'] and len(post) >= 120:
-        from .nonlinear import audit_mechanisms
         reference = worlds[int(np.argmax(weights))]
         try:
             result['mechanism_audit'] = audit_mechanisms(
                 reference, A, dep, post, np.arange(train_end, len(A)))
         except (ValueError, np.linalg.LinAlgError) as exc:
             result['mechanism_audit'] = {'available':False,
-                'reason':'Mechanism comparison unavailable: ' + str(exc)}
+                'reason':str(exc)}
     else:
         result['mechanism_audit'] = {'available':False,
             'reason':'Reserve independent forecast windows and at least 120 current-regime training rows first.'}
