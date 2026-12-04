@@ -5,6 +5,31 @@ SNH'26 · AI · SNH-AI-01 · Harshdip Saha
 **[Open the app](https://causaltwin-decide-or-probe.streamlit.app/)** · [Live-input guide](docs/live-input.md) ·
 [Frozen v2 protocol](docs/signed-evaluation-protocol.md) · [Operator review](docs/operator-review.md)
 
+## Independent cooling pilot
+
+We ran two matched development studies on the official BOPTEST BESTEST Air
+emulator. Each pair took the same opening cooling action. Only the reading arm
+could use a new measurement to choose its follow-up.
+
+- **Room temperature:** The two branches differed in whether they met the target
+  on 8 of 16 days. The reading changed zero out-of-day choices. Both policies
+  met the target on 6 of 16 days.
+- **Actual airflow:** Under declared fan or supply-temperature restrictions, the
+  reading changed 12 of 24 choices. Mean discomfort fell from 1.010 to 0.411
+  degree-hours, while mean HVAC energy rose from 0.0158 to 0.0184 kWh/m².
+  Both policies and immediate engineering feedback met the target in 2 of 24
+  cases. In 22 cases the room was already beyond the breach threshold when the
+  decision began.
+
+Both pilots missed the predeclared gate, so the reserved days remain unused.
+The airflow result shows that the measurement changed actions in this emulator.
+The decision timing and energy trade-off prevented a win on the primary target.
+The **Act, observe, correct** tab shows the paired development trajectories.
+
+[Cooling protocol](docs/boptest-cooling-protocol.md) ·
+[Temperature pilot](results/boptest_probe_pilot.json) ·
+[Airflow pilot](results/boptest_airflow_pilot.json)
+
 ## Independent test of the next reading
 
 The **Act, observe, correct** tab includes a matched test on Farama’s

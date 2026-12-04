@@ -1,4 +1,4 @@
-from causaltwin.boptest_probe import Action, assess, pilot_gate, same_prefix
+from causaltwin.boptest_probe import Action, RestrictedCooling, assess, features, pilot_gate, same_prefix
 
 
 def test_native_overrides_apply_both_activators_and_kelvin_setpoint():
@@ -29,3 +29,17 @@ def test_pilot_gate_counts_rescues_and_worsenings():
     pair = {"blind": bad, "reading": good}
     assert pilot_gate([pair, pair])["proceed"]
     assert not pilot_gate([pair, pair, {"blind": good, "reading": bad}])["proceed"]
+
+
+def test_actuator_faults_limit_achieved_commands_and_airflow_is_the_only_extra_feature():
+    class Recorder:
+        def advance(self, action):
+            return action
+
+    pulse = Action(.55, 18.)
+    assert RestrictedCooling(Recorder(), "airflow").advance(pulse) == Action(.34, 18.)
+    assert RestrictedCooling(Recorder(), "supply").advance(pulse) == Action(.55, 20.)
+    initial = {"zone_c": 26., "outdoor_c": 30., "solar": 400.}
+    checkpoint = {"zone_c": 24., "airflow_kg_s": .18}
+    assert features(initial).tolist() == [26., 30., 400.]
+    assert features(initial, checkpoint, "airflow").tolist() == [26., 30., 400., .18]

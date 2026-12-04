@@ -129,9 +129,11 @@ with tab_trajectory:
     from app.trajectory_view import trajectory_incident
     trajectory_incident(RES)
 with tab_feedback:
+    from app.boptest_view import boptest_evidence
     from app.checkpoint_view import checkpoint_evidence
     from app.commissioned_view import commissioned_evidence
     from app.feedback_view import feedback_evidence
+    boptest_evidence(RES)
     checkpoint_evidence(RES)
     commissioned_evidence(RES)
     feedback_evidence(RES)
