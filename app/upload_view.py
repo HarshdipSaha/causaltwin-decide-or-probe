@@ -151,3 +151,4 @@ def uploaded_logs(root):
                                    'Trial risk':trial['world_risks'][i]} for i,w in enumerate(result['worlds'])]),
                      hide_index=True,width='stretch')
     st.download_button("Download analysis JSON",json.dumps(result,indent=2),"cooling_analysis.json","application/json")
+    return result

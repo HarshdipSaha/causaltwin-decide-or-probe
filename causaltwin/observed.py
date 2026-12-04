@@ -110,4 +110,19 @@ def analyse_logs(frame):
             'cfg': dict(CFG), 'min_world_weight': MIN_WORLD_WEIGHT,
             'latest_rack_deviation': float(A[-1, IDX['rk']])}
     result['operator_explanation'] = explain_incident(result)
+    # Additional model criticism is kept separate from the incumbent action/risk.
+    # Graph discovery, inner mechanism selection and refitting use the prefix;
+    # the audit suffix is never used to pick a family or graph.
+    if plan['available'] and len(post) >= 120:
+        from .nonlinear import audit_mechanisms
+        reference = worlds[int(np.argmax(weights))]
+        try:
+            result['mechanism_audit'] = audit_mechanisms(
+                reference, A, dep, post, np.arange(train_end, len(A)))
+        except (ValueError, np.linalg.LinAlgError) as exc:
+            result['mechanism_audit'] = {'available':False,
+                'reason':'Mechanism comparison unavailable: ' + str(exc)}
+    else:
+        result['mechanism_audit'] = {'available':False,
+            'reason':'Reserve independent forecast windows and at least 120 current-regime training rows first.'}
     return result

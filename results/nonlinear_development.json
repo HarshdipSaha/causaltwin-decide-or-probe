@@ -1,0 +1,395 @@
+[
+  {
+    "seed": 51000,
+    "stratum": "low_ambiguity",
+    "policies": {},
+    "horizon": 30,
+    "excluded": true,
+    "reason": "Dangerous-incident generator eligibility rule failed."
+  },
+  {
+    "seed": 51001,
+    "stratum": "high_ambiguity",
+    "policies": {},
+    "horizon": 30,
+    "excluded": true,
+    "reason": "Dangerous-incident generator eligibility rule failed."
+  },
+  {
+    "seed": 51002,
+    "stratum": "latent_confounding",
+    "policies": {
+      "linear": {
+        "fix": [
+          "u_chw",
+          3.6,
+          3.0
+        ],
+        "kind": "UNVERIFIED",
+        "model_risk": 0.3041204476779078,
+        "model_worst": 0.265625,
+        "worlds": 22,
+        "selected_nonlinear_nodes": 0,
+        "true_risk": 0.1484375,
+        "absolute_risk_error": 0.1556829476779078,
+        "success": true,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": false,
+        "cost": 3.0,
+        "seconds": 1.0328604000096675
+      },
+      "nonlinear": {
+        "fix": [
+          "u_chw",
+          3.6,
+          3.0
+        ],
+        "kind": "UNVERIFIED",
+        "model_risk": 0.3041204476779078,
+        "model_worst": 0.265625,
+        "worlds": 22,
+        "selected_nonlinear_nodes": 22,
+        "true_risk": 0.1484375,
+        "absolute_risk_error": 0.1556829476779078,
+        "success": true,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": false,
+        "cost": 3.0,
+        "seconds": 1.7733907000219915
+      }
+    },
+    "horizon": 30,
+    "no_change_risk": 0.8125,
+    "oracle_grid_risk": 0.033203125,
+    "recoverable": true,
+    "score_samples": 512
+  },
+  {
+    "seed": 51003,
+    "stratum": "changed_short_deadline",
+    "policies": {
+      "linear": {
+        "fix": [
+          "u_chw",
+          3.0,
+          2.5
+        ],
+        "kind": "UNVERIFIED",
+        "model_risk": 0.3900118618320262,
+        "model_worst": 0.84375,
+        "worlds": 22,
+        "selected_nonlinear_nodes": 0,
+        "true_risk": 0.294921875,
+        "absolute_risk_error": 0.09508998683202619,
+        "success": false,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": true,
+        "cost": 2.5,
+        "seconds": 0.4969251999864355
+      },
+      "nonlinear": {
+        "fix": [
+          "u_chw",
+          0.6,
+          0.49999999999999994
+        ],
+        "kind": "UNVERIFIED",
+        "model_risk": 0.11493222778479291,
+        "model_worst": 0.25,
+        "worlds": 22,
+        "selected_nonlinear_nodes": 22,
+        "true_risk": 0.57421875,
+        "absolute_risk_error": 0.4592865222152071,
+        "success": false,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": true,
+        "cost": 0.49999999999999994,
+        "seconds": 0.797037399985129
+      }
+    },
+    "horizon": 10,
+    "no_change_risk": 0.548828125,
+    "oracle_grid_risk": 0.05859375,
+    "recoverable": true,
+    "score_samples": 512
+  },
+  {
+    "seed": 51004,
+    "stratum": "low_ambiguity",
+    "policies": {},
+    "horizon": 30,
+    "excluded": true,
+    "reason": "Dangerous-incident generator eligibility rule failed."
+  },
+  {
+    "seed": 51005,
+    "stratum": "high_ambiguity",
+    "policies": {},
+    "horizon": 30,
+    "excluded": true,
+    "reason": "Dangerous-incident generator eligibility rule failed."
+  },
+  {
+    "seed": 51006,
+    "stratum": "latent_confounding",
+    "policies": {
+      "linear": {
+        "fix": [
+          "u_pump",
+          3.6,
+          1.7999999999999998
+        ],
+        "kind": "UNVERIFIED",
+        "model_risk": 0.16562500001257333,
+        "model_worst": 0.109375,
+        "worlds": 22,
+        "selected_nonlinear_nodes": 0,
+        "true_risk": 0.107421875,
+        "absolute_risk_error": 0.058203125012573326,
+        "success": true,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": false,
+        "cost": 1.7999999999999998,
+        "seconds": 1.2201058000209741
+      },
+      "nonlinear": {
+        "fix": null,
+        "kind": "ABSTAIN",
+        "model_risk": 0.06458333334138414,
+        "model_worst": 0.0,
+        "worlds": 22,
+        "selected_nonlinear_nodes": 49,
+        "true_risk": 0.6171875,
+        "absolute_risk_error": 0.5526041666586159,
+        "success": false,
+        "harm": false,
+        "action": false,
+        "missed_recoverable": true,
+        "cost": 0.0,
+        "seconds": 1.5703476000053342
+      }
+    },
+    "horizon": 30,
+    "no_change_risk": 0.6171875,
+    "oracle_grid_risk": 0.05859375,
+    "recoverable": true,
+    "score_samples": 512
+  },
+  {
+    "seed": 51007,
+    "stratum": "changed_short_deadline",
+    "policies": {
+      "linear": {
+        "fix": [
+          "u_air",
+          2.4,
+          1.5999999999999999
+        ],
+        "kind": "UNVERIFIED",
+        "model_risk": 0.45863435615807846,
+        "model_worst": 0.5625,
+        "worlds": 22,
+        "selected_nonlinear_nodes": 0,
+        "true_risk": 0.380859375,
+        "absolute_risk_error": 0.07777498115807846,
+        "success": false,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": false,
+        "cost": 1.5999999999999999,
+        "seconds": 0.3765721000090707
+      },
+      "nonlinear": {
+        "fix": [
+          "u_air",
+          2.4,
+          1.5999999999999999
+        ],
+        "kind": "UNVERIFIED",
+        "model_risk": 0.45134269172309316,
+        "model_worst": 0.5625,
+        "worlds": 22,
+        "selected_nonlinear_nodes": 44,
+        "true_risk": 0.380859375,
+        "absolute_risk_error": 0.07048331672309316,
+        "success": false,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": false,
+        "cost": 1.5999999999999999,
+        "seconds": 0.6769664000021294
+      }
+    },
+    "horizon": 10,
+    "no_change_risk": 0.54296875,
+    "oracle_grid_risk": 0.361328125,
+    "recoverable": false,
+    "score_samples": 512
+  },
+  {
+    "seed": 51008,
+    "stratum": "low_ambiguity",
+    "policies": {
+      "linear": {
+        "fix": [
+          "u_air",
+          3.6,
+          2.4000000000000004
+        ],
+        "kind": "DECIDE",
+        "model_risk": 0.015625,
+        "model_worst": 0.015625,
+        "worlds": 14,
+        "selected_nonlinear_nodes": 0,
+        "true_risk": 0.015625,
+        "absolute_risk_error": 0.0,
+        "success": true,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": false,
+        "cost": 2.4000000000000004,
+        "seconds": 0.7605242000136059
+      },
+      "nonlinear": {
+        "fix": [
+          "u_air",
+          3.6,
+          2.4000000000000004
+        ],
+        "kind": "DECIDE",
+        "model_risk": 0.015625,
+        "model_worst": 0.015625,
+        "worlds": 14,
+        "selected_nonlinear_nodes": 0,
+        "true_risk": 0.015625,
+        "absolute_risk_error": 0.0,
+        "success": true,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": false,
+        "cost": 2.4000000000000004,
+        "seconds": 0.7300601000024471
+      }
+    },
+    "horizon": 30,
+    "no_change_risk": 0.88671875,
+    "oracle_grid_risk": 0.009765625,
+    "recoverable": true,
+    "score_samples": 512
+  },
+  {
+    "seed": 51009,
+    "stratum": "high_ambiguity",
+    "policies": {},
+    "horizon": 30,
+    "excluded": true,
+    "reason": "Dangerous-incident generator eligibility rule failed."
+  },
+  {
+    "seed": 51010,
+    "stratum": "latent_confounding",
+    "policies": {
+      "linear": {
+        "fix": [
+          "u_pump",
+          1.2,
+          0.5999999999999999
+        ],
+        "kind": "UNVERIFIED",
+        "model_risk": 0.36812827478918503,
+        "model_worst": 0.796875,
+        "worlds": 22,
+        "selected_nonlinear_nodes": 0,
+        "true_risk": 0.65625,
+        "absolute_risk_error": 0.28812172521081497,
+        "success": false,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": false,
+        "cost": 0.5999999999999999,
+        "seconds": 1.2642813999846112
+      },
+      "nonlinear": {
+        "fix": [
+          "u_pump",
+          0.6,
+          0.29999999999999993
+        ],
+        "kind": "UNVERIFIED",
+        "model_risk": 0.3790785824130164,
+        "model_worst": 0.796875,
+        "worlds": 22,
+        "selected_nonlinear_nodes": 30,
+        "true_risk": 0.71484375,
+        "absolute_risk_error": 0.3357651675869836,
+        "success": false,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": false,
+        "cost": 0.29999999999999993,
+        "seconds": 1.4181765000103042
+      }
+    },
+    "horizon": 30,
+    "no_change_risk": 0.8203125,
+    "oracle_grid_risk": 0.2265625,
+    "recoverable": false,
+    "score_samples": 512
+  },
+  {
+    "seed": 51011,
+    "stratum": "changed_short_deadline",
+    "policies": {
+      "linear": {
+        "fix": [
+          "u_chw",
+          0.6,
+          0.49999999999999994
+        ],
+        "kind": "UNVERIFIED",
+        "model_risk": 0.15215847589841108,
+        "model_worst": 0.390625,
+        "worlds": 22,
+        "selected_nonlinear_nodes": 0,
+        "true_risk": 0.37109375,
+        "absolute_risk_error": 0.21893527410158892,
+        "success": false,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": true,
+        "cost": 0.49999999999999994,
+        "seconds": 0.32808020000811666
+      },
+      "nonlinear": {
+        "fix": [
+          "u_chw",
+          0.6,
+          0.49999999999999994
+        ],
+        "kind": "UNVERIFIED",
+        "model_risk": 0.15215847589841108,
+        "model_worst": 0.390625,
+        "worlds": 22,
+        "selected_nonlinear_nodes": 0,
+        "true_risk": 0.37109375,
+        "absolute_risk_error": 0.21893527410158892,
+        "success": false,
+        "harm": false,
+        "action": true,
+        "missed_recoverable": true,
+        "cost": 0.49999999999999994,
+        "seconds": 0.6561117999954149
+      }
+    },
+    "horizon": 10,
+    "no_change_risk": 0.59765625,
+    "oracle_grid_risk": 0.09375,
+    "recoverable": true,
+    "score_samples": 512
+  }
+]

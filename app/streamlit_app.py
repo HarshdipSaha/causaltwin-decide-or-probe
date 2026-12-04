@@ -29,6 +29,41 @@ def load_json(name):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
+def mechanism_diagnostic(result):
+    audit = (result or {}).get('mechanism_audit')
+    if audit is None:
+        return
+    with st.expander('Compare mechanism families · observational diagnostic'):
+        if not audit.get('available'):
+            st.caption('Mechanism comparison unavailable: ' + audit.get('reason', 'Insufficient independent observations.'))
+            return
+        st.caption(f"Single reference graph: {audit['graph']}. "
+                   f"{audit['training_rows']} training rows; {audit['independent_test_rows']} held-out later test rows. "
+                   'This is an observational prediction diagnostic, not an intervention trial.')
+        st.markdown('**Conditional one-step prediction**')
+        conditional = audit['conditional_one_step']
+        left, right = st.columns(2)
+        left.metric('Linear one-step MAE', f"{conditional['linear_mae']:.3f}")
+        right.metric('Selected-family one-step MAE', f"{conditional['nonlinear_mae']:.3f}")
+        st.caption('Conditions on measured parent values at each test row. These averages combine signals in their native units; '
+                   'per-signal errors appear below.')
+        st.markdown('**Recursive rack prediction**')
+        recursive = audit['recursive_rack_mae']
+        left, right = st.columns(2)
+        left.metric('Linear recursive rack MAE', f"{recursive['linear']:.3f} °C")
+        right.metric('Selected-family recursive rack MAE', f"{recursive['nonlinear']:.3f} °C")
+        st.caption('Forecasts use only history before each reserved block. Better conditional one-step fit may not improve recursive forecasts.')
+        per_node = conditional['per_node_mae']
+        st.dataframe(pd.DataFrame([{
+            'Signal': node, 'Selected family': report['selected_family'],
+            'Linear one-step MAE': per_node['linear'].get(node),
+            'Selected-family one-step MAE': per_node['nonlinear'].get(node),
+        } for node, report in audit['mechanisms'].items()]), hide_index=True, width='stretch')
+        st.caption('The selected-family comparison can retain a linear equation for a signal. ' + audit['limitation'])
+        st.write('Existing action-risk estimates and recommendations still use the linear reference worlds. '
+                 'This diagnostic does not promote a new controller or establish intervention-risk calibration or field safety.')
+
+
 from app.operator_view import incident, scoreboard
 
 with tab_case:
@@ -37,7 +72,8 @@ with tab_board:
     scoreboard(RES)
 with tab_upload:
     from app.upload_view import uploaded_logs
-    uploaded_logs(RES)
+    current_analysis = uploaded_logs(RES)
+    mechanism_diagnostic(current_analysis)
 with tab_trajectory:
     from app.trajectory_view import trajectory_incident
     trajectory_incident(RES)
