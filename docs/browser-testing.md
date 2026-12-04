@@ -8,6 +8,7 @@ From the repository root, use the Playwright skill executor or install a local d
 ```powershell
 npm install --no-save --no-package-lock playwright
 npx playwright install chromium
+python -m pip install -r app/requirements.txt
 python -m streamlit run app/streamlit_app.py --server.headless true --server.port 8510
 # In another terminal:
 node scripts/browser_qa.js

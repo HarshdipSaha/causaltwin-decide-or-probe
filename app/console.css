@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --ct-bg: #0b171e;
+  --ct-panel: #12232b;
+  --ct-rule: #304955;
+  --ct-ink: #e9f2f2;
+  --ct-muted: #a2b6be;
+  --ct-mint: #6eddcc;
+  --ct-amber: #f8b56e;
+}
+
+.stApp { font-family: "IBM Plex Sans", sans-serif; }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stMainBlockContainer"], .block-container {
+  max-width: 1320px;
+  padding-top: 2.8rem;
+  padding-bottom: 4rem;
+}
+.stApp :is(h1, h2, h3) { color: var(--ct-ink); }
+.stApp :is(h2, h3) { font-family: "IBM Plex Sans", sans-serif; letter-spacing: -.025em; }
+.stApp [data-testid="stCaptionContainer"],
+.stApp [data-testid="stCaptionContainer"] p { color: var(--ct-muted); }
+.stApp :is(a, button, input):focus-visible { outline: 2px solid var(--ct-mint); outline-offset: 3px; }
+::selection { background: #24554f; color: #fff; }
+
+.ct-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  padding: .65rem 0;
+  border-top: 2px solid var(--ct-mint);
+  border-bottom: 1px solid var(--ct-rule);
+  font-weight: 600;
+  color: var(--ct-muted);
+}
+.ct-masthead a { color: var(--ct-ink); text-underline-offset: .2em; font-size: .84rem; }
+.ct-links { display: flex; gap: 1.25rem; }
+.ct-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, .8fr);
+  gap: clamp(1.4rem, 4vw, 4.75rem);
+  align-items: end;
+  padding: clamp(1.75rem, 4.7vw, 3.7rem) 0 clamp(1.65rem, 3.5vw, 2.5rem);
+}
+.ct-hero h1 {
+  padding: 0;
+  margin: 0 0 .65rem;
+  font: 600 clamp(3.25rem, 6.8vw, 6rem)/.92 "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  color: var(--ct-ink);
+}
+.ct-hero h1 span { color: var(--ct-mint); }
+.ct-hero p { color: var(--ct-muted); font: 400 1.08rem/1.55 "IBM Plex Sans", sans-serif; margin: 0; max-width: 47ch; }
+.ct-evidence {
+  position: relative;
+  border-top: 1px solid var(--ct-rule);
+  border-bottom: 1px solid var(--ct-rule);
+  padding: .9rem 0 .8rem;
+}
+.ct-evidence::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto 0;
+  width: 3.2rem;
+  height: 1px;
+  background: var(--ct-amber);
+  transform-origin: left;
+  animation: ct-scan .65s cubic-bezier(.12,.75,.18,1) both;
+}
+.ct-evidence h2 { font: 600 1.04rem "IBM Plex Sans", sans-serif; padding: 0; margin: 0 0 .52rem; }
+.ct-evidence dl { margin: 0; }
+.ct-evidence dl div { display: grid; grid-template-columns: max-content 1fr; gap: .8rem; padding: .22rem 0; }
+.ct-evidence dt { color: var(--ct-ink); font-weight: 600; }
+.ct-evidence dd { color: var(--ct-muted); margin: 0; }
+[data-testid="stTabs"] [role="tablist"] { gap: clamp(.5rem, 1.5vw, 1.4rem); }
+[data-testid="stTabs"] [role="tab"] p { font-weight: 600; }
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p { color: var(--ct-amber); }
+[data-testid="stMetric"] { border-top: 1px solid var(--ct-rule); padding-top: .55rem; }
+[data-testid="stMetricValue"] { font: 500 clamp(1.25rem, 3vw, 2rem) "IBM Plex Mono", monospace; }
+[data-testid="stPlotlyChart"], [data-testid="stFullScreenFrame"]:has(> .js-plotly-plot) {
+  border: 1px solid var(--ct-rule);
+  border-radius: 6px;
+  background: var(--ct-panel);
+}
+@keyframes ct-scan { from { transform: scaleX(.15); } to { transform: scaleX(1); } }
+@media (max-width: 720px) {
+  [data-testid="stMainBlockContainer"], .block-container { padding-inline: 1rem; }
+  .ct-hero { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.2rem; }
+  .ct-hero h1 { text-wrap: initial; font-size: clamp(2.9rem, 10vw, 4rem); }
+  .ct-evidence { font-size: .86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-evidence::before { animation: none; }
+}

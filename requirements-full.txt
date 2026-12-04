@@ -1,4 +1,4 @@
--r requirements.txt
+-r app/requirements.txt
 scipy
 scikit-learn
 tigramite

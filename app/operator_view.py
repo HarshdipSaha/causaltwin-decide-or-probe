@@ -1,10 +1,11 @@
 """Lightweight views: saved numerical evidence only; no model libraries or keys."""
 import json
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
+
+from app.telemetry import BASELINE, INTERVENTION, MEASURED, PLOT_CONFIG, model_risk_chart, temperature_chart
 
 NAMES = {"oracle": "Oracle (hidden plant)", "correlational": "Predict then optimise",
          "single_random": "Random single graph", "single_map": "Best-supported single graph (MAP)",
@@ -33,18 +34,20 @@ def incident(root):
     if not index:
         st.info("Corrected interactive examples are being prepared. Historical runs remain on the Scoreboard.")
         return
-    st.caption("Prepared simulation replay · no API keys · labels disclose the example category; numerical outcomes stay hidden until revealed")
-    label = st.selectbox("Choose an example", [x["label"] for x in index])
-    item = next(x for x in index if x["label"] == label)
-    case = read(root, f'{demo_dir}/{item["seed"]}.json')
-    seed, rec = case["seed"], case["recommendation"]
-    st.caption(f"Seed {seed}. Examples were selected after evaluation to illustrate different outcomes; they are not a random sample.")
-
     st.subheader("1 · Incident arrives")
-    rack = pd.DataFrame({"Rack inlet °C": np.array(case["timeline"]["rk"]) + 26,
-                         "Failure threshold °C": np.full(len(case["timeline"]["rk"]), 32)})
-    st.line_chart(rack, x_label="Minutes before decision (last 90)", y_label="Temperature °C", height=210)
-    st.write(f"{len(case['worlds'])} rival explanations fit the available logs. They can predict different effects from the same change.")
+    setup, sensor = st.columns([1, 2.25], gap="large")
+    with setup:
+        label = st.selectbox("Choose an example", [x["label"] for x in index])
+        item = next(x for x in index if x["label"] == label)
+        case = read(root, f'{demo_dir}/{item["seed"]}.json')
+        seed, rec = case["seed"], case["recommendation"]
+        st.write(f"{len(case['worlds'])} rival explanations fit these logs. They can predict different effects from the same change.")
+        st.caption(f"Seed {seed} · Prepared simulation replay. Examples were chosen to illustrate different outcomes. "
+                   "Numerical outcomes stay hidden until you reveal them.")
+    with sensor:
+        rack = np.array(case["timeline"]["rk"]) + 26
+        history = temperature_chart(range(1 - len(rack), 1), [("Rack inlet", rack, MEASURED)], observed=True)
+        st.plotly_chart(history, theme=None, config=PLOT_CONFIG, width="stretch", key="rack_history")
 
     st.subheader("2 · Try a setpoint change")
     f = rec.get("fix")
@@ -61,10 +64,11 @@ def incident(root):
     c1.metric("Predicted failure risk", f'{selected["risk"]:.1%}')
     c2.metric("Worst checked world", f'{selected["worst"]:.1%}')
     c3.metric("Intervention cost (illustrative)", f'{selected["fix"][2]:.2f}')
-    frame = pd.DataFrame({"No change": np.array(baseline["forecast"]["rk"]) + 26,
-                          "Your change": np.array(selected["forecast"]["rk"]) + 26,
-                          "Failure threshold": np.full(30, 32)}, index=range(1, 31))
-    st.line_chart(frame, x_label="Minutes after decision", y_label="Expected rack inlet °C", height=230)
+    forecast = temperature_chart(range(1, 31), [
+        ("No change", np.array(baseline["forecast"]["rk"]) + 26, BASELINE),
+        ("Your change", np.array(selected["forecast"]["rk"]) + 26, INTERVENTION),
+    ])
+    st.plotly_chart(forecast, theme=None, config=PLOT_CONFIG, width="stretch", key="rack_forecast")
     st.caption("Weighted mean model trajectories. Failure risk concerns any threshold crossing in a simulated future; a mean trajectory is not a risk bound.")
     with st.expander("Downstream sensor predictions"):
         st.line_chart(pd.DataFrame({v: selected["forecast"][v] for v in ["s_chw", "s_pump", "s_air"]},
@@ -72,6 +76,12 @@ def incident(root):
     world_rows = [{"World": w["name"], "Weight": w["weight"], "Worst-case checked": w["checked"],
                    "No-change risk": baseline["world_risks"][i], "Your-change risk": selected["world_risks"][i],
                    "Lever directions": ", ".join(w["links"])} for i, w in enumerate(case["worlds"])]
+    st.markdown("#### Where the models disagree")
+    st.caption("Paired failure-risk estimates for the selected action in each simulated world. "
+               "Hover over a point to read its risk and model weight.")
+    view = st.radio("Model comparison view", ["2D", "3D"], horizontal=True)
+    st.plotly_chart(model_risk_chart(world_rows, spatial=view == "3D"), theme=None, config=PLOT_CONFIG,
+                    width="stretch", key=f"model_risk_{seed}_{view}")
     with st.expander("Why the explanations disagree"):
         st.dataframe(pd.DataFrame(world_rows).round(3), hide_index=True, width="stretch")
 

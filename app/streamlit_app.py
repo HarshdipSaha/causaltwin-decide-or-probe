@@ -5,21 +5,38 @@ import json
 import sys
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 RES = ROOT / "results"
-NAVY, GREY = "#1F3864", "#8A8F98"
-
+REPO = "https://github.com/HarshdipSaha/causaltwin-decide-or-probe"
 st.set_page_config(page_title="CausalTwin: Robust Decisions", layout="wide")
-st.markdown(f"<h2 style='color:{NAVY};margin-bottom:0'>CausalTwin: Robust Decisions</h2>"
-            f"<div style='color:{GREY}'>SNH'26 · AI track · SNH-AI-01. Evaluate fixes across rival explanations. Show when the evidence is insufficient.</div>",
-            unsafe_allow_html=True)
-st.info("**What is real and what is simulated.** The cooling plant here is a **simulation** (a fix can only be scored if the true outcome is known). "
-        "The maintenance notes are **synthetic**. The UCI Hydraulic Systems rig on the 'Real data' tab is **real**.", icon="ℹ️")
+st.markdown(f"<style>{(ROOT / 'app/console.css').read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+st.markdown(f"""
+<nav class="ct-masthead" aria-label="Project links">
+  <span>SNH’26 / AI Track</span>
+  <div class="ct-links">
+    <a href="{REPO}/blob/main/docs/live-input.md" target="_blank" rel="noopener noreferrer">Log format</a>
+    <a href="{REPO}" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</nav>
+<div class="ct-hero">
+  <div>
+    <h1>CausalTwin: <span>Robust Decisions</span></h1>
+    <p>Replay a cooling incident, try a setpoint change, and see where the causal models disagree.</p>
+  </div>
+  <section class="ct-evidence" aria-labelledby="ct-evidence-heading">
+    <h2 id="ct-evidence-heading">Evidence sources</h2>
+    <dl>
+      <div><dt>Cooling replays</dt><dd>Simulated plant</dd></div>
+      <div><dt>Maintenance notes</dt><dd>Synthetic</dd></div>
+      <div><dt>Real data</dt><dd>Recorded hardware experiments</dd></div>
+    </dl>
+  </section>
+</div>
+""", unsafe_allow_html=True)
 
 tab_case, tab_trajectory, tab_feedback, tab_upload, tab_board, tab_real, tab_models = st.tabs(["Incident", "Trajectory policy", "Act, observe, correct", "Analyse logs", "Scoreboard", "Real data", "Language-model checks"])
 

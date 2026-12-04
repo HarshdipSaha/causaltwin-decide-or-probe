@@ -401,7 +401,7 @@ grid evaluates 90 rather than 180 actions. Concurrent scheduling affects wall-cl
 ## Run and reproduce the current version
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install -r app/requirements.txt
 python -m streamlit run app/streamlit_app.py
 # Full tests / evidence tools:
 python -m pip install -r requirements-full.txt
@@ -529,7 +529,7 @@ Mean trajectories are not prediction intervals or risk guarantees. Detailed tabl
 
 Public app (includes live discovery dependencies):
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install -r app/requirements.txt
 python -m streamlit run app/streamlit_app.py
 ```
 
