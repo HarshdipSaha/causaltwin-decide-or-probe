@@ -1,0 +1,191 @@
+{
+  "attempted": 12,
+  "excluded": 5,
+  "eligible_including_errors": 7,
+  "policies": {
+    "linear": {
+      "true_risk": 0.28208705357142855,
+      "model_risk": 0.2649004880525974,
+      "absolute_risk_error": 0.12768686285614136,
+      "success": 0.42857142857142855,
+      "harm": 0.0,
+      "action": 1.0,
+      "missed_recoverable": 0.2857142857142857,
+      "cost": 1.7714285714285716,
+      "seconds": 0.846743371433279,
+      "evaluated": 7,
+      "errors": 0,
+      "operational_risk_exclusions_errors_as_failure": {
+        "n": 12,
+        "mean": 0.5812174479166666,
+        "lo": 0.3655598958333333,
+        "hi": 0.79638671875
+      }
+    },
+    "nonlinear": {
+      "true_risk": 0.40318080357142855,
+      "model_risk": 0.21169153697694365,
+      "absolute_risk_error": 0.25610819928048517,
+      "success": 0.2857142857142857,
+      "harm": 0.0,
+      "action": 0.8571428571428571,
+      "missed_recoverable": 0.42857142857142855,
+      "cost": 1.1857142857142855,
+      "seconds": 1.2571187999980924,
+      "evaluated": 7,
+      "errors": 0,
+      "operational_risk_exclusions_errors_as_failure": {
+        "n": 12,
+        "mean": 0.65185546875,
+        "lo": 0.4529500325520833,
+        "hi": 0.8426554361979168
+      }
+    },
+    "family_robust": {
+      "true_risk": 0.2904575892857143,
+      "model_risk": 0.266539219072779,
+      "absolute_risk_error": 0.1344186675502455,
+      "success": 0.42857142857142855,
+      "harm": 0.0,
+      "action": 1.0,
+      "missed_recoverable": 0.2857142857142857,
+      "cost": 1.7285714285714289,
+      "seconds": 2.1041779571345876,
+      "evaluated": 7,
+      "errors": 0,
+      "operational_risk_exclusions_errors_as_failure": {
+        "n": 12,
+        "mean": 0.5861002604166666,
+        "lo": 0.36962483723958334,
+        "hi": 0.8004557291666666
+      }
+    }
+  },
+  "strata": {
+    "low_ambiguity": {
+      "paired_cases": 1,
+      "risk_difference": {
+        "n": 1,
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    "high_ambiguity": {
+      "paired_cases": 0,
+      "risk_difference": {
+        "n": 0,
+        "mean": null,
+        "lo": null,
+        "hi": null
+      }
+    },
+    "latent_confounding": {
+      "paired_cases": 3,
+      "risk_difference": {
+        "n": 3,
+        "mean": 0.189453125,
+        "lo": 0.0,
+        "hi": 0.509765625
+      }
+    },
+    "changed_short_deadline": {
+      "paired_cases": 3,
+      "risk_difference": {
+        "n": 3,
+        "mean": 0.09309895833333333,
+        "lo": 0.0,
+        "hi": 0.279296875
+      }
+    }
+  },
+  "paired_nonlinear_minus_linear": {
+    "true_risk": {
+      "n": 7,
+      "mean": 0.12109375,
+      "lo": 0.008370535714285714,
+      "hi": 0.26674107142857145
+    },
+    "absolute_risk_error": {
+      "n": 7,
+      "mean": 0.12842133642434383,
+      "lo": 0.003681207010173247,
+      "hi": 0.2787410261683952
+    },
+    "success": {
+      "n": 7,
+      "mean": -0.14285714285714285,
+      "lo": -0.42857142857142855,
+      "hi": 0.0
+    },
+    "harm": {
+      "n": 7,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    "action": {
+      "n": 7,
+      "mean": -0.14285714285714285,
+      "lo": -0.42857142857142855,
+      "hi": 0.0
+    },
+    "missed_recoverable": {
+      "n": 7,
+      "mean": 0.14285714285714285,
+      "lo": 0.0,
+      "hi": 0.42857142857142855
+    },
+    "cost": {
+      "n": 7,
+      "mean": -0.5857142857142856,
+      "lo": -1.1857142857142855,
+      "hi": -0.04285714285714285
+    }
+  },
+  "paired_retained_minus_linear": {
+    "true_risk": {
+      "n": 7,
+      "mean": 0.008370535714285714,
+      "lo": 0.0,
+      "hi": 0.025111607142857144
+    },
+    "absolute_risk_error": {
+      "n": 7,
+      "mean": 0.006731804694104111,
+      "lo": -1.1895246692412391e-17,
+      "hi": 0.02019541408231233
+    },
+    "success": {
+      "n": 7,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    "harm": {
+      "n": 7,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    "action": {
+      "n": 7,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    "missed_recoverable": {
+      "n": 7,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    "cost": {
+      "n": 7,
+      "mean": -0.04285714285714285,
+      "lo": -0.12857142857142853,
+      "hi": 0.0
+    }
+  },
+  "interpretation": "Bounded pilot. Paired bootstrap intervals are descriptive; no powered superiority or causal-risk calibration guarantee. Exclusions and errors count as failure in operational risk. Unverified fallbacks are executed in this experiment, so reduced coverage cannot hide them."
+}

@@ -48,7 +48,7 @@ def main():
         start,count=52000,40
         meta['frozen_manifest']=frozen
     else:start,count=51000,12
-    out=ROOT/f'results/nonlinear_{args.mode}.json'
+    out=ROOT/f'results/nonlinear_{args.mode}_retained.json'
     journal=out.with_suffix('.jsonl')
     for path in (out,journal,out.with_suffix('.summary.json'),out.with_suffix('.manifest.json')):
         if path.exists():raise SystemExit(f'Refusing to overwrite {path}')

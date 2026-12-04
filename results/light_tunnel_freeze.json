@@ -1,0 +1,656 @@
+{
+  "protocol": "light-tunnel-rgb-shift-v1",
+  "frozen_at_utc": "2026-12-04T04:19:52.858811+00:00",
+  "status": "Frozen before test scoring; held-out response statistics uninspected.",
+  "reference": "uniform_reference",
+  "reserved_whole_experiments": [
+    "uniform_red_mid",
+    "uniform_red_strong",
+    "uniform_green_mid",
+    "uniform_green_strong",
+    "uniform_blue_mid",
+    "uniform_blue_strong"
+  ],
+  "archive_url": "https://causalchamber.s3.eu-central-1.amazonaws.com/downloadables/lt_interventions_standard_v1.zip",
+  "archive_md5": "476664d024f88e8b7640998bb5e9ee33",
+  "archive_sha256": "8781960b5fff5d752f57566393d4b0f8706cac9b2cd2a3d3226442f17c7bab60",
+  "csv_sha256": {
+    "uniform_reference": "dabfabf99e7919941a761335c813063b243f35e0302eb53cfdf69d7c9368719f",
+    "uniform_red_mid": "8d392b02fd9366a6710a441fe75b15eed670d2c3d3ba32f00d693064eff962a7",
+    "uniform_red_strong": "622cf3a6f45ea7e766702b3c1c71f0bc61b49d20c399cfe8b7a04701e7d9758e",
+    "uniform_green_mid": "f9b06d128f6750be65f6f4f3f89989c158b38737dff20e32a6b47d38a0ba4c1e",
+    "uniform_green_strong": "e7eeeb4bc3f0535e5dcab2844a00ae29cf43ac19f2efb736dce9e314a990a2eb",
+    "uniform_blue_mid": "7ba45fa8234a2e7ac4598d9328be4f2ff42648402aba94f4d9edc1e5ae243532",
+    "uniform_blue_strong": "c450b6a2b929c1cfaabed8738e22110e8752cccba41628e62f146456eb22ed5e"
+  },
+  "source_sha256_lf": {
+    "scripts/benchmark_causal_chamber.py": "6cf8c1420d33f32a0eb606836d2ed4c9248df48d4b128a18621edacfe63cee92",
+    "tests/test_light_tunnel.py": "052e9c2814066d2da34146974c047daec99720ac1988e99a4192a58f7c35aab4",
+    "causaltwin/mechanisms.py": "ed010694b4e6b4cbe11715b577990962ae440940931443dfd30dbc8ac14f080b",
+    "docs/external-light-tunnel-protocol.md": "0eb2b2d128d35ece6a7f4c0c9e7fef454df5ecdec84379e64bb2412744e8159b"
+  },
+  "reference_metadata": {
+    "rows": 10000,
+    "control_ranges": {
+      "red": [
+        0.0,
+        85.0
+      ],
+      "green": [
+        0.0,
+        85.0
+      ],
+      "blue": [
+        0.0,
+        85.0
+      ],
+      "l_11": [
+        0.0,
+        170.0
+      ],
+      "l_12": [
+        0.0,
+        170.0
+      ],
+      "l_21": [
+        0.0,
+        170.0
+      ],
+      "l_22": [
+        0.0,
+        170.0
+      ],
+      "l_31": [
+        0.0,
+        170.0
+      ],
+      "l_32": [
+        0.0,
+        170.0
+      ],
+      "pol_1": [
+        -14.96250057220459,
+        23.962501525878906
+      ],
+      "pol_2": [
+        -14.96250057220459,
+        23.962501525878906
+      ]
+    },
+    "sample_interval_seconds_median": 0.39541651200852357,
+    "sample_interval_seconds_min": 0.18848130400874652,
+    "fixed_sensor_background_verified": true,
+    "explicit_settling_wait": false
+  },
+  "heldout_control_metadata": {
+    "uniform_red_mid": {
+      "rows": 1000,
+      "control_ranges": {
+        "red": [
+          86.0,
+          170.0
+        ],
+        "green": [
+          0.0,
+          85.0
+        ],
+        "blue": [
+          0.0,
+          85.0
+        ],
+        "l_11": [
+          0.0,
+          170.0
+        ],
+        "l_12": [
+          0.0,
+          170.0
+        ],
+        "l_21": [
+          0.0,
+          170.0
+        ],
+        "l_22": [
+          0.0,
+          170.0
+        ],
+        "l_31": [
+          0.0,
+          170.0
+        ],
+        "l_32": [
+          0.0,
+          170.0
+        ],
+        "pol_1": [
+          -13.949999809265137,
+          23.962501525878906
+        ],
+        "pol_2": [
+          -14.96250057220459,
+          23.962501525878906
+        ]
+      },
+      "sample_interval_seconds_median": 0.3890533049998339,
+      "sample_interval_seconds_min": 0.19875530700664967,
+      "fixed_sensor_background_verified": true,
+      "explicit_settling_wait": false
+    },
+    "uniform_red_strong": {
+      "rows": 1000,
+      "control_ranges": {
+        "red": [
+          171.0,
+          255.0
+        ],
+        "green": [
+          0.0,
+          85.0
+        ],
+        "blue": [
+          0.0,
+          85.0
+        ],
+        "l_11": [
+          0.0,
+          170.0
+        ],
+        "l_12": [
+          0.0,
+          170.0
+        ],
+        "l_21": [
+          0.0,
+          170.0
+        ],
+        "l_22": [
+          0.0,
+          170.0
+        ],
+        "l_31": [
+          0.0,
+          170.0
+        ],
+        "l_32": [
+          0.0,
+          170.0
+        ],
+        "pol_1": [
+          -13.949999809265137,
+          23.962501525878906
+        ],
+        "pol_2": [
+          -14.96250057220459,
+          23.962501525878906
+        ]
+      },
+      "sample_interval_seconds_median": 0.40328667202265933,
+      "sample_interval_seconds_min": 0.19019893498625606,
+      "fixed_sensor_background_verified": true,
+      "explicit_settling_wait": false
+    },
+    "uniform_green_mid": {
+      "rows": 1000,
+      "control_ranges": {
+        "red": [
+          0.0,
+          85.0
+        ],
+        "green": [
+          86.0,
+          170.0
+        ],
+        "blue": [
+          0.0,
+          85.0
+        ],
+        "l_11": [
+          0.0,
+          170.0
+        ],
+        "l_12": [
+          0.0,
+          170.0
+        ],
+        "l_21": [
+          0.0,
+          170.0
+        ],
+        "l_22": [
+          0.0,
+          170.0
+        ],
+        "l_31": [
+          0.0,
+          170.0
+        ],
+        "l_32": [
+          0.0,
+          170.0
+        ],
+        "pol_1": [
+          -14.96250057220459,
+          23.962501525878906
+        ],
+        "pol_2": [
+          -13.949999809265137,
+          23.962501525878906
+        ]
+      },
+      "sample_interval_seconds_median": 0.3957856199995149,
+      "sample_interval_seconds_min": 0.19255898302071728,
+      "fixed_sensor_background_verified": true,
+      "explicit_settling_wait": false
+    },
+    "uniform_green_strong": {
+      "rows": 1000,
+      "control_ranges": {
+        "red": [
+          0.0,
+          85.0
+        ],
+        "green": [
+          171.0,
+          255.0
+        ],
+        "blue": [
+          0.0,
+          85.0
+        ],
+        "l_11": [
+          0.0,
+          170.0
+        ],
+        "l_12": [
+          0.0,
+          170.0
+        ],
+        "l_21": [
+          0.0,
+          170.0
+        ],
+        "l_22": [
+          0.0,
+          170.0
+        ],
+        "l_31": [
+          0.0,
+          170.0
+        ],
+        "l_32": [
+          0.0,
+          170.0
+        ],
+        "pol_1": [
+          -14.96250057220459,
+          23.962501525878906
+        ],
+        "pol_2": [
+          -14.96250057220459,
+          23.962501525878906
+        ]
+      },
+      "sample_interval_seconds_median": 0.3972966319997795,
+      "sample_interval_seconds_min": 0.1924026510096155,
+      "fixed_sensor_background_verified": true,
+      "explicit_settling_wait": false
+    },
+    "uniform_blue_mid": {
+      "rows": 1000,
+      "control_ranges": {
+        "red": [
+          0.0,
+          85.0
+        ],
+        "green": [
+          0.0,
+          85.0
+        ],
+        "blue": [
+          86.0,
+          170.0
+        ],
+        "l_11": [
+          0.0,
+          170.0
+        ],
+        "l_12": [
+          0.0,
+          170.0
+        ],
+        "l_21": [
+          0.0,
+          170.0
+        ],
+        "l_22": [
+          0.0,
+          170.0
+        ],
+        "l_31": [
+          0.0,
+          170.0
+        ],
+        "l_32": [
+          0.0,
+          170.0
+        ],
+        "pol_1": [
+          -14.96250057220459,
+          23.962501525878906
+        ],
+        "pol_2": [
+          -14.96250057220459,
+          23.962501525878906
+        ]
+      },
+      "sample_interval_seconds_median": 0.39729961098055355,
+      "sample_interval_seconds_min": 0.1925697099941317,
+      "fixed_sensor_background_verified": true,
+      "explicit_settling_wait": false
+    },
+    "uniform_blue_strong": {
+      "rows": 1000,
+      "control_ranges": {
+        "red": [
+          0.0,
+          85.0
+        ],
+        "green": [
+          0.0,
+          85.0
+        ],
+        "blue": [
+          171.0,
+          255.0
+        ],
+        "l_11": [
+          0.0,
+          170.0
+        ],
+        "l_12": [
+          0.0,
+          170.0
+        ],
+        "l_21": [
+          0.0,
+          170.0
+        ],
+        "l_22": [
+          0.0,
+          170.0
+        ],
+        "l_31": [
+          0.0,
+          170.0
+        ],
+        "l_32": [
+          0.0,
+          170.0
+        ],
+        "pol_1": [
+          -14.96250057220459,
+          23.962501525878906
+        ],
+        "pol_2": [
+          -14.96250057220459,
+          23.962501525878906
+        ]
+      },
+      "sample_interval_seconds_median": 0.3950784020125866,
+      "sample_interval_seconds_min": 0.1924940820026677,
+      "fixed_sensor_background_verified": true,
+      "explicit_settling_wait": false
+    }
+  },
+  "reference_only_model_reports": {
+    "selected_family": {
+      "flat_features": [],
+      "candidate_losses": {
+        "linear": 1746510.4160710506,
+        "quadratic": 1626033.6188731818,
+        "tanh2": 1693931.6784959412,
+        "tanh4": 1719671.9183805396
+      },
+      "families_requested": [
+        "linear",
+        "quadratic",
+        "tanh2",
+        "tanh4"
+      ],
+      "min_gain": 0.02,
+      "relative_selection_gain": 0.06898143640556888,
+      "selection_train_count": 7000,
+      "selection_count": 3000,
+      "fit_count": 10000,
+      "selection_scope": "Chronological suffix used for family tuning; not independent test evidence. Winner refitted on all supplied rows.",
+      "selection_statistics": {
+        "input_mean": [
+          42.540142857142854,
+          42.49771428571429,
+          42.89257142857143
+        ],
+        "input_scale": [
+          24.75571714590719,
+          25.021744724563565,
+          24.818746410480827
+        ],
+        "candidate_basis": {
+          "linear": {
+            "basis_mean": [
+              1.2789769243681802e-16,
+              -9.287808617435595e-17,
+              -2.6391587328232292e-17
+            ],
+            "basis_scale": [
+              1.0,
+              0.9999999999999999,
+              1.0
+            ]
+          },
+          "quadratic": {
+            "basis_mean": [
+              1.2789769243681802e-16,
+              -9.287808617435595e-17,
+              -2.6391587328232292e-17,
+              1.0,
+              0.9999999999999999,
+              1.0000000000000002
+            ],
+            "basis_scale": [
+              1.0,
+              0.9999999999999999,
+              1.0,
+              0.8912927880344549,
+              0.8809109745378227,
+              0.8972344610787403
+            ]
+          },
+          "tanh2": {
+            "basis_mean": [
+              -0.0001887668776419795,
+              -0.0002842524876597634,
+              0.0004259138868988259
+            ],
+            "basis_scale": [
+              0.43890398664019087,
+              0.4392856300444259,
+              0.43851918889218416
+            ]
+          },
+          "tanh4": {
+            "basis_mean": [
+              -2.9956262805046357e-05,
+              -4.421077521404954e-05,
+              7.132605811735589e-05
+            ],
+            "basis_scale": [
+              0.24115709120977968,
+              0.24123680980361387,
+              0.24110334431748862
+            ]
+          }
+        }
+      },
+      "transform": "standardized inputs plus their squares; no interactions",
+      "version": "additive-mechanism-v1",
+      "selected_family": "quadratic",
+      "chosen_family": "quadratic",
+      "n_features": 3,
+      "ridge": 0.0001,
+      "parameters": {
+        "input_mean": [
+          42.5218,
+          42.7512,
+          42.6165
+        ],
+        "input_scale": [
+          24.893788879156183,
+          24.827273280809553,
+          24.91740010013083
+        ],
+        "basis_mean": [
+          4.689582056016661e-17,
+          1.2505552149377764e-16,
+          -7.531752999057062e-17,
+          0.9999999999999998,
+          1.0000000000000002,
+          1.0
+        ],
+        "basis_scale": [
+          0.9999999999999999,
+          1.0,
+          1.0,
+          0.890097253953379,
+          0.8902590721905955,
+          0.8892635998322447
+        ],
+        "coefficients": [
+          3549.4536954155597,
+          2189.591470294988,
+          1453.1452953249234,
+          273.0821871244064,
+          163.58649950440676,
+          111.64719192750086
+        ],
+        "intercept": 10092.493
+      },
+      "support": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          85.0,
+          85.0,
+          85.0
+        ],
+        "scope": "Marginal ranges of all supplied rows after refitting; not joint support."
+      }
+    },
+    "linear": {
+      "flat_features": [],
+      "candidate_losses": {
+        "linear": 1746510.4160710506
+      },
+      "families_requested": [
+        "linear"
+      ],
+      "min_gain": 0.02,
+      "relative_selection_gain": 0.0,
+      "selection_train_count": 7000,
+      "selection_count": 3000,
+      "fit_count": 10000,
+      "selection_scope": "Chronological suffix used for family tuning; not independent test evidence. Winner refitted on all supplied rows.",
+      "selection_statistics": {
+        "input_mean": [
+          42.540142857142854,
+          42.49771428571429,
+          42.89257142857143
+        ],
+        "input_scale": [
+          24.75571714590719,
+          25.021744724563565,
+          24.818746410480827
+        ],
+        "candidate_basis": {
+          "linear": {
+            "basis_mean": [
+              1.2789769243681802e-16,
+              -9.287808617435595e-17,
+              -2.6391587328232292e-17
+            ],
+            "basis_scale": [
+              1.0,
+              0.9999999999999999,
+              1.0
+            ]
+          }
+        }
+      },
+      "transform": "standardized inputs",
+      "version": "additive-mechanism-v1",
+      "selected_family": "linear",
+      "chosen_family": "linear",
+      "n_features": 3,
+      "ridge": 0.0001,
+      "parameters": {
+        "input_mean": [
+          42.5218,
+          42.7512,
+          42.6165
+        ],
+        "input_scale": [
+          24.893788879156183,
+          24.827273280809553,
+          24.91740010013083
+        ],
+        "basis_mean": [
+          4.689582056016661e-17,
+          1.2505552149377764e-16,
+          -7.531752999057062e-17
+        ],
+        "basis_scale": [
+          0.9999999999999999,
+          1.0,
+          1.0
+        ],
+        "coefficients": [
+          3552.2314166044716,
+          2196.658540201925,
+          1449.8565910858374
+        ],
+        "intercept": 10092.493
+      },
+      "support": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          85.0,
+          85.0,
+          85.0
+        ],
+        "scope": "Marginal ranges of all supplied rows after refitting; not joint support."
+      }
+    }
+  },
+  "families": [
+    "linear",
+    "quadratic",
+    "tanh2",
+    "tanh4"
+  ],
+  "min_gain": 0.02,
+  "provenance": {
+    "python": "3.12.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "data_license": "CC BY 4.0",
+    "generator_license": "MIT",
+    "credit": "Gamella, Peters and Buehlmann (2025), doi:10.1038/s42256-024-00964-x"
+  },
+  "runtime_seconds": 0.14102829998591915
+}

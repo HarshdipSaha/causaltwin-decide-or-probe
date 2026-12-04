@@ -1,0 +1,48 @@
+{
+  "status": "post-scoring descriptive analysis; no model changes",
+  "created_at_utc": "2026-12-04T04:21:13.077109+00:00",
+  "result_file": "results/light_tunnel_results.json",
+  "result_sha256_lf": "d18ee2de3b27700d8882802d8120452998da8353c91b17dcfadebf282bc20964",
+  "finding": "The reference-selected quadratic family loses to linear on every reserved intervention experiment. Observational tuning gains did not establish intervention extrapolation accuracy.",
+  "selected_family": "quadratic",
+  "reference_tuning_mse": {
+    "linear": 1746510.4160710506,
+    "quadratic": 1626033.6188731818,
+    "tanh2": 1693931.6784959412,
+    "tanh4": 1719671.9183805396
+  },
+  "heldout_experiments": 6,
+  "heldout_measurements": 6000,
+  "selected_worse_than_linear_rmse_count": 6,
+  "mean_setting_rmse_ratio_selected_to_linear": 4.451414580509595,
+  "mean_effect_absolute_error_ratio_selected_to_linear": 14.192045131075183,
+  "summary": {
+    "selected_family": {
+      "mean_experiment_rmse": 6494.063706241518,
+      "mean_effect_absolute_error": 5856.571322382821
+    },
+    "linear": {
+      "mean_experiment_rmse": 1458.8764063171313,
+      "mean_effect_absolute_error": 412.66577637631354
+    },
+    "constant_engineering": {
+      "mean_experiment_rmse": 13451.285198000942,
+      "mean_effect_absolute_error": 12473.642666666672
+    }
+  },
+  "interpretation": [
+    "Known hardware control direction and randomized input protocols support comparison of stochastic intervention distributions under stable acquisition and nuisance conditions.",
+    "The generator specifies no settling wait; this is protocol-matched response comparison, not a validated equilibrium or individualized counterfactual estimate.",
+    "Tests deliberately extrapolate to RGB values outside reference support. No test outcomes were used for model selection or tuning.",
+    "The constant baseline is worse, but this does not rescue the nonlinear model failure relative to a fitted linear engineering model.",
+    "Six fixed experiment groups are descriptive; no row-level independence-based superiority or safety inference is made."
+  ],
+  "attribution": "Gamella, Peters and Buehlmann (2025), Causal chambers as a real-world physical testbed for AI methodology, doi:10.1038/s42256-024-00964-x. DataCCBY4.0; generatorMIT.",
+  "verification": {
+    "tests": "19 passed in0.87s: tests/test_light_tunnel.py plus tests/test_mechanisms.py",
+    "freeze_timestamp": "2026-12-04T04:19:52.858811+00:00",
+    "score_timestamp": "2026-12-04T04:20:16.164415+00:00",
+    "archive_md5_matches_published": true,
+    "test_first": "Hardware4tests failed for missing script before implementation; then passed."
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "protocol": "light-tunnel-rgb-shift-v1",
+  "freeze_file": "results\\light_tunnel_freeze.json",
+  "freeze_sha256_lf": "cf1bc574ed49464d7f3162b3025cd535f4120901893d7cfb5d2b6c7d25260f6f",
+  "completed_at_utc": "2026-12-04T04:20:16.164415+00:00",
+  "status": "complete",
+  "whole_heldout_experiments": 6,
+  "heldout_measurements": 6000,
+  "reference_training_rows": 10000,
+  "reference_model_reports": {
+    "selected_family": {
+      "flat_features": [],
+      "candidate_losses": {
+        "linear": 1746510.4160710506,
+        "quadratic": 1626033.6188731818,
+        "tanh2": 1693931.6784959412,
+        "tanh4": 1719671.9183805396
+      },
+      "families_requested": [
+        "linear",
+        "quadratic",
+        "tanh2",
+        "tanh4"
+      ],
+      "min_gain": 0.02,
+      "relative_selection_gain": 0.06898143640556888,
+      "selection_train_count": 7000,
+      "selection_count": 3000,
+      "fit_count": 10000,
+      "selection_scope": "Chronological suffix used for family tuning; not independent test evidence. Winner refitted on all supplied rows.",
+      "selection_statistics": {
+        "input_mean": [
+          42.540142857142854,
+          42.49771428571429,
+          42.89257142857143
+        ],
+        "input_scale": [
+          24.75571714590719,
+          25.021744724563565,
+          24.818746410480827
+        ],
+        "candidate_basis": {
+          "linear": {
+            "basis_mean": [
+              1.2789769243681802e-16,
+              -9.287808617435595e-17,
+              -2.6391587328232292e-17
+            ],
+            "basis_scale": [
+              1.0,
+              0.9999999999999999,
+              1.0
+            ]
+          },
+          "quadratic": {
+            "basis_mean": [
+              1.2789769243681802e-16,
+              -9.287808617435595e-17,
+              -2.6391587328232292e-17,
+              1.0,
+              0.9999999999999999,
+              1.0000000000000002
+            ],
+            "basis_scale": [
+              1.0,
+              0.9999999999999999,
+              1.0,
+              0.8912927880344549,
+              0.8809109745378227,
+              0.8972344610787403
+            ]
+          },
+          "tanh2": {
+            "basis_mean": [
+              -0.0001887668776419795,
+              -0.0002842524876597634,
+              0.0004259138868988259
+            ],
+            "basis_scale": [
+              0.43890398664019087,
+              0.4392856300444259,
+              0.43851918889218416
+            ]
+          },
+          "tanh4": {
+            "basis_mean": [
+              -2.9956262805046357e-05,
+              -4.421077521404954e-05,
+              7.132605811735589e-05
+            ],
+            "basis_scale": [
+              0.24115709120977968,
+              0.24123680980361387,
+              0.24110334431748862
+            ]
+          }
+        }
+      },
+      "transform": "standardized inputs plus their squares; no interactions",
+      "version": "additive-mechanism-v1",
+      "selected_family": "quadratic",
+      "chosen_family": "quadratic",
+      "n_features": 3,
+      "ridge": 0.0001,
+      "parameters": {
+        "input_mean": [
+          42.5218,
+          42.7512,
+          42.6165
+        ],
+        "input_scale": [
+          24.893788879156183,
+          24.827273280809553,
+          24.91740010013083
+        ],
+        "basis_mean": [
+          4.689582056016661e-17,
+          1.2505552149377764e-16,
+          -7.531752999057062e-17,
+          0.9999999999999998,
+          1.0000000000000002,
+          1.0
+        ],
+        "basis_scale": [
+          0.9999999999999999,
+          1.0,
+          1.0,
+          0.890097253953379,
+          0.8902590721905955,
+          0.8892635998322447
+        ],
+        "coefficients": [
+          3549.4536954155597,
+          2189.591470294988,
+          1453.1452953249234,
+          273.0821871244064,
+          163.58649950440676,
+          111.64719192750086
+        ],
+        "intercept": 10092.493
+      },
+      "support": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          85.0,
+          85.0,
+          85.0
+        ],
+        "scope": "Marginal ranges of all supplied rows after refitting; not joint support."
+      }
+    },
+    "linear": {
+      "flat_features": [],
+      "candidate_losses": {
+        "linear": 1746510.4160710506
+      },
+      "families_requested": [
+        "linear"
+      ],
+      "min_gain": 0.02,
+      "relative_selection_gain": 0.0,
+      "selection_train_count": 7000,
+      "selection_count": 3000,
+      "fit_count": 10000,
+      "selection_scope": "Chronological suffix used for family tuning; not independent test evidence. Winner refitted on all supplied rows.",
+      "selection_statistics": {
+        "input_mean": [
+          42.540142857142854,
+          42.49771428571429,
+          42.89257142857143
+        ],
+        "input_scale": [
+          24.75571714590719,
+          25.021744724563565,
+          24.818746410480827
+        ],
+        "candidate_basis": {
+          "linear": {
+            "basis_mean": [
+              1.2789769243681802e-16,
+              -9.287808617435595e-17,
+              -2.6391587328232292e-17
+            ],
+            "basis_scale": [
+              1.0,
+              0.9999999999999999,
+              1.0
+            ]
+          }
+        }
+      },
+      "transform": "standardized inputs",
+      "version": "additive-mechanism-v1",
+      "selected_family": "linear",
+      "chosen_family": "linear",
+      "n_features": 3,
+      "ridge": 0.0001,
+      "parameters": {
+        "input_mean": [
+          42.5218,
+          42.7512,
+          42.6165
+        ],
+        "input_scale": [
+          24.893788879156183,
+          24.827273280809553,
+          24.91740010013083
+        ],
+        "basis_mean": [
+          4.689582056016661e-17,
+          1.2505552149377764e-16,
+          -7.531752999057062e-17
+        ],
+        "basis_scale": [
+          0.9999999999999999,
+          1.0,
+          1.0
+        ],
+        "coefficients": [
+          3552.2314166044716,
+          2196.658540201925,
+          1449.8565910858374
+        ],
+        "intercept": 10092.493
+      },
+      "support": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          85.0,
+          85.0,
+          85.0
+        ],
+        "scope": "Marginal ranges of all supplied rows after refitting; not joint support."
+      }
+    }
+  },
+  "experiments": [
+    {
+      "experiment": "uniform_red_mid",
+      "features_outside_reference_fraction": 1.0,
+      "methods": {
+        "selected_family": {
+          "n": 1000,
+          "observed_mean": 22485.548,
+          "predicted_mean": 25722.345028802167,
+          "rmse": 4193.611747748176,
+          "mae": 3468.5865363221806,
+          "mean_response_error": 3236.7970288021666,
+          "observed_distribution_shift": 12393.054999999998,
+          "predicted_distribution_shift": 15629.852028802166,
+          "effect_error": 3236.797028802168,
+          "effect_absolute_error": 3236.797028802168
+        },
+        "linear": {
+          "n": 1000,
+          "observed_mean": 22485.548,
+          "predicted_mean": 22192.81714065864,
+          "rmse": 1823.9208677874185,
+          "mae": 1470.9609535782877,
+          "mean_response_error": -292.73085934136327,
+          "observed_distribution_shift": 12393.054999999998,
+          "predicted_distribution_shift": 12100.32414065864,
+          "effect_error": -292.73085934135815,
+          "effect_absolute_error": 292.73085934135815
+        },
+        "constant_engineering": {
+          "n": 1000,
+          "observed_mean": 22485.548,
+          "predicted_mean": 10092.492999999999,
+          "rmse": 13286.590579479785,
+          "mae": 12393.055000000002,
+          "mean_response_error": -12393.055000000002,
+          "observed_distribution_shift": 12393.054999999998,
+          "predicted_distribution_shift": -3.637978807091713e-12,
+          "effect_error": -12393.055000000002,
+          "effect_absolute_error": 12393.055000000002
+        }
+      }
+    },
+    {
+      "experiment": "uniform_red_strong",
+      "features_outside_reference_fraction": 1.0,
+      "methods": {
+        "selected_family": {
+          "n": 1000,
+          "observed_mean": 33478.729,
+          "predicted_mean": 48573.72564852784,
+          "rmse": 15727.29786181955,
+          "mae": 15094.99664852784,
+          "mean_response_error": 15094.99664852784,
+          "observed_distribution_shift": 23386.235999999997,
+          "predicted_distribution_shift": 38481.23264852784,
+          "effect_error": 15094.996648527842,
+          "effect_absolute_error": 15094.996648527842
+        },
+        "linear": {
+          "n": 1000,
+          "observed_mean": 33478.729,
+          "predicted_mean": 34327.2098698916,
+          "rmse": 1409.9971330583573,
+          "mae": 1148.9469081949487,
+          "mean_response_error": 848.4808698915974,
+          "observed_distribution_shift": 23386.235999999997,
+          "predicted_distribution_shift": 24234.7168698916,
+          "effect_error": 848.4808698916022,
+          "effect_absolute_error": 848.4808698916022
+        },
+        "constant_engineering": {
+          "n": 1000,
+          "observed_mean": 33478.729,
+          "predicted_mean": 10092.492999999999,
+          "rmse": 23794.980034058757,
+          "mae": 23386.235999999994,
+          "mean_response_error": -23386.235999999994,
+          "observed_distribution_shift": 23386.235999999997,
+          "predicted_distribution_shift": -3.637978807091713e-12,
+          "effect_error": -23386.236,
+          "effect_absolute_error": 23386.236
+        }
+      }
+    },
+    {
+      "experiment": "uniform_green_mid",
+      "features_outside_reference_fraction": 1.0,
+      "methods": {
+        "selected_family": {
+          "n": 1000,
+          "observed_mean": 17938.508,
+          "predicted_mean": 19792.07016227953,
+          "rmse": 2594.5224342896895,
+          "mae": 2119.5497964073566,
+          "mean_response_error": 1853.5621622795313,
+          "observed_distribution_shift": 7846.015000000001,
+          "predicted_distribution_shift": 9699.577162279531,
+          "effect_error": 1853.5621622795297,
+          "effect_absolute_error": 1853.5621622795297
+        },
+        "linear": {
+          "n": 1000,
+          "observed_mean": 17938.508,
+          "predicted_mean": 17669.993794797563,
+          "rmse": 1591.8631991877628,
+          "mae": 1245.8965806723668,
+          "mean_response_error": -268.5142052024356,
+          "observed_distribution_shift": 7846.015000000001,
+          "predicted_distribution_shift": 7577.500794797563,
+          "effect_error": -268.51420520243846,
+          "effect_absolute_error": 268.51420520243846
+        },
+        "constant_engineering": {
+          "n": 1000,
+          "observed_mean": 17938.508,
+          "predicted_mean": 10092.492999999999,
+          "rmse": 9191.159603236198,
+          "mae": 7930.408439999999,
+          "mean_response_error": -7846.015,
+          "observed_distribution_shift": 7846.015000000001,
+          "predicted_distribution_shift": -3.637978807091713e-12,
+          "effect_error": -7846.015000000005,
+          "effect_absolute_error": 7846.015000000005
+        }
+      }
+    },
+    {
+      "experiment": "uniform_green_strong",
+      "features_outside_reference_fraction": 1.0,
+      "methods": {
+        "selected_family": {
+          "n": 1000,
+          "observed_mean": 25817.002,
+          "predicted_mean": 33822.96149799431,
+          "rmse": 8434.398607678238,
+          "mae": 8005.959497994307,
+          "mean_response_error": 8005.959497994307,
+          "observed_distribution_shift": 15724.509,
+          "predicted_distribution_shift": 23730.468497994305,
+          "effect_error": 8005.959497994305,
+          "effect_absolute_error": 8005.959497994305
+        },
+        "linear": {
+          "n": 1000,
+          "observed_mean": 25817.002,
+          "predicted_mean": 25268.698488782586,
+          "rmse": 1232.3378933809313,
+          "mae": 948.7616606908908,
+          "mean_response_error": -548.3035112174157,
+          "observed_distribution_shift": 15724.509,
+          "predicted_distribution_shift": 15176.205488782585,
+          "effect_error": -548.3035112174148,
+          "effect_absolute_error": 548.3035112174148
+        },
+        "constant_engineering": {
+          "n": 1000,
+          "observed_mean": 25817.002,
+          "predicted_mean": 10092.492999999999,
+          "rmse": 16297.816589871078,
+          "mae": 15724.509000000002,
+          "mean_response_error": -15724.509000000002,
+          "observed_distribution_shift": 15724.509,
+          "predicted_distribution_shift": -3.637978807091713e-12,
+          "effect_error": -15724.509000000004,
+          "effect_absolute_error": 15724.509000000004
+        }
+      }
+    },
+    {
+      "experiment": "uniform_blue_mid",
+      "features_outside_reference_fraction": 1.0,
+      "methods": {
+        "selected_family": {
+          "n": 1000,
+          "observed_mean": 15183.487,
+          "predicted_mean": 16601.00862118775,
+          "rmse": 2174.6955055507838,
+          "mae": 1756.384962190511,
+          "mean_response_error": 1417.5216211877496,
+          "observed_distribution_shift": 5090.993999999999,
+          "predicted_distribution_shift": 6508.515621187749,
+          "effect_error": 1417.5216211877505,
+          "effect_absolute_error": 1417.5216211877505
+        },
+        "linear": {
+          "n": 1000,
+          "observed_mean": 15183.487,
+          "predicted_mean": 15055.584390766007,
+          "rmse": 1532.131673937516,
+          "mae": 1186.0222242718548,
+          "mean_response_error": -127.90260923399171,
+          "observed_distribution_shift": 5090.993999999999,
+          "predicted_distribution_shift": 4963.091390766007,
+          "effect_error": -127.90260923399183,
+          "effect_absolute_error": 127.90260923399183
+        },
+        "constant_engineering": {
+          "n": 1000,
+          "observed_mean": 15183.487,
+          "predicted_mean": 10092.492999999999,
+          "rmse": 6859.256229640863,
+          "mae": 5532.330039999999,
+          "mean_response_error": -5090.993999999998,
+          "observed_distribution_shift": 5090.993999999999,
+          "predicted_distribution_shift": -3.637978807091713e-12,
+          "effect_error": -5090.994000000002,
+          "effect_absolute_error": 5090.994000000002
+        }
+      }
+    },
+    {
+      "experiment": "uniform_blue_strong",
+      "features_outside_reference_fraction": 1.0,
+      "methods": {
+        "selected_family": {
+          "n": 1000,
+          "observed_mean": 20493.54,
+          "predicted_mean": 26024.130975505333,
+          "rmse": 5839.856080362668,
+          "mae": 5531.683618953871,
+          "mean_response_error": 5530.5909755053335,
+          "observed_distribution_shift": 10401.047,
+          "predicted_distribution_shift": 15931.637975505333,
+          "effect_error": 5530.590975505333,
+          "effect_absolute_error": 5530.590975505333
+        },
+        "linear": {
+          "n": 1000,
+          "observed_mean": 20493.54,
+          "predicted_mean": 20103.477396628925,
+          "rmse": 1163.0076705508022,
+          "mae": 927.4792669150277,
+          "mean_response_error": -390.06260337107483,
+          "observed_distribution_shift": 10401.047,
+          "predicted_distribution_shift": 10010.984396628925,
+          "effect_error": -390.06260337107597,
+          "effect_absolute_error": 390.06260337107597
+        },
+        "constant_engineering": {
+          "n": 1000,
+          "observed_mean": 20493.54,
+          "predicted_mean": 10092.492999999999,
+          "rmse": 11277.90815171896,
+          "mae": 10401.047000000002,
+          "mean_response_error": -10401.047000000002,
+          "observed_distribution_shift": 10401.047,
+          "predicted_distribution_shift": -3.637978807091713e-12,
+          "effect_error": -10401.047000000004,
+          "effect_absolute_error": 10401.047000000004
+        }
+      }
+    }
+  ],
+  "summary": {
+    "selected_family": {
+      "mean_experiment_rmse": 6494.063706241518,
+      "mean_effect_absolute_error": 5856.571322382821
+    },
+    "linear": {
+      "mean_experiment_rmse": 1458.8764063171313,
+      "mean_effect_absolute_error": 412.66577637631354
+    },
+    "constant_engineering": {
+      "mean_experiment_rmse": 13451.285198000942,
+      "mean_effect_absolute_error": 12473.642666666672
+    }
+  },
+  "source_sha256_lf": {
+    "scripts/benchmark_causal_chamber.py": "6cf8c1420d33f32a0eb606836d2ed4c9248df48d4b128a18621edacfe63cee92",
+    "tests/test_light_tunnel.py": "052e9c2814066d2da34146974c047daec99720ac1988e99a4192a58f7c35aab4",
+    "causaltwin/mechanisms.py": "ed010694b4e6b4cbe11715b577990962ae440940931443dfd30dbc8ac14f080b",
+    "docs/external-light-tunnel-protocol.md": "0eb2b2d128d35ece6a7f4c0c9e7fef454df5ecdec84379e64bb2412744e8159b"
+  },
+  "archive_sha256": "8781960b5fff5d752f57566393d4b0f8706cac9b2cd2a3d3226442f17c7bab60",
+  "provenance": {
+    "python": "3.12.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "data_license": "CC BY 4.0",
+    "generator_license": "MIT",
+    "credit": "Gamella, Peters and Buehlmann (2025), doi:10.1038/s42256-024-00964-x"
+  },
+  "runtime_seconds": 0.12950270000146702,
+  "estimand": "Observed protocol-matched stochastic RGB distribution-shift response contrast relative to the reference experiment; modeled by difference of predicted experiment means.",
+  "limitations": [
+    "Real published hardware measurements, not a newly conducted prospective hardware trial.",
+    "Known randomized control direction and stable nuisance distributions assumed; no causal discovery was performed.",
+    "No explicit settling delay in generator. Effects may include acquisition dynamics, carryover and between-experiment drift.",
+    "All test RGB settings extrapolate outside reference support; reference tuning cannot certify extrapolation.",
+    "Six fixed whole experiments only; descriptive setting-level summaries, no independent-run superiority inference.",
+    "No individualized counterfactual, closed-loop control, cooling transfer, or intervention-safety claim."
+  ]
+}

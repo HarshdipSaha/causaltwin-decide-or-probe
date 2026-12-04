@@ -64,6 +64,40 @@ def mechanism_diagnostic(result):
                  'This diagnostic does not promote a new controller or establish intervention-risk calibration or field safety.')
 
 
+def light_tunnel_evidence():
+    result = load_json('light_tunnel_results.json')
+    if not result or result.get('status') != 'complete':
+        return
+    st.subheader('Causal Chambers light tunnel · real hardware interventions')
+    st.write(f"{result['whole_heldout_experiments']} whole held-out RGB experiments, "
+             f"{result['heldout_measurements']:,} measurements. Models use only "
+             f"{result['reference_training_rows']:,} reference measurements for fitting and family selection.")
+    selected = result['reference_model_reports']['selected_family']['selected_family']
+    losses = sum(experiment['methods']['selected_family']['rmse'] > experiment['methods']['linear']['rmse']
+                 for experiment in result['experiments'])
+    st.warning(f"The reference-selected {selected} model lost to the linear baseline in "
+               f"{losses}/{len(result['experiments'])} held-out experiments by RMSE. "
+               'Reference tuning gains did not establish intervention extrapolation accuracy.')
+    names = {'selected_family': f'Selected family ({selected})', 'linear': 'Linear reference',
+             'constant_engineering': 'Constant reference mean'}
+    st.dataframe(pd.DataFrame([{
+        'Model': names[method], 'Mean experiment RMSE': values['mean_experiment_rmse'],
+        'Mean absolute shift-prediction error': values['mean_effect_absolute_error'],
+    } for method, values in result['summary'].items()]), hide_index=True, width='stretch')
+    st.caption('Errors use recorded ir_1 sensor units; each experiment has equal weight. Shift prediction compares '
+               'experiment means with the reference mean. All six interventions extrapolate beyond reference RGB support.')
+    st.caption('Published physical Causal Chambers data, not a new hardware trial. Acquisition uses SET followed by measurement '
+               'without an explicit settling delay: this is a protocol-matched response comparison, not an equilibrium estimate '
+               'or an individual counterfactual. Six fixed experiments support descriptive results only.')
+    st.write('This adverse result does not support promoting the nonlinear model to a controller, cooling-system transfer, '
+             'or an intervention-safety claim.')
+    st.caption('Data: Gamella, Peters and Buehlmann (2025), Causal Chambers; CC BY 4.0.')
+    st.link_button('Primary dataset and acquisition protocol',
+                   'https://github.com/juangamella/causal-chamber/tree/main/datasets/lt_interventions_standard_v1')
+    st.link_button('Our frozen light-tunnel evaluation protocol',
+                   'https://github.com/HarshdipSaha/causaltwin-decide-or-probe/blob/main/docs/external-light-tunnel-protocol.md')
+
+
 from app.operator_view import incident, scoreboard
 
 with tab_case:
@@ -83,6 +117,7 @@ with tab_feedback:
 
 # ------------------------------------------------------------------------------------------------ real data
 with tab_real:
+    light_tunnel_evidence()
     rh = load_json("real_hydraulic.json")
     if not rh:
         st.info("No real-data result file found.")
