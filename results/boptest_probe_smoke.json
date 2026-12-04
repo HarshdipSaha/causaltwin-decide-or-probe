@@ -1,0 +1,175 @@
+{
+  "utc": "2026-12-04T17:55:47.305619+00:00",
+  "sources": {
+    "causaltwin/boptest_probe.py": "a7b6113a43f907dc3b5a5c886ec2f13bd6d0b0060f624b42c872226a51730d22",
+    "causaltwin/boptest_fmu.py": "926a0ab954620003742a1b89f40edc7773a3fad292f33dd1fecce1c8d2cc258f",
+    "scripts/eval_boptest_probe.py": "9e6d169c6348a2bf32cc42ffb4d3d67a80a5d4730d7b475d3d88539b22ff55f7",
+    "docs/boptest-cooling-protocol.md": "afa287e8f0445cf649d92df97558f1222e4e4da55ebf95b0f10c4e86f4b030c0"
+  },
+  "metadata": {
+    "name": "bestest_air",
+    "version": "ibpsa/project1-boptest v0.9.0",
+    "runtime": "FMPy 0.3.26",
+    "fmu_sha256": "158008fa3b635280a67dfed8bab5804d1f9a96d218b467dfebab77e5cbf8b86a",
+    "energy_method": "60 s right endpoint power integral",
+    "communication_step_s": 60
+  },
+  "day": {
+    "day": 146,
+    "branches": [
+      {
+        "readings": [
+          {
+            "time": 12654000.0,
+            "zone_c": 28.277024356426978,
+            "outdoor_c": 19.0,
+            "solar": 719.5948275862069
+          },
+          {
+            "time": 12654900.0,
+            "zone_c": 24.50092417689757,
+            "outdoor_c": 19.126562499999977,
+            "solar": 705.7941810344828
+          },
+          {
+            "time": 12655800.0,
+            "zone_c": 24.256040848888688,
+            "outdoor_c": 19.294444444444423,
+            "solar": 693.0
+          },
+          {
+            "time": 12656700.0,
+            "zone_c": 24.29446894818068,
+            "outdoor_c": 19.41510416666665,
+            "solar": 681.7029780564263
+          },
+          {
+            "time": 12657600.0,
+            "zone_c": 24.352594293931304,
+            "outdoor_c": 19.399999999999977,
+            "solar": 671.064263322884
+          },
+          {
+            "time": 12658500.0,
+            "zone_c": 24.39600874314533,
+            "outdoor_c": 19.190104166666686,
+            "solar": 660.1434169278997
+          }
+        ],
+        "actions": [
+          "pulse",
+          0,
+          0,
+          0,
+          0
+        ],
+        "success": false,
+        "breach": true,
+        "energy_kwh_m2": 0.011644239246567297,
+        "discomfort_degree_hours": 0.0
+      },
+      {
+        "readings": [
+          {
+            "time": 12654000.0,
+            "zone_c": 28.277024356426978,
+            "outdoor_c": 19.0,
+            "solar": 719.5948275862069
+          },
+          {
+            "time": 12654900.0,
+            "zone_c": 24.50092417689757,
+            "outdoor_c": 19.126562499999977,
+            "solar": 705.7941810344828
+          },
+          {
+            "time": 12655800.0,
+            "zone_c": 22.01107568954444,
+            "outdoor_c": 19.294444444444423,
+            "solar": 693.0
+          },
+          {
+            "time": 12656700.0,
+            "zone_c": 21.95929279505816,
+            "outdoor_c": 19.41510416666665,
+            "solar": 681.7029780564263
+          },
+          {
+            "time": 12657600.0,
+            "zone_c": 21.951159696106743,
+            "outdoor_c": 19.399999999999977,
+            "solar": 671.064263322884
+          },
+          {
+            "time": 12658500.0,
+            "zone_c": 21.940671001295925,
+            "outdoor_c": 19.190104166666686,
+            "solar": 660.1434169278997
+          }
+        ],
+        "actions": [
+          "pulse",
+          1,
+          1,
+          1,
+          1
+        ],
+        "success": false,
+        "breach": true,
+        "energy_kwh_m2": 0.019712837361953128,
+        "discomfort_degree_hours": 0.037219126884792786
+      }
+    ],
+    "engineering": {
+      "readings": [
+        {
+          "time": 12654000.0,
+          "zone_c": 28.277024356426978,
+          "outdoor_c": 19.0,
+          "solar": 719.5948275862069
+        },
+        {
+          "time": 12654900.0,
+          "zone_c": 22.01213244952578,
+          "outdoor_c": 19.126562499999977,
+          "solar": 705.7941810344828
+        },
+        {
+          "time": 12655800.0,
+          "zone_c": 24.03298281243474,
+          "outdoor_c": 19.294444444444423,
+          "solar": 693.0
+        },
+        {
+          "time": 12656700.0,
+          "zone_c": 24.19419983401866,
+          "outdoor_c": 19.41510416666665,
+          "solar": 681.7029780564263
+        },
+        {
+          "time": 12657600.0,
+          "zone_c": 24.276120322365443,
+          "outdoor_c": 19.399999999999977,
+          "solar": 671.064263322884
+        },
+        {
+          "time": 12658500.0,
+          "zone_c": 24.33149752765911,
+          "outdoor_c": 19.190104166666686,
+          "solar": 660.1434169278997
+        }
+      ],
+      "actions": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "success": false,
+      "breach": true,
+      "energy_kwh_m2": 0.013832764669284549,
+      "discomfort_degree_hours": 0.0
+    }
+  }
+}

@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from .boptest_probe import DAY, OUTDOOR, SOLAR, ZONE, PULSE, observation
+from .boptest_probe import DAY, FLOW, OUTDOOR, SOLAR, ZONE, PULSE, observation
 
 POWER = ("fcu_reaPCoo_y", "fcu_reaPFan_y", "fcu_reaPHea_y")
 RELEASE = "ibpsa/project1-boptest v0.9.0"
@@ -32,7 +32,7 @@ class LocalBoptest:
             raise ValueError("The released FMU does not support FMI co-simulation.")
         self.runtime_version = fmpy.__version__
         self.variables = {var.name: var for var in self.description.modelVariables}
-        expected = {ZONE, OUTDOOR, SOLAR, *POWER, *PULSE.payload()}
+        expected = {ZONE, OUTDOOR, SOLAR, FLOW, *POWER, *PULSE.payload()}
         if not expected <= self.variables.keys():
             raise ValueError(f"BESTEST Air FMU missing expected points: {expected - self.variables.keys()}")
         # Validate archive paths before expanding the pinned third-party artifact.
@@ -96,7 +96,7 @@ class LocalBoptest:
         return self.model.getReal([self.variables[name].valueReference for name in names])
 
     def _observe(self):
-        names = (ZONE, OUTDOOR, SOLAR)
+        names = (ZONE, OUTDOOR, SOLAR, FLOW)
         return observation({"time": self.time, **dict(zip(names, self._read(names)))})
 
     def advance(self, action):

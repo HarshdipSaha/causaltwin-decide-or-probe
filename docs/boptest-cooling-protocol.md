@@ -29,4 +29,12 @@ python scripts/eval_boptest_probe.py pilot --fmu /path/to/wrapped.fmu --fmu-sha2
 
 If the pilot passes, `freeze` writes the source hashes and both policies, then `fresh` runs the reserved cohort using the same backend. By default outputs go to `results/`. Use a new `--output-dir` for a reproduction.
 
+## Follow-up development design
+
+The temperature pilot changed zero choices despite eight days with different follow-up outcomes. The original source is commit `d91fee6` and its reserved days stay unused. A separate design, `--design airflow`, tests a diagnostic measurement under explicit actuator tracking faults. The emulator is unchanged. The test harness either caps achieved fan command at 0.34 or floors achieved supply temperature at 20 °C. Each weather day has both faults. The controller receives neither the label nor commanded-achieved discrepancies from before the pulse.
+
+The interruption is shortened to 30 minutes because the one-hour interruption often crossed the breach threshold before a decision. The common pulse commands fan 0.55 and supply temperature 18 °C. The reading arm gets one actual supply airflow measurement. The menu contrasts lower airflow with colder supply (0.33, 12.5 °C) against higher airflow with milder supply (0.70, 18.5 °C). Both arms receive the same independent starting measurements, staged commands, thresholds, and outcome evaluation. The reference follows room-temperature feedback with the same menu and hidden limits.
+
+The new development days are 194–199 and 255–260. Reserved days are 214–221 and 270–277. Leave out both fault variants of each development day together. Keep the original gate, success and breach definitions. If the gate passes, bootstrap paired effects by weather day for the separate prospective comparison. This task tests sensing under designed actuator constraints and supports no claim about their field prevalence.
+
 [BESTEST Air case](https://ibpsa.github.io/project1-boptest/docs-testcases/bestest_air/index.html) · [BOPTEST API](https://ibpsa.github.io/project1-boptest/docs-userguide/api.html)

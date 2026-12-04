@@ -10,6 +10,7 @@ import numpy as np
 ZONE = "zon_reaTRooAir_y"
 OUTDOOR = "zon_weaSta_reaWeaTDryBul_y"
 SOLAR = "zon_weaSta_reaWeaHGloHor_y"
+FLOW = "fcu_reaFloSup_y"
 FAN = "fcu_oveFan"
 SUPPLY = "fcu_oveTSup"
 QUARTER = 900
@@ -33,6 +34,26 @@ class Action:
 PAUSE = Action(0., 24.)
 PULSE = Action(.35, 18.)
 MENU = (Action(.25, 15.), Action(.68, 16.))
+
+
+class RestrictedCooling:
+    """Apply a declared, exogenous actuator limit outside the native emulator."""
+
+    def __init__(self, client, restriction):
+        if restriction not in ("airflow", "supply"):
+            raise ValueError("Unknown actuator restriction.")
+        self.client = client
+        self.restriction = restriction
+
+    def __getattr__(self, name):
+        return getattr(self.client, name)
+
+    def advance(self, command):
+        if self.restriction == "airflow":
+            achieved = Action(min(command.fan, .34), command.supply_c)
+        else:
+            achieved = Action(command.fan, max(command.supply_c, 20.))
+        return self.client.advance(achieved)
 
 
 class Boptest:
@@ -97,6 +118,8 @@ class Boptest:
 def observation(result):
     read = {"time": float(result["time"]), "zone_c": float(result[ZONE]) - 273.15,
             "outdoor_c": float(result[OUTDOOR]) - 273.15, "solar": float(result[SOLAR])}
+    if FLOW in result:
+        read["airflow_kg_s"] = float(result[FLOW])
     if not all(math.isfinite(value) for value in read.values()):
         raise ValueError("Nonfinite BESTEST Air measurement.")
     return read
@@ -121,13 +144,14 @@ def assess(temperatures, energy):
             "discomfort_degree_hours": discomfort}
 
 
-def run_branch(client, day, choose=None, engineering=False):
+def run_branch(client, day, choose=None, engineering=False, *, interruption=3600, pulse=PULSE, menu=MENU):
     """Reset one branch. The selector receives only the two checkpoint readings."""
-    start = day * DAY + 10 * 3600
+    decision_time = day * DAY + 11 * 3600
+    start = decision_time - interruption
     client.initialize(start)
-    client.step(3600)
+    client.step(interruption)
     initial = client.advance(PAUSE)
-    if initial["time"] != start + 3600:
+    if initial["time"] != decision_time:
         raise RuntimeError("Unexpected interruption interval.")
     energy_before = client.energy()
     client.step(QUARTER)
@@ -137,23 +161,24 @@ def run_branch(client, day, choose=None, engineering=False):
         for _ in range(5):
             action = int(readings[-1]["zone_c"] > 25.)
             actions.append(action)
-            readings.append(client.advance(MENU[action]))
+            readings.append(client.advance(menu[action]))
     else:
-        readings.append(client.advance(PULSE))
+        readings.append(client.advance(pulse))
         action = choose(initial, readings[-1])
         actions = ["pulse", *([action] * 4)]
         for _ in range(4):
-            readings.append(client.advance(MENU[action]))
+            readings.append(client.advance(menu[action]))
     if any(b["time"] - a["time"] != QUARTER for a, b in zip(readings, readings[1:])):
         raise RuntimeError("Unexpected BOPTEST clock advance.")
     outcome = assess([row["zone_c"] for row in readings], client.energy() - energy_before)
     return {"readings": readings, "actions": actions, **outcome}
 
 
-def features(initial, checkpoint=None):
+def features(initial, checkpoint=None, sensor="temperature"):
     data = [initial["zone_c"], initial["outdoor_c"], initial["solar"]]
     if checkpoint is not None:
-        data.append(checkpoint["zone_c"] - initial["zone_c"])
+        data.append(checkpoint["zone_c"] - initial["zone_c"] if sensor == "temperature"
+                    else checkpoint["airflow_kg_s"])
     return np.array(data, dtype=float)
 
 
@@ -163,12 +188,12 @@ def branch_loss(row):
             + .03 * row["discomfort_degree_hours"] + .03 * row["energy_kwh_m2"] / ENERGY_CAP)
 
 
-def fit_policy(records, with_reading):
+def fit_policy(records, with_reading, sensor="temperature"):
     matrix, targets = [], []
     for row in records:
         left, right = row["branches"]
         initial, checkpoint = left["readings"][:2]
-        matrix.append(features(initial, checkpoint if with_reading else None))
+        matrix.append(features(initial, checkpoint if with_reading else None, sensor))
         targets.append([branch_loss(left), branch_loss(right)])
     matrix, targets = np.asarray(matrix), np.asarray(targets)
     center = matrix.mean(0)
@@ -177,11 +202,11 @@ def fit_policy(records, with_reading):
     means = targets.mean(0)
     slopes = np.linalg.solve(X.T @ X + np.eye(X.shape[1]), X.T @ (targets - means))
     return {"mean": means.tolist(), "center": center.tolist(), "scale": scale.tolist(),
-            "slopes": slopes.tolist(), "with_reading": with_reading}
+            "slopes": slopes.tolist(), "with_reading": with_reading, "sensor": sensor}
 
 
 def select(policy, initial, checkpoint):
-    X = features(initial, checkpoint if policy["with_reading"] else None)
+    X = features(initial, checkpoint if policy["with_reading"] else None, policy["sensor"])
     costs = np.asarray(policy["mean"]) + ((X - policy["center"]) / policy["scale"]) @ policy["slopes"]
     return int(costs.argmin())
 
